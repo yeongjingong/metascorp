@@ -21,10 +21,9 @@ CATEGORIES = ["공지", "수출 사례", "수입 사례", "제품 공급", "제�
 # metas-intl.com이 열리면 SUPPLY_SITE에 주소를 넣고 다시 실행하면 모든 제품 공급 글에 링크가 붙습니다.
 SUPPLY_NAME, SUPPLY_MAIL, SUPPLY_SITE = "메타스인터내셔널(주)", "info@metas-intl.com", ""
 SUPPLIERS = {
-    "pac": "이 제품은 미국 Powder Alloy Corporation(PAC)의 한국 정식 판매처인 관계사 <b>메타스인터내셔널(주)</b>이 국내에 공급합니다.",
-    "coats": "이 제품은 산업재 B2B 회사인 관계사 <b>메타스인터내셔널(주)</b>이 영국 코츠(Coats)의 해외 공장에서 직접 수입해 국내에 공급하는 정품입니다.",
+    "pac": "미국 Powder Alloy Corporation(PAC)의 한국 정식 판매처인 관계사 <b>메타스인터내셔널(주)</b>의 공급 제품과 관련 거래 사례를 메타스코퍼레이션 블로그에 소개합니다.",
+    "coats": "영국 코츠(Coats) 정품 재봉사를 직접 수입해 국내에 공급하는 관계사 <b>메타스인터내셔널(주)</b>의 제품과 관련 거래 사례를 메타스코퍼레이션 블로그에 소개합니다.",
 }
-SUPPLY_PAST = " 본문의 공급 사례는 당시 메타스코퍼레이션이 진행한 거래입니다."
 REQUIRED = ["title", "excerpt", "date", "category"]
 # 사진: ![설명](blog/images/폴더/파일.webp "사진 아래 글") — 연속된 줄은 나란히 배치
 IMG = re.compile(r'!\[([^\]]+)\]\((blog/images/[\w./-]+)(?: "([^"]*)")?\)')
@@ -234,7 +233,7 @@ def main():
                           "DATE": meta["date"], "ISO": day.isoformat(), "ISOMOD": upd.isoformat(),
                           "CATEGORY": meta["category"], "BODY": render(body), "OGIMAGE": og, "IMAGE": html.escape(img),
                           "TAGS": '  <ul class="tags" aria-label="관련 키워드">' + "".join(f"<li>#{html.escape(t)}</li>" for t in tags) + "</ul>" if tags else "",
-                          "SUPPLY": f'  <p class="supply">{SUPPLIERS[meta["supplier"]]}{SUPPLY_PAST}</p>\n' if meta.get("supplier") else "",
+                          "SUPPLY": f'  <p class="supply">{SUPPLIERS[meta["supplier"]]}</p>\n' if meta.get("supplier") else "",
                           "CTA": cta(meta), "JSONLD": ld}
         except (ValueError, KeyError) as e:
             errors.append(f"{path.name}: {e}")
