@@ -4,15 +4,18 @@
   python3 _blog/publish.py          전체 원고를 검사하고 반영
   python3 _blog/publish.py --check  검사만 (파일을 바꾸지 않음)
 
-하는 일: blog/<파일이름>.html 생성, blog/posts.json 목록 갱신, sitemap.xml 갱신.
+하는 일: blog/<파일이름>.html 생성, 목록(blog/posts.json, blog/index.html, index.html), sitemap.xml, rss.xml 갱신.
 원고가 없는 기존 글은 건드리지 않습니다.
 """
 import datetime, html, json, re, sys
+from email.utils import format_datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "_blog" / "posts"
 SITE = "https://www.metas-corp.co.kr/"
+DEFAULT_IMAGE = SITE + "assets/og-metas-corporation.jpg"
+KST = datetime.timezone(datetime.timedelta(hours=9))
 CATEGORIES = ["공지", "수출 사례", "수입 사례", "제품 정보", "무역 정보"]
 REQUIRED = ["title", "excerpt", "date", "category"]
 # 사진: ![설명](blog/images/폴더/파일.webp "사진 아래 글") — 연속된 줄은 나란히 배치
@@ -107,6 +110,61 @@ def check(path, meta, body, today):
     return d
 
 
+def image_size(path):
+    """WEBP 크기 (추가 설치 없이 읽기)"""
+    b = path.read_bytes()[:30]
+    if b[12:16] == b"VP8 ":
+        return int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF
+    if b[12:16] == b"VP8L":
+        n = int.from_bytes(b[21:25], "little")
+        return (n & 0x3FFF) + 1, ((n >> 14) & 0x3FFF) + 1
+    if b[12:16] == b"VP8X":
+        return int.from_bytes(b[24:27], "little") + 1, int.from_bytes(b[27:30], "little") + 1
+    return 0, 0
+
+
+def og_image(body, title):
+    """본문 첫 사진이 충분히 크면 공유 이미지로, 아니면 회사 기본 이미지"""
+    for m in IMG.finditer(body):
+        w, h = image_size(ROOT / m.group(2))
+        if min(w, h) >= 280:
+            return SITE + m.group(2), w, h, m.group(1)
+    return DEFAULT_IMAGE, 1200, 630, "METAS CORPORATION - 글로벌 소싱과 수출입 무역대행"
+
+
+def row(p):
+    """목록 한 줄 (검색엔진이 읽는 정적 HTML, 화면에서는 insight.js가 같은 모양으로 다시 그림)"""
+    e = html.escape
+    src = p.get("thumbnail", "")
+    pic = (f'<span class="ins-thumb"><img src="{e(src[5:])}" alt="{e(p.get("alt", ""))}" loading="lazy"/></span>' if src else
+           f'<span class="ins-thumb placeholder"><span><b>METAS</b>{e(p["category"])}</span></span>')
+    return (f'<li class="ins-row"><a href="{e(p["url"][5:])}">{pic}<div><div><span class="ins-cat">{e(p["category"])}</span>'
+            f'<span class="ins-date">{e(p["date"])}</span></div><h3>{e(p["title"])}</h3><p>{e(p["excerpt"])}</p></div></a></li>')
+
+
+def home_card(p):
+    e = html.escape
+    return (f'<article class="home-insight-card"><a href="{e(p["url"])}"><div class="home-insight-caption"><span>{e(p["category"])} · {e(p["date"])}</span>'
+            f'<h3>{e(p["title"])}</h3><p>{e(p["excerpt"])}</p></div></a></article>')
+
+
+def related(url, posts):
+    me = next(p for p in posts if p["url"] == url)
+    mine = set(me.get("tags", []))
+    others = [p for p in posts if p["url"] != url and not p.get("draft") and p.get("published") is not False]
+    others.sort(key=lambda p: (len(mine & set(p.get("tags", []))) * 2 + (p["category"] == me["category"]), p["date"]), reverse=True)
+    items = "".join(f'<li><a href="{html.escape(p["url"][5:])}">{html.escape(p["title"])}</a><small>{p["category"]} · {p["date"]}</small></li>'
+                    for p in others[:3])
+    return f'  <section class="related"><h2>함께 읽으면 좋은 글</h2><ul>{items}</ul></section>'
+
+
+def fill(text, content, name):
+    new, n = re.subn(r"<!--POSTS-->.*?<!--/POSTS-->", lambda m: f"<!--POSTS-->{content}<!--/POSTS-->", text, flags=re.S)
+    if n != 1:
+        raise SystemExit(f"{name}에 POSTS 표시가 없습니다")
+    return new
+
+
 def main():
     dry = "--check" in sys.argv[1:]
     today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date()
@@ -115,7 +173,7 @@ def main():
     posts = json.loads(index_path.read_text(encoding="utf-8"))
     sitemap = map_path.read_text(encoding="utf-8")
     by_url = {p["url"]: p for p in posts}
-    writes, errors, live = {}, [], []
+    pages, writes, errors, live = {}, {}, [], []
 
     for path in sorted(SRC.glob("*.md")):
         try:
@@ -124,28 +182,45 @@ def main():
                 print(f"보류  {path.name} (draft)")
                 continue
             day = check(path, meta, body, today)
-            url = f"blog/{path.stem}.html"
+            upd = datetime.datetime.strptime(meta.get("updated", meta["date"]), "%Y.%m.%d").date()
+            if not day <= upd <= today:
+                raise ValueError("updated 날짜가 작성일보다 빠르거나 미래입니다")
+            url, title = f"blog/{path.stem}.html", meta["title"]
             if url not in by_url and (ROOT / url).exists():
                 raise ValueError(f"{url} 파일이 이미 있습니다. 다른 이름을 쓰세요")
-            title = meta["title"]
             if any(p["title"] == title and p["url"] != url for p in posts):
                 raise ValueError("같은 제목의 글이 이미 있습니다")
-            ld = json.dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": title,
-                             "description": meta["excerpt"], "datePublished": day.isoformat(), "inLanguage": "ko",
-                             "mainEntityOfPage": SITE + url,
-                             "author": {"@type": "Organization", "name": "METAS CORPORATION", "url": SITE},
-                             "publisher": {"@type": "Organization", "name": "METAS CORPORATION"}},
-                            ensure_ascii=False).replace("<", "\\u003c")
-            values = {"TITLE": html.escape(title), "EXCERPT": html.escape(meta["excerpt"]), "SLUG": path.stem,
-                      "DATE": meta["date"], "CATEGORY": meta["category"], "BODY": render(body),
-                      "CTA_TITLE": html.escape(meta.get("cta_title", CTA_TITLE)),
-                      "CTA_TEXT": html.escape(meta.get("cta_text", CTA_TEXT)), "JSONLD": ld}
-            writes[ROOT / url] = re.sub(r"\{\{(\w+)\}\}", lambda m: values[m.group(1)], template)
+            for ref in re.findall(r"\]\(([\w-]+\.html)\)", body):
+                if not (SRC / (ref[:-5] + ".md")).is_file() and not (ROOT / "blog" / ref).is_file():
+                    raise ValueError(f"연결한 글이 없습니다: {ref}")
+            tags = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
+            img, w, h, img_alt = og_image(body, title)
+            org = {"@type": "Organization", "name": "METAS CORPORATION", "url": SITE,
+                   "logo": {"@type": "ImageObject", "url": SITE + "assets/icon-512.png"}}
+            ld = json.dumps({"@context": "https://schema.org", "@graph": [
+                {"@type": "BlogPosting", "headline": title, "description": meta["excerpt"], "image": [img],
+                 "datePublished": day.isoformat(), "dateModified": upd.isoformat(), "inLanguage": "ko",
+                 "articleSection": meta["category"], "keywords": tags, "mainEntityOfPage": SITE + url,
+                 "author": org, "publisher": org},
+                {"@type": "BreadcrumbList", "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "홈", "item": SITE},
+                    {"@type": "ListItem", "position": 2, "name": "인사이트", "item": SITE + "blog/"},
+                    {"@type": "ListItem", "position": 3, "name": title, "item": SITE + url}]}]},
+                ensure_ascii=False).replace("<", "\\u003c")
+            kind = "image/webp" if img.endswith(".webp") else "image/jpeg"
+            og = "\n".join(f'<meta property="og:image{k}" content="{html.escape(str(v))}"/>' for k, v in
+                           [("", img), (":secure_url", img), (":type", kind), (":width", w), (":height", h), (":alt", img_alt)])
+            pages[url] = {"TITLE": html.escape(title), "EXCERPT": html.escape(meta["excerpt"]), "SLUG": path.stem,
+                          "DATE": meta["date"], "ISO": day.isoformat(), "ISOMOD": upd.isoformat(),
+                          "CATEGORY": meta["category"], "BODY": render(body), "OGIMAGE": og, "IMAGE": html.escape(img),
+                          "TAGS": '  <ul class="tags" aria-label="관련 키워드">' + "".join(f"<li>#{html.escape(t)}</li>" for t in tags) + "</ul>" if tags else "",
+                          "CTA_TITLE": html.escape(meta.get("cta_title", CTA_TITLE)),
+                          "CTA_TEXT": html.escape(meta.get("cta_text", CTA_TEXT)), "JSONLD": ld}
         except (ValueError, KeyError) as e:
             errors.append(f"{path.name}: {e}")
             continue
         entry = {"title": title, "excerpt": meta["excerpt"], "url": url, "thumbnail": meta.get("thumbnail", ""),
-                 "date": meta["date"], "category": meta["category"], "alt": meta.get("alt", title)}
+                 "date": meta["date"], "category": meta["category"], "alt": meta.get("alt", title), "tags": tags}
         if meta.get("featured") == "true":
             entry["featured"] = True
         if url in by_url:
@@ -154,26 +229,41 @@ def main():
         else:
             posts.append(entry)
             by_url[url] = entry
-        node = (f"  <url><loc>{SITE}{url}</loc><lastmod>{day.isoformat()}</lastmod>"
+        node = (f"  <url><loc>{SITE}{url}</loc><lastmod>{upd.isoformat()}</lastmod>"
                 "<changefreq>monthly</changefreq><priority>0.7</priority></url>\n")
         sitemap = re.sub(rf"  <url><loc>{re.escape(SITE + url)}</loc>.*?</url>\n", "", sitemap)
         sitemap = sitemap.replace("</urlset>", node + "</urlset>")
-        live.append(f"{url}  ({meta['date']} · {meta['category']}) {title}")
+        live.append((upd, url, f"{url}  ({meta['date']} · {meta['category']}) {title}"))
 
     if errors:
         print("발행 중단 — 아래 문제를 고친 뒤 다시 실행하세요.\n" + "\n".join("  " + e for e in errors))
         return 1
     if live:
-        newest = max(p["date"] for p in posts).replace(".", "-")
-        sitemap = re.sub(rf"(<loc>{re.escape(SITE)}blog/</loc><lastmod>)[^<]*", rf"\g<1>{newest}", sitemap)
         posts.sort(key=lambda p: p["date"], reverse=True)
+        for url, v in pages.items():
+            v["RELATED"] = related(url, posts)
+            writes[ROOT / url] = re.sub(r"\{\{(\w+)\}\}", lambda m: v[m.group(1)], template)
+        newest = max(u for u, _, _ in live).isoformat()
+        for loc in ("", "blog/"):
+            sitemap = re.sub(rf"(<loc>{re.escape(SITE + loc)}</loc><lastmod>)[^<]*", rf"\g<1>{newest}", sitemap)
+        shown = [p for p in posts if not p.get("draft") and p.get("published") is not False]
+        for name, text in (("blog/index.html", "\n" + "\n".join(row(p) for p in shown) + "\n"),
+                           ("index.html", "".join(home_card(p) for p in shown[:3]))):
+            writes[ROOT / name] = fill((ROOT / name).read_text(encoding="utf-8"), text, name)
+        items = "".join(
+            f"<item><title>{html.escape(p['title'])}</title><link>{SITE}{p['url']}</link><guid>{SITE}{p['url']}</guid>"
+            f"<category>{p['category']}</category><description>{html.escape(p['excerpt'])}</description>"
+            f"<pubDate>{format_datetime(datetime.datetime.strptime(p['date'], '%Y.%m.%d').replace(hour=9, tzinfo=KST))}</pubDate></item>\n"
+            for p in shown[:50])
+        writes[ROOT / "rss.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>METAS 인사이트</title>'
+                                    f"<link>{SITE}blog/</link><description>수출입 사례, 제품 정보, 무역 실무 정보</description><language>ko</language>\n{items}</channel></rss>\n")
         writes[index_path] = json.dumps(posts, ensure_ascii=False, indent=2) + "\n"
         writes[map_path] = sitemap
     if not dry:
         for p, text in writes.items():
             p.write_text(text, encoding="utf-8")
     print(("검사 통과" if dry else "반영 완료") + f" — {len(live)}편")
-    print("\n".join("  " + x for x in live))
+    print("\n".join("  " + x for _, _, x in live))
     return 0
 
 

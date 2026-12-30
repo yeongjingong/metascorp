@@ -65,7 +65,7 @@
   function filtered() {
     const q = state.q.trim().toLowerCase();
     return state.posts.filter(p => (state.cat === '전체' || p.category === state.cat) &&
-      (!q || [p.title, p.excerpt, p.category].join(' ').toLowerCase().includes(q)));
+      (!q || [p.title, p.excerpt, p.category, ...(p.tags || [])].join(' ').toLowerCase().includes(q)));
   }
   function renderList() {
     const list = $('#insList'); const items = filtered(); const pager = $('#insPager');
