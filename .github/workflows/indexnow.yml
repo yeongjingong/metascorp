@@ -2,7 +2,7 @@ name: 검색엔진에 새 글 알리기 (IndexNow)
 on:
   push:
     branches: [main]
-    paths: ['blog/*.html']
+    paths: ['blog/*.html', '.github/workflows/indexnow.yml']
   workflow_dispatch:
 permissions:
   contents: read
