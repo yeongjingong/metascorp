@@ -22,7 +22,7 @@ CATEGORIES = ["공지", "수출 사례", "수입 사례", "제품 공급", "제�
 SUPPLY_NAME, SUPPLY_MAIL, SUPPLY_SITE = "메타스인터내셔널(주)", "info@metas-intl.com", ""
 SUPPLY_INTRO = "세계 유수 제조사의 산업 소재를 한국 시장에 공급하는 글로벌 소재 전문기업, 관계사 <b>메타스인터내셔널(주)</b>의 제품과 관련 거래 사례를 소개합니다."
 SUPPLIERS = {
-    "pac": SUPPLY_INTRO + " 메타스인터내셔널(주)은 미국 Powder Alloy Corporation(PAC)의 한국 정식 수입 및 공급사입니다.",
+    "pac": SUPPLY_INTRO + " 메타스인터내셔널(주)은 미국 Powder Alloy Corporation(PAC)의 한국 공식 수입 및 공급사입니다.",
     "coats": SUPPLY_INTRO + " 메타스인터내셔널(주)은 영국 코츠(Coats) 재봉사의 한국 정식 수입 및 공급사입니다.",
     "materials": SUPPLY_INTRO,
 }
