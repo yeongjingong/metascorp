@@ -193,6 +193,12 @@ def main():
     index_path, map_path = ROOT / "blog" / "posts.json", ROOT / "sitemap.xml"
     posts = json.loads(index_path.read_text(encoding="utf-8"))
     sitemap = map_path.read_text(encoding="utf-8")
+    # 원고와 글 파일을 모두 지운 글은 목록과 사이트맵에서도 뺀다
+    gone = [p["url"] for p in posts if not (ROOT / p["url"]).is_file() and not (SRC / (Path(p["url"]).stem + ".md")).is_file()]
+    posts = [p for p in posts if p["url"] not in gone]
+    for u in gone:
+        sitemap = re.sub(r"\s*<url>(?:(?!</url>).)*?" + re.escape(u) + r"(?:(?!</url>).)*</url>", "", sitemap, flags=re.S)
+        print(f"삭제된 글을 목록에서 뺌  {u}")
     by_url = {p["url"]: p for p in posts}
     pages, writes, errors, live = {}, {}, [], []
 
