@@ -19,7 +19,7 @@ KST = datetime.timezone(datetime.timedelta(hours=9))
 CATEGORIES = ["공지", "수출 사례", "수입 사례", "제품 공급", "제품 정보", "무역 정보"]
 # 제품 공급 글: 관계사 메타스인터내셔널(주)이 공급하는 제품. 머리말에 supplier: pac, coats, materials(제조사 지정 없는 산업 소재) 중 하나
 # metas-intl.com이 열리면 SUPPLY_SITE에 주소를 넣고 다시 실행하면 모든 제품 공급 글에 링크가 붙습니다.
-SUPPLY_NAME, SUPPLY_MAIL, SUPPLY_SITE = "메타스인터내셔널(주)", "info@metas-intl.com", ""
+SUPPLY_NAME, SUPPLY_MAIL, SUPPLY_SITE = "메타스인터내셔널(주)", "sales@metas-intl.com", ""
 SUPPLY_INTRO = "세계 유수 제조사의 산업 소재를 한국 시장에 공급하는 글로벌 소재 전문기업, 관계사 <b>메타스인터내셔널(주)</b>의 제품과 관련 거래 사례를 소개합니다."
 SUPPLIERS = {
     "pac": SUPPLY_INTRO + " 메타스인터내셔널(주)은 미국 Powder Alloy Corporation(PAC)의 한국 공식 수입 및 공급사입니다.",
