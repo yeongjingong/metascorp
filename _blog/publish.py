@@ -20,10 +20,11 @@ CATEGORIES = ["공지", "수출 사례", "수입 사례", "제품 공급", "제�
 # 제품 공급 글: 관계사 메타스인터내셔널(주)이 공급하는 제품. 머리말에 supplier: pac, coats, materials(제조사 지정 없는 산업 소재) 중 하나
 # metas-intl.com이 열리면 SUPPLY_SITE에 주소를 넣고 다시 실행하면 모든 제품 공급 글에 링크가 붙습니다.
 SUPPLY_NAME, SUPPLY_MAIL, SUPPLY_SITE = "메타스인터내셔널(주)", "info@metas-intl.com", ""
+SUPPLY_INTRO = "세계 유수 제조사의 산업 소재를 한국 시장에 공급하는 글로벌 소재 전문기업, 관계사 <b>메타스인터내셔널(주)</b>의 제품과 관련 거래 사례를 소개합니다."
 SUPPLIERS = {
-    "pac": "미국 Powder Alloy Corporation(PAC) 파우더의 한국 정식 수입 및 판매처인 관계사 <b>메타스인터내셔널(주)</b>의 공급 제품과 관련 거래 사례를 메타스코퍼레이션 블로그에 소개합니다.",
-    "coats": "영국 코츠(Coats) 정품 재봉사를 직접 수입해 국내에 공급하는 관계사 <b>메타스인터내셔널(주)</b>의 제품과 관련 거래 사례를 메타스코퍼레이션 블로그에 소개합니다.",
-    "materials": "산업 소재를 국내 제조업체에 공급하는 관계사 <b>메타스인터내셔널(주)</b>의 취급 품목과 관련 거래 사례를 메타스코퍼레이션 블로그에 소개합니다.",
+    "pac": SUPPLY_INTRO + " 메타스인터내셔널(주)은 미국 Powder Alloy Corporation(PAC)의 한국 정식 수입 및 공급사입니다.",
+    "coats": SUPPLY_INTRO + " 메타스인터내셔널(주)은 영국 코츠(Coats) 재봉사의 한국 정식 수입 및 공급사입니다.",
+    "materials": SUPPLY_INTRO,
 }
 REQUIRED = ["title", "excerpt", "date", "category"]
 # 사진: ![설명](blog/images/폴더/파일.webp "사진 아래 글") — 연속된 줄은 나란히 배치
