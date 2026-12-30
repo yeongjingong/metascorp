@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수입 견적보다 먼저, HS코드를 확인해야 하는 이유 | METAS CORPORATION</title>
+<meta name="description" content="HS코드는 관세율뿐 아니라 수입 요건까지 좌우합니다. 코드를 찾는 순서와, 판단이 어려울 때 쓰는 품목분류 사전심사를 정리했습니다."/>
+<link rel="canonical" href="https://www.metas-corp.co.kr/blog/hs-code-before-import.html"/>
+<link rel="icon" href="../assets/favicon.png?v=20261122-final-powder" type="image/png" sizes="64x64"/>
+<link rel="shortcut icon" href="/favicon.ico?v=20261122-final-powder" type="image/x-icon"/>
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=20261122-final-powder" sizes="180x180"/>
+<link rel="manifest" href="../assets/site.webmanifest?v=20261122-final-powder"/>
+<meta name="theme-color" content="#062338"/>
+<meta property="og:locale" content="ko_KR"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="METAS CORPORATION"/>
+<meta property="og:title" content="수입 견적보다 먼저, HS코드를 확인해야 하는 이유 | METAS CORPORATION"/>
+<meta property="og:description" content="HS코드는 관세율뿐 아니라 수입 요건까지 좌우합니다. 코드를 찾는 순서와, 판단이 어려울 때 쓰는 품목분류 사전심사를 정리했습니다."/>
+<meta property="og:url" content="https://www.metas-corp.co.kr/blog/hs-code-before-import.html"/>
+<meta property="og:image" content="https://www.metas-corp.co.kr/assets/og-metas-corporation.jpg?v=20261122-final-powder"/>
+<meta property="og:image:secure_url" content="https://www.metas-corp.co.kr/assets/og-metas-corporation.jpg?v=20261122-final-powder"/>
+<meta property="og:image:type" content="image/jpeg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="METAS CORPORATION - 글로벌 소싱과 수출입 무역대행"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="수입 견적보다 먼저, HS코드를 확인해야 하는 이유 | METAS CORPORATION"/>
+<meta name="twitter:description" content="HS코드는 관세율뿐 아니라 수입 요건까지 좌우합니다. 코드를 찾는 순서와, 판단이 어려울 때 쓰는 품목분류 사전심사를 정리했습니다."/>
+<meta name="twitter:image" content="https://www.metas-corp.co.kr/assets/og-metas-corporation.jpg?v=20261122-final-powder"/>
+
+<style>
+  :root{--bg:#f5f9fc;--ink:#0e2233;--text:#324a5c;--muted:#6e8294;--line:#d9e6f0;
+    --brand:#0b5fa8;--brand2:#1899c9;--sky:#e8f3fb}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Segoe UI",Arial,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.85;font-size:16.5px}
+  a{color:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px}
+  header{position:sticky;top:0;z-index:60;background:rgba(245,249,252,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1120px;margin:0 auto;padding:0 22px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand2));
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+  .brand b{font-size:16.5px;color:var(--ink)}
+  .brand-logo{height:32px;width:auto;display:block}
+  .back{text-decoration:none;font-size:13.5px;font-weight:700;color:var(--brand);background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:9px 18px}
+  article{padding:60px 0 90px}
+  .meta{font-size:13px;color:var(--muted);font-weight:600}
+  h1{font-size:clamp(25px,3.6vw,34px);font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.35;margin:10px 0 26px}
+  h2{font-size:20px;font-weight:800;color:var(--ink);margin:38px 0 12px;letter-spacing:-.01em}
+  p{margin:14px 0}
+  .lead{font-size:17.5px;color:var(--ink)}
+  .tipbox{background:var(--sky);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:30px 0;font-size:15px}
+  .tipbox b{color:var(--brand)}
+  .cta{margin-top:50px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 26px;text-align:center}
+  .cta h3{font-size:18px;font-weight:800;color:var(--ink)}
+  .cta p{font-size:14px;color:var(--muted)}
+  .cta a{display:inline-block;margin-top:14px;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;border-radius:12px;padding:13px 26px}
+  .cta a:hover{background:var(--brand2)}
+  footer{background:#04192a;color:#8aa6bb;padding:32px 0;font-size:13px;text-align:center}
+  footer a{color:#bcd3e4}
+
+/* 모바일 최적화 */
+*{box-sizing:border-box}img{max-width:100%;height:auto}body{overflow-x:hidden}
+@media(max-width:720px){body{font-size:15px}.wrap{padding-left:16px!important;padding-right:16px!important}header .wrap{min-height:62px;gap:12px}.brand-logo{height:32px!important}h1{font-size:28px!important;line-height:1.3!important}.grid,.blog-grid{grid-template-columns:1fr!important}.card,.blog-card{min-width:0}.back{font-size:13px;white-space:nowrap}article{padding-top:36px!important;padding-bottom:60px!important}article h2{font-size:21px!important;margin-top:34px!important}.lead{font-size:16px!important;padding:18px!important}}
+@media(max-width:420px){.wrap{padding-left:14px!important;padding-right:14px!important}h1{font-size:25px!important}.brand-logo{height:29px!important}}
+
+
+/* 2026-11-22: consistent Korean line breaks on blog pages */
+:where(h1,h2,h3,p,li,.blog-title,.blog-excerpt,.head p,.meta,.lead,.tipbox,.cta,
+ .blog-body,.blog-card,footer){word-break:keep-all;overflow-wrap:break-word}
+:where(h1,h2,h3){text-wrap:balance}
+:where(p,li,.blog-excerpt){text-wrap:pretty}
+:where(.wrap,.blog-grid,.blog-card,.blog-body,.nav,.brand,.cta){min-width:0}
+.back{max-width:100%;white-space:normal;text-align:center}
+footer{padding-left:16px;padding-right:16px}
+@media(max-width:420px){.nav{gap:9px}.back{padding:9px 12px}}
+</style>
+<style>
+.blog-actions{display:flex;align-items:center;gap:8px}
+.blog-cta{text-decoration:none;font-size:13.5px;font-weight:800;color:#fff;background:#0a365a;padding:10px 16px;white-space:nowrap}
+.blog-cta:hover{background:#0b5fa8}
+footer.blog-footer{background:#082746;color:#c6d9e6;padding:34px 16px 38px;font-size:12.5px;text-align:left;line-height:1.75}
+footer.blog-footer .wrap{max-width:1120px;margin:0 auto}
+footer.blog-footer strong{color:#fff;font-size:13.5px;display:block;margin-bottom:4px}
+footer.blog-footer p{margin:0}
+footer.blog-footer a{color:#e8f3fb;text-decoration:none}
+footer.blog-footer .blog-footer-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
+footer.blog-footer b{color:#fff}
+footer.blog-footer small{display:block;margin-top:10px;color:#93b0c4}
+@media(max-width:520px){.blog-cta{display:none}}
+</style>
+<link href="../assets/fonts/pretendard/pretendardvariable-dynamic-subset.css" rel="stylesheet"/>
+<link href="../assets/typography.css?v=20261122-v34" rel="stylesheet"/>
+<link href="../assets/insight.css?v=20261122-v44" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/flat-corners.css?v=20261122-v3"/>
+<style>
+article ul,article ol{margin:14px 0 14px 22px}
+article li{font-size:17px;line-height:1.8;margin:6px 0}
+article .table{overflow-x:auto;margin:22px 0}
+article table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.6}
+article th,article td{border:1px solid var(--line);padding:11px 14px;text-align:left;vertical-align:top}
+article th{background:#e8f3fb;color:var(--ink);font-weight:800;white-space:nowrap}
+article p a,article li a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+html body article .tipbox,html body article .cta,html body article .cta a{border-radius:0}
+html body .ins-footer{text-align:left}
+@media(max-width:720px){html body article .lead{padding:0!important}article li{font-size:16px}article table{font-size:14.5px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "수입 견적보다 먼저, HS코드를 확인해야 하는 이유", "description": "HS코드는 관세율뿐 아니라 수입 요건까지 좌우합니다. 코드를 찾는 순서와, 판단이 어려울 때 쓰는 품목분류 사전심사를 정리했습니다.", "datePublished": "2026-12-30", "inLanguage": "ko", "mainEntityOfPage": "https://www.metas-corp.co.kr/blog/hs-code-before-import.html", "author": {"@type": "Organization", "name": "METAS CORPORATION", "url": "https://www.metas-corp.co.kr/"}, "publisher": {"@type": "Organization", "name": "METAS CORPORATION"}}</script>
+</head>
+<body>
+<header class="ins-header">
+<div class="wrap">
+<a aria-label="METAS CORPORATION 홈" class="brand" href="../index.html"><img alt="METAS CORPORATION" src="../assets/metas-logo-transparent.png" width="148" height="34"/></a>
+<nav aria-label="주요 메뉴"><ul class="ins-nav"><li><a href="../index.html#about">회사소개</a></li><li><a href="../business.html">사업분야</a></li><li><a href="../fee.html">수수료 안내</a></li><li><a href="index.html" aria-current="page">인사이트</a></li></ul></nav>
+<a class="ins-cta" href="../inquiry.html">거래 문의하기</a>
+</div>
+</header>
+
+<article class="wrap">
+  <div class="meta">2026.12.30 · 무역 정보</div>
+  <h1>수입 견적보다 먼저, HS코드를 확인해야 하는 이유</h1>
+
+  <p class="lead">해외 공급처에서 받은 단가가 좋아 보여도, 관세율과 수입 요건을 모르면 실제 원가를 계산할 수 없습니다. 이 두 가지를 확인하는 출발점이 HS코드입니다.</p>
+  <h2>6자리는 국제 공통, 10자리는 나라별</h2>
+  <p>HS코드는 세계관세기구(WCO)가 만든 국제 상품 분류 번호입니다. 앞 6자리는 HS를 쓰는 나라가 함께 사용하고, 그 뒤는 나라마다 다르게 나눕니다. 우리나라는 10자리 번호(HSK)로 수입신고를 합니다.</p>
+  <p>그래서 해외 공급처가 알려준 코드는 앞 6자리까지만 참고하는 것이 좋습니다. 뒷자리는 우리나라 기준으로 다시 찾아야 하고, 앞 6자리도 제품 사양과 맞는지 확인이 필요합니다.</p>
+  <h2>HS코드로 확인하는 세 가지</h2>
+  <ul><li><b>관세율.</b> 기본세율과 함께 FTA 협정세율을 적용받을 수 있는지 봅니다. 협정세율은 원산지 기준을 충족하고 원산지증명서를 갖춰야 적용됩니다.</li><li><b>수입 요건.</b> 전기용품, 식품, 화장품, 의료기기 등은 관련 법령의 허가·승인·검사 같은 조건을 갖춰야 합니다. 세관이 통관 단계에서 이를 확인하는 품목을 &#x27;세관장확인대상&#x27;이라고 합니다.</li><li><b>총원가.</b> 관세율이 정해져야 관세와 부가세를 포함한 도착 원가를 계산할 수 있습니다.</li></ul>
+  <h2>코드를 찾는 순서</h2>
+  <ol><li>제품의 재질, 용도, 기능, 가공 상태를 먼저 정리합니다. 이름이 같아도 재질과 용도가 다르면 코드가 달라질 수 있습니다.</li><li>관세청의 <a href="https://unipass.customs.go.kr/clip/index.do" target="_blank" rel="noopener">관세법령정보포털</a>에서 품명으로 검색하고, 비슷한 물품의 분류 사례를 찾아봅니다.</li><li>후보 코드의 관세율과 세관장확인대상 여부를 함께 확인합니다.</li><li>후보가 둘 이상이거나 세율 차이가 크면 관세사에게 검토를 받습니다.</li></ol>
+  <h2>판단이 어렵다면 품목분류 사전심사</h2>
+  <p>수출입신고 전에 관세평가분류원에 품목번호를 정해 달라고 신청하는 제도입니다. 신고한 물품이 심사받은 물품과 같으면 세관은 회신한 번호를 적용합니다.</p>
+  <div class="table"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>신청할 수 있는 사람</td><td>수출입하려는 자, 수출 물품의 제조자, 관세사·관세법인·통관취급법인</td></tr><tr><td>신청 방법</td><td>유니패스(인터넷), 우편, 방문</td></tr><tr><td>준비물</td><td>신청서, 물품설명서, 견본, 증빙서류</td></tr><tr><td>처리 기간</td><td>신청일부터 30일 (자료 보정, 위원회 심의 등에 걸리는 기간은 제외)</td></tr><tr><td>비용</td><td>분석이 필요한 물품은 품목당 3만원</td></tr><tr><td>결과에 이견이 있을 때</td><td>통지받은 날부터 30일 이내, 1회 재심사 신청</td></tr></tbody></table></div>
+  <p>견본을 준비하고 자료를 보완하는 시간까지 생각하면 한 달 이상 걸릴 수 있습니다. 발주한 뒤가 아니라 샘플을 받은 시점에 신청 여부를 정하는 편이 안전합니다.</p>
+  <div class="tipbox"><b>요약.</b> 제품 정보 정리 → HS코드 후보 확인 → 관세율과 수입 요건 확인 → 애매하면 관세사 검토 또는 사전심사 → 그다음에 발주. 순서만 지켜도 도착 후에 생기는 문제를 크게 줄일 수 있습니다.</div>
+  <h2>참고 자료</h2>
+  <ul><li><a href="https://unipass.customs.go.kr/clip/ctensrch/openULS0404009Q.do" target="_blank" rel="noopener">관세법령정보포털 — 품목분류 사전심사제도</a></li><li><a href="https://www.law.go.kr/법령/관세법시행령/제106조" target="_blank" rel="noopener">국가법령정보센터 — 관세법 시행령 제106조</a></li><li><a href="https://www.law.go.kr/법령/관세법" target="_blank" rel="noopener">국가법령정보센터 — 관세법</a></li></ul>
+  <p>이 글은 2026년 12월 기준의 일반 정보입니다. 실제 품목번호와 요건은 물품에 따라 다르므로 수입 전에 관세사나 관세청에 확인하시기 바랍니다.</p>
+
+  <div class="cta">
+    <h3>HS코드를 모르셔도 문의하실 수 있습니다</h3>
+    <p>제품 사진이나 사양서, 예상 수량을 보내주시면 수입 진행 가능 여부부터 함께 검토하겠습니다.</p>
+    <a href="../inquiry.html">거래 문의하기</a>
+  </div>
+</article>
+
+<footer class="ins-footer">
+<div class="wrap">
+<strong>METAS CORPORATION</strong>
+<p>메타스코퍼레이션 · 사업자등록번호 353-02-00683 · 부산광역시 해운대구 세실로 31</p>
+<p><a href="mailto:business@metas-corp.com">business@metas-corp.com</a> · <a href="http://pf.kakao.com/_SASyn" rel="noopener" target="_blank">카카오톡 채널 @메타스코퍼레이션</a></p>
+<p class="links"><a href="../business.html">사업분야</a><a href="../fee.html">수수료 안내</a><a href="../inquiry.html">거래 문의</a><a href="../privacy.html"><b>개인정보처리방침</b></a></p>
+<small>© 2026 METAS CORPORATION. All rights reserved.</small>
+</div>
+</footer>
+</body>
+</html>
