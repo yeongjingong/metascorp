@@ -107,6 +107,8 @@ article .crumb{font-size:13.5px;color:var(--muted);margin-bottom:14px}
 article .crumb a{color:var(--muted);text-decoration:none}article .crumb a:hover{text-decoration:underline}
 article .tags{display:flex;flex-wrap:wrap;gap:6px 14px;margin:34px 0 0;padding:0;list-style:none}
 article .tags li{margin:0;font-size:14px;color:var(--muted)}
+article .supply{border-left:4px solid var(--brand);background:#fff;padding:14px 18px;margin:0 0 26px;font-size:15.5px;line-height:1.7;color:var(--ink)}
+article .cta .who{color:var(--ink);font-size:15px}
 article .related{margin-top:52px;border-top:1px solid var(--line);padding-top:8px}
 article .related ul{margin:0;padding:0;list-style:none}
 article .related li{margin:0;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.55}
@@ -137,13 +139,11 @@ article .photos figcaption{font-size:14px;color:var(--muted);text-align:center;m
   <div class="meta">{{DATE}} · {{CATEGORY}}</div>
   <h1>{{TITLE}}</h1>
 
-{{BODY}}
+{{SUPPLY}}{{BODY}}
 {{TAGS}}
 
   <div class="cta">
-    <h3>{{CTA_TITLE}}</h3>
-    <p>{{CTA_TEXT}}</p>
-    <a href="../inquiry.html">거래 문의하기</a>
+{{CTA}}
   </div>
 {{RELATED}}
 </article>

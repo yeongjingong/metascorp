@@ -16,7 +16,15 @@ SRC = ROOT / "_blog" / "posts"
 SITE = "https://www.metas-corp.co.kr/"
 DEFAULT_IMAGE = SITE + "assets/og-metas-corporation.jpg"
 KST = datetime.timezone(datetime.timedelta(hours=9))
-CATEGORIES = ["공지", "수출 사례", "수입 사례", "제품 정보", "무역 정보"]
+CATEGORIES = ["공지", "수출 사례", "수입 사례", "제품 공급", "제품 정보", "무역 정보"]
+# 제품 공급 글: 관계사 메타스인터내셔널(주)이 공급하는 제품. 머리말에 supplier: pac 또는 coats
+# metas-intl.com이 열리면 SUPPLY_SITE에 주소를 넣고 다시 실행하면 모든 제품 공급 글에 링크가 붙습니다.
+SUPPLY_NAME, SUPPLY_MAIL, SUPPLY_SITE = "메타스인터내셔널(주)", "info@metas-intl.com", ""
+SUPPLIERS = {
+    "pac": "이 제품은 미국 Powder Alloy Corporation(PAC)의 한국 정식 판매처인 관계사 <b>메타스인터내셔널(주)</b>이 국내에 공급합니다.",
+    "coats": "이 제품은 산업재 B2B 회사인 관계사 <b>메타스인터내셔널(주)</b>이 영국 코츠(Coats)의 해외 공장에서 직접 수입해 국내에 공급하는 정품입니다.",
+}
+SUPPLY_PAST = " 본문의 공급 사례는 당시 메타스코퍼레이션이 진행한 거래입니다."
 REQUIRED = ["title", "excerpt", "date", "category"]
 # 사진: ![설명](blog/images/폴더/파일.webp "사진 아래 글") — 연속된 줄은 나란히 배치
 IMG = re.compile(r'!\[([^\]]+)\]\((blog/images/[\w./-]+)(?: "([^"]*)")?\)')
@@ -97,6 +105,8 @@ def check(path, meta, body, today):
             raise ValueError(f"머리말에 {k} 항목이 없습니다")
     if meta["category"] not in CATEGORIES:
         raise ValueError(f"category는 {' / '.join(CATEGORIES)} 중 하나여야 합니다")
+    if (meta["category"] == "제품 공급") != (meta.get("supplier") in SUPPLIERS):
+        raise ValueError(f"제품 공급 글에는 supplier({' / '.join(SUPPLIERS)})가 필요하고, 다른 분류에는 쓰지 않습니다")
     d = datetime.datetime.strptime(meta["date"], "%Y.%m.%d").date()
     if d.strftime("%Y.%m.%d") != meta["date"]:
         raise ValueError("날짜는 2026.01.05 형식이어야 합니다")
@@ -158,6 +168,16 @@ def related(url, posts):
     return f'  <section class="related"><h2>함께 읽으면 좋은 글</h2><ul>{items}</ul></section>'
 
 
+def cta(meta):
+    e = html.escape
+    title, text = e(meta.get("cta_title", CTA_TITLE)), e(meta.get("cta_text", CTA_TEXT))
+    if not meta.get("supplier"):
+        return f'    <h3>{title}</h3>\n    <p>{text}</p>\n    <a href="../inquiry.html">거래 문의하기</a>'
+    site = f' · <a class="plain" href="{SUPPLY_SITE}" target="_blank" rel="noopener">홈페이지</a>' if SUPPLY_SITE else ""
+    return (f'    <h3>{title}</h3>\n    <p>{text}</p>\n    <p class="who">제품·견적 문의: <b>{SUPPLY_NAME}</b> {SUPPLY_MAIL}{site}</p>\n'
+            f'    <a href="mailto:{SUPPLY_MAIL}">이메일로 견적 문의하기</a>')
+
+
 def fill(text, content, name):
     new, n = re.subn(r"<!--POSTS-->.*?<!--/POSTS-->", lambda m: f"<!--POSTS-->{content}<!--/POSTS-->", text, flags=re.S)
     if n != 1:
@@ -214,8 +234,8 @@ def main():
                           "DATE": meta["date"], "ISO": day.isoformat(), "ISOMOD": upd.isoformat(),
                           "CATEGORY": meta["category"], "BODY": render(body), "OGIMAGE": og, "IMAGE": html.escape(img),
                           "TAGS": '  <ul class="tags" aria-label="관련 키워드">' + "".join(f"<li>#{html.escape(t)}</li>" for t in tags) + "</ul>" if tags else "",
-                          "CTA_TITLE": html.escape(meta.get("cta_title", CTA_TITLE)),
-                          "CTA_TEXT": html.escape(meta.get("cta_text", CTA_TEXT)), "JSONLD": ld}
+                          "SUPPLY": f'  <p class="supply">{SUPPLIERS[meta["supplier"]]}{SUPPLY_PAST}</p>\n' if meta.get("supplier") else "",
+                          "CTA": cta(meta), "JSONLD": ld}
         except (ValueError, KeyError) as e:
             errors.append(f"{path.name}: {e}")
             continue
