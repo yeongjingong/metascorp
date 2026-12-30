@@ -9,7 +9,7 @@
 /* ---------- 헤더 ---------- */
 .ins-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .ins-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
-.ins-header .brand img{height:34px;width:auto;display:block}
+.ins-header .brand img{height:46px;width:auto;display:block}
 .ins-nav{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 .ins-nav a{display:block;padding:8px 13px;font-size:15px;font-weight:700;color:#24384a;text-decoration:none}
 .ins-nav a:hover,.ins-nav a[aria-current="page"]{color:var(--navy)}
@@ -112,7 +112,7 @@
 @media(max-width:720px){
   .ins .wrap{padding:0 18px}
   .ins-header .wrap{height:62px}
-  .ins-header .brand img{height:30px}
+  .ins-header .brand img{height:34px}
   .ins-hero .wrap{grid-template-columns:1fr;gap:28px;padding-top:44px;padding-bottom:40px}
   .ins-hero p{font-size:15px}
   .ins-archive{border-left:0;border-top:1px solid rgba(255,255,255,.22);padding:18px 0 0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
