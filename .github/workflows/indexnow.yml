@@ -1,0 +1,29 @@
+name: 검색엔진에 새 글 알리기 (IndexNow)
+on:
+  push:
+    branches: [main]
+    paths: ['blog/*.html']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 홈페이지 반영을 기다린 뒤 블로그 주소 전송
+        env:
+          KEY: 9064d3ef09dc3ab40d75cbf78486fb0b
+          HOST: www.metas-corp.co.kr
+        run: |
+          sleep 150
+          python3 - <<'PY' > body.json
+          import json, os
+          posts = json.load(open('blog/posts.json', encoding='utf-8'))
+          base = f"https://{os.environ['HOST']}/"
+          urls = [base, base + 'blog/'] + [base + p['url'] for p in posts if not p.get('draft') and p.get('published') is not False]
+          print(json.dumps({'host': os.environ['HOST'], 'key': os.environ['KEY'], 'keyLocation': base + os.environ['KEY'] + '.txt', 'urlList': urls}))
+          PY
+          for u in https://searchadvisor.naver.com/indexnow https://www.bing.com/indexnow; do
+            curl -sS -o /dev/null -w "$u %{http_code}\n" -H 'Content-Type: application/json; charset=utf-8' --data @body.json "$u" || true
+          done
