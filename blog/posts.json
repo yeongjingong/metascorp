@@ -34,6 +34,42 @@
     ]
   },
   {
+    "title": "PTFE 모노필라멘트 로드 공급 사례: 2.77mm 테프론 씰링 소재의 사양과 특성",
+    "excerpt": "지름 2.77mm PTFE 모노필라멘트 로드 60코일을 국내에 공급한 사례입니다. PTFE의 특성과 사용 온도, 공차와 연속 길이 등 발주할 때 정해야 할 항목을 정리했습니다.",
+    "url": "blog/ptfe-monofilament-rod.html",
+    "thumbnail": "blog/images/ptfe-monofilament-rod/thumb.webp",
+    "date": "2026.10.29",
+    "category": "제품 공급",
+    "alt": "스풀에 감은 흰색 PTFE 모노필라멘트 로드",
+    "tags": [
+      "PTFE 로드",
+      "PTFE 모노필라멘트",
+      "테프론 봉",
+      "씰링 소재",
+      "불소수지",
+      "테프론 코일",
+      "PTFE 특성"
+    ]
+  },
+  {
+    "title": "8% YSZ 파우더 약 1.8톤 수입: 입고할 때 라벨과 LOT, 성적서 확인하는 방법",
+    "excerpt": "2026년 9월 미국 PAC에서 열차폐 코팅용 8% YSZ 파우더 3,940 lb를 수입했습니다. 발주부터 통관까지의 일정과 용사 분말을 입고할 때 확인할 항목을 정리했습니다.",
+    "url": "blog/ysz-powder-incoming-inspection.html",
+    "thumbnail": "blog/images/ysz-powder-incoming-inspection/thumb.webp",
+    "date": "2026.10.29",
+    "category": "제품 공급",
+    "alt": "팔레트에 쌓은 PAC2008PLN-C 8% YSZ 파우더 상자",
+    "tags": [
+      "8% YSZ 파우더",
+      "YSZ 파우더",
+      "용사 분말",
+      "열차폐 코팅",
+      "입고 검사",
+      "PAC2008PLN-C",
+      "재료 성적서"
+    ]
+  },
+  {
     "title": "해외 소싱, 시작 전에 꼭 확인해야 할 다섯 가지",
     "excerpt": "공급처 검증, 샘플 확인, 결제 조건, 인증·통관 요건, 물류 비용까지 — 해외 소싱을 처음 시작할 때 반드시 짚어야 할 실무 포인트를 정리했습니다.",
     "url": "blog/global-sourcing-checklist.html",
@@ -154,7 +190,7 @@
   },
   {
     "title": "Al-Cr 합금 파우더 수입 사례: 위험물(UN 3208) 항공 운송 준비하기",
-    "excerpt": "알루미늄 60%, 크롬 40% Al-Cr 합금 파우더 50kg을 2025년 9월 항공으로 수입한 사례입니다. 위험물 분류와 포장, 필요한 서류, 발주부터 통관까지 걸린 기간을 정리했습니다.",
+    "excerpt": "알루미늄 60%, 크롬 40% Al-Cr 합금 파우더를 2025년 50kg, 2026년 250kg 항공으로 수입한 사례입니다. 위험물 분류와 포장, 필요한 서류, 통관까지 걸린 기간을 정리했습니다.",
     "url": "blog/al-cr-alloy-powder-air-import.html",
     "thumbnail": "blog/images/al-cr-alloy-powder-air-import/thumb.webp",
     "date": "2025.12.06",
@@ -244,6 +280,24 @@
     ]
   },
   {
+    "title": "브라질 닭고기 수입 사기 주의: 유명 회사 사칭 오퍼를 확인하는 방법",
+    "excerpt": "브라질 닭고기 대기업의 이름을 도용한 가짜 오퍼가 많습니다. 가짜 홈페이지와 메일을 구별하는 방법, 송금 전 확인 순서, 피해를 봤을 때 연락할 곳을 정리했습니다.",
+    "url": "blog/brazil-chicken-offer-scam.html",
+    "thumbnail": "blog/images/brazil-chicken-offer-scam/thumb.webp",
+    "date": "2023.05.13",
+    "category": "무역 정보",
+    "alt": "처음 받은 오퍼를 송금 전에 확인하는 다섯 단계",
+    "tags": [
+      "무역사기",
+      "브라질 닭고기",
+      "닭고기 수입",
+      "냉동 닭고기",
+      "회사 사칭",
+      "무역사기 예방",
+      "해외작업장"
+    ]
+  },
+  {
     "title": "버팔로 가죽과 소가죽 차이: 인도산 신발용 누벅 가죽 샘플 비교",
     "excerpt": "신발·안전화용 가죽의 원가를 낮추려는 업체를 위해 인도산 소가죽과 버팔로 누벅 가죽을 비교했습니다. 가격, 면적, 재단 수율, 표면 특징을 정리했습니다.",
     "url": "blog/india-buffalo-leather.html",
@@ -295,6 +349,24 @@
       "초음파탐상검사",
       "MTC",
       "특수금속 수입"
+    ]
+  },
+  {
+    "title": "선하증권(B/L) 종류 정리: 오리지널, 써렌더, 마스터, 하우스 B/L 차이",
+    "excerpt": "선하증권(B/L)은 누가 발행하고 어떻게 구분할까요. 오리지널과 써렌더 B/L, 마스터와 하우스 B/L, 클린 B/L의 차이를 실제 서류 사진과 함께 정리했습니다.",
+    "url": "blog/bill-of-lading-types.html",
+    "thumbnail": "blog/images/bill-of-lading-types/thumb.webp",
+    "date": "2022.09.23",
+    "category": "무역 정보",
+    "alt": "선하증권에 찍힌 SURRENDERED 도장",
+    "tags": [
+      "선하증권",
+      "B/L",
+      "써렌더 비엘",
+      "마스터 비엘",
+      "하우스 비엘",
+      "텔렉스 릴리즈",
+      "선적서류"
     ]
   },
   {
@@ -350,6 +422,24 @@
     ]
   },
   {
+    "title": "무역사기 피해 사례와 대응 방법: 파이프 388본을 주문했는데 160본이 왔습니다",
+    "excerpt": "중국에서 6m 파이프 388본을 수입했는데 160본만, 그것도 대부분 4.7m로 도착했습니다. 문제가 커진 과정과 선적 전 검사, 대한상사중재원 알선 등 대응 방법을 정리했습니다.",
+    "url": "blog/trade-fraud-short-shipment.html",
+    "thumbnail": "blog/images/trade-fraud-short-shipment/thumb.webp",
+    "date": "2022.08.22",
+    "category": "무역 정보",
+    "alt": "6m로 주문한 파이프가 4.7m로 측정된 줄자 사진",
+    "tags": [
+      "무역사기",
+      "무역사기 대응",
+      "무역 클레임",
+      "수량 부족",
+      "선적 전 검사",
+      "대한상사중재원",
+      "파이프 수입"
+    ]
+  },
+  {
     "title": "무역팀 아웃소싱 사례: 직원 채용 없이 해외 공급처 80곳을 조사한 방법",
     "excerpt": "무역 담당자가 없던 육류 납품 업체가 무역팀을 위탁해 해외 직접 구매로 전환한 사례입니다. 맡길 수 있는 업무와 어떤 회사에 맞는지 정리했습니다.",
     "url": "blog/trade-team-outsourcing-case.html",
@@ -364,6 +454,24 @@
       "수출대행",
       "무역업무 위탁",
       "해외 공급처 발굴"
+    ]
+  },
+  {
+    "title": "MOQ란? 최소주문수량이 있는 이유와 소량 수입 때 협의하는 방법",
+    "excerpt": "MOQ는 최소주문수량을 뜻합니다. 공장이 MOQ를 두는 이유를 원가 구조와 계산 예시로 설명하고, 처음 수입할 때 수량을 줄여 협의하는 방법을 정리했습니다.",
+    "url": "blog/what-is-moq.html",
+    "thumbnail": "blog/images/what-is-moq/thumb.webp",
+    "date": "2022.04.20",
+    "category": "무역 정보",
+    "alt": "주문 수량이 늘수록 1개당 단가가 내려가는 막대그래프",
+    "tags": [
+      "MOQ",
+      "MOQ 뜻",
+      "최소주문수량",
+      "소량 수입",
+      "중국 수입",
+      "OEM 생산",
+      "수입 원가"
     ]
   },
   {
