@@ -15,6 +15,8 @@ SRC = ROOT / "_blog" / "posts"
 SITE = "https://www.metas-corp.co.kr/"
 CATEGORIES = ["공지", "수출 사례", "수입 사례", "제품 정보", "무역 정보"]
 REQUIRED = ["title", "excerpt", "date", "category"]
+# 사진: ![설명](blog/images/폴더/파일.webp "사진 아래 글") — 연속된 줄은 나란히 배치
+IMG = re.compile(r'!\[([^\]]+)\]\((blog/images/[\w./-]+)(?: "([^"]*)")?\)')
 CTA_TITLE = "수입·수출 업무, 필요한 부분만 맡기실 수 있습니다"
 CTA_TEXT = "품목과 예상 수량, 거래 국가를 알려주시면 담당자가 검토하여 연락드리겠습니다."
 
@@ -67,6 +69,14 @@ def render(body):
             out.append(f'  <div class="table"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>')
         elif all(x.startswith("> ") for x in lines):
             out.append('  <div class="tipbox">' + inline(" ".join(x[2:] for x in lines)) + "</div>")
+        elif all(IMG.fullmatch(x) for x in lines):
+            figs = []
+            for alt, src, cap in (IMG.fullmatch(x).groups() for x in lines):
+                if not (ROOT / src).is_file():
+                    raise ValueError(f"사진 파일이 없습니다: {src}")
+                cap = f"<figcaption>{inline(cap)}</figcaption>" if cap else ""
+                figs.append(f'<figure><img src="{html.escape(src[5:])}" alt="{html.escape(alt)}" loading="lazy" decoding="async"/>{cap}</figure>')
+            out.append(f'  <div class="photos n{min(len(figs), 3)}">' + "".join(figs) + "</div>")
         elif re.match(r"#|<|```|!\[", head):
             raise ValueError(f"지원하지 않는 서식입니다: {head}")
         else:

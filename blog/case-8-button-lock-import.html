@@ -104,7 +104,14 @@ article th{background:#e8f3fb;color:var(--ink);font-weight:800;white-space:nowra
 article p a,article li a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
 html body article .tipbox,html body article .cta,html body article .cta a{border-radius:0}
 html body .ins-footer{text-align:left}
-@media(max-width:720px){html body article .lead{padding:0!important}article li{font-size:16px}article table{font-size:14.5px}}
+article .photos{display:grid;gap:12px;margin:26px 0}
+article .photos.n2{grid-template-columns:1fr 1fr}
+article .photos.n3{grid-template-columns:repeat(3,1fr)}
+article .photos figure{margin:0;min-width:0;display:flex;flex-direction:column}
+article .photos img{display:block;max-width:100%;height:auto;margin:0 auto}
+article .photos.n2 img,article .photos.n3 img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;border:1px solid var(--line);padding:10px}
+article .photos figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:8px}
+@media(max-width:720px){article .photos.n3{grid-template-columns:1fr 1fr}html body article .lead{padding:0!important}article li{font-size:16px}article table{font-size:14.5px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "문구점 사장님의 첫 직접 수입, 8버튼 자물쇠 1,500개", "description": "도매로만 상품을 들여오던 문구점이 중국 공장에서 직접 수입하기까지. 공장 15곳 문의부터 한-중 FTA 통관, 납품까지의 과정을 소개합니다.", "datePublished": "2026-12-30", "inLanguage": "ko", "mainEntityOfPage": "https://www.metas-corp.co.kr/blog/case-8-button-lock-import.html", "author": {"@type": "Organization", "name": "METAS CORPORATION", "url": "https://www.metas-corp.co.kr/"}, "publisher": {"@type": "Organization", "name": "METAS CORPORATION"}}</script>
 </head>
