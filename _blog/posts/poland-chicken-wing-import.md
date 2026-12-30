@@ -27,6 +27,9 @@ cta_text: 품목과 규격, 물량, 용도를 알려주시면 공급 가능 여�
 | 물량 | 23톤 |
 | 원산지 | 폴란드 |
 
+![자를 대고 크기를 확인하는 3 Joint Wing 닭날개](blog/images/poland-chicken-wing-import/size-check.webp "3 Joint Wing 크기 확인")
+![벌크로 포장한 냉동 닭날개](blog/images/poland-chicken-wing-import/frozen.webp "10kg 벌크 포장")
+
 ## 진행 순서
 
 1. **제품 확인.** 발주서를 보내기 전에 제품 사진을 받습니다. 제조사는 보통 생산 Lot별로 급속냉동 전 사진을 가지고 있습니다.
@@ -35,6 +38,9 @@ cta_text: 품목과 규격, 물량, 용도를 알려주시면 공급 가능 여�
 4. **잔금 70% 송금.** 서류 사본을 확인한 뒤 잔금을 보냈습니다. 잔금 입금 후 B/L을 Surrender 처리하면 원본 없이 화물을 찾을 수 있습니다.
 5. **도착과 화물 인도.** 선사의 도착통지서(A/N)를 받고 비용을 정산하면 화물인도지시서(D/O)가 나옵니다.
 6. **보세창고 입고.** 제품 상태를 확인하고 고객사의 냉동창고로 옮겨 보세품 입고를 마쳤습니다.
+
+![상자를 열어 확인한 냉동 닭날개](blog/images/poland-chicken-wing-import/arrival-1.webp "제품 상태 확인")
+![비닐 포장 안의 냉동 닭날개](blog/images/poland-chicken-wing-import/arrival-2.webp "포장 상태 확인")
 
 ## 선용품과 국내 유통용은 절차가 다릅니다
 

@@ -26,6 +26,8 @@ cta_text: 원하시는 제품의 사진과 크기, 예상 수량을 알려주시
 
 기준에 맞는 업체의 샘플을 먼저 들여와 검토한 뒤 최종 공급처를 정했습니다.
 
+![크기를 표시한 8인치 사각 야자나무 접시 샘플](blog/images/palm-leaf-plate-import/sample.webp "검토용 8인치 사각 접시 샘플")
+
 ![야자나무 잎으로 만든 원형 접시](blog/images/palm-leaf-plate-import/round-plate.webp "원형 접시")
 ![야자나무 잎으로 만든 사각 접시 세 가지 크기](blog/images/palm-leaf-plate-import/square-plate.webp "사각 접시")
 

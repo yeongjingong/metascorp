@@ -5,7 +5,7 @@ date: 2022.04.18
 updated: 2026.12.30
 category: 수입 사례
 thumbnail: blog/images/palm-leaf-plate-food-import-declaration/thumb.webp
-alt: 식품용으로 수입한 야자나무 사각 접시
+alt: 식품용으로 수입한 야자나무 접시
 tags: 수입식품 수입신고, 식품용 기구 수입, 접시 수입, 주방용품 수입, 인도 수입, 수입 서류
 cta_title: 식품용 그릇·주방용품 수입, 서류부터 확인해 드립니다
 cta_text: 제품의 재질과 사진, 제조국을 알려주시면 필요한 신고와 서류를 함께 검토하겠습니다.
@@ -18,6 +18,10 @@ cta_text: 제품의 재질과 사진, 제조국을 알려주시면 필요한 신
 [2018년에 처음 수입한 야자나무 접시](palm-leaf-plate-import.html)가 대부분 판매되면서 고객사가 재고 확보를 위해 2차 수입을 의뢰했습니다.
 
 이 접시는 캠핑용품으로 팔리지만 음식을 담는 제품입니다. 그래서 세관 수입신고와 함께 '수입식품안전관리 특별법'에 따른 수입식품등의 수입신고를 진행했습니다.
+
+![포장한 야자나무 원형 접시 묶음](blog/images/palm-leaf-plate-food-import-declaration/round.webp "원형 접시")
+![포장한 야자나무 사각 접시 묶음](blog/images/palm-leaf-plate-food-import-declaration/square.webp "사각 접시")
+![포장한 야자나무 그릇 묶음](blog/images/palm-leaf-plate-food-import-declaration/bowl.webp "그릇")
 
 ## 이번 수입에서 제조사에 받은 서류
 
