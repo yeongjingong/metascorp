@@ -16,7 +16,9 @@ SRC = ROOT / "_blog" / "posts"
 SITE = "https://www.metas-corp.co.kr/"
 DEFAULT_IMAGE = SITE + "assets/og-metas-corporation.jpg"
 KST = datetime.timezone(datetime.timedelta(hours=9))
-CATEGORIES = ["공지", "수출 사례", "수입 사례", "제품 공급", "제품 정보", "무역 정보"]
+CATEGORIES = ["공지", "수출 사례", "수입 사례", "무역 정보", "제품 정보", "제품 공급"]
+# 이 블로그의 중심은 메타스코퍼레이션의 무역대행이다. "제품 공급"(관계사 홍보)은 메인 화면과 무역대행 글의 관련 글에 넣지 않는다
+PROMO = "제품 공급"
 # 제품 공급 글: 관계사 메타스인터내셔널(주)이 공급하는 제품. 머리말에 supplier: pac, coats, materials(제조사 지정 없는 산업 소재) 중 하나
 # metas-intl.com이 열리면 SUPPLY_SITE에 주소를 넣고 다시 실행하면 모든 제품 공급 글에 링크가 붙습니다.
 SUPPLY_NAME, SUPPLY_MAIL, SUPPLY_SITE = "메타스인터내셔널(주)", "sales@metas-intl.com", ""
@@ -164,6 +166,8 @@ def related(url, posts):
     mine = set(me.get("tags", []))
     others = [p for p in posts if p["url"] != url and not p.get("draft") and p.get("published") is not False]
     others.sort(key=lambda p: (len(mine & set(p.get("tags", []))) * 2 + (p["category"] == me["category"]), p["date"]), reverse=True)
+    trade = [p for p in others if p["category"] != PROMO]
+    others = [p for p in others if p["category"] == PROMO][:1] + trade[:2] if me["category"] == PROMO else trade
     items = "".join(f'<li><a href="{html.escape(p["url"][5:])}">{html.escape(p["title"])}</a><small>{p["category"]} · {p["date"]}</small></li>'
                     for p in others[:3])
     return f'  <section class="related"><h2>함께 읽으면 좋은 글</h2><ul>{items}</ul></section>'
@@ -173,10 +177,14 @@ def cta(meta):
     e = html.escape
     title, text = e(meta.get("cta_title", CTA_TITLE)), e(meta.get("cta_text", CTA_TEXT))
     if not meta.get("supplier"):
-        return f'    <h3>{title}</h3>\n    <p>{text}</p>\n    <a href="../inquiry.html">거래 문의하기</a>'
+        return (f'    <h3>{title}</h3>\n    <p>{text}</p>\n    <a href="../inquiry.html">거래 문의하기</a>\n'
+                f'    <p class="agency">메타스코퍼레이션은 공급처와 바이어 발굴부터 조건 협의, 계약, 통관, 물류까지 지원하는 <b>무역대행</b> 회사입니다. '
+                f'<a href="../business.html">취급 분야</a> · <a href="../fee.html">무역대행 수수료 안내</a></p>')
     site = f' · <a class="plain" href="{SUPPLY_SITE}" target="_blank" rel="noopener">홈페이지</a>' if SUPPLY_SITE else ""
     return (f'    <h3>{title}</h3>\n    <p>{text}</p>\n    <p class="who">제품·견적 문의: <b>{SUPPLY_NAME}</b> {SUPPLY_MAIL}{site}</p>\n'
-            f'    <a href="mailto:{SUPPLY_MAIL}">이메일로 견적 문의하기</a>')
+            f'    <a href="mailto:{SUPPLY_MAIL}">이메일로 견적 문의하기</a>\n'
+            f'    <p class="agency">다른 품목의 수입·수출이 필요하신가요? <b>무역대행</b>은 메타스코퍼레이션이 지원합니다. '
+            f'<a href="../inquiry.html">무역대행 문의하기</a> · <a href="../fee.html">수수료 안내</a></p>')
 
 
 def fill(text, content, name):
@@ -275,7 +283,7 @@ def main():
             sitemap = re.sub(rf"(<loc>{re.escape(SITE + loc)}</loc><lastmod>)[^<]*", rf"\g<1>{newest}", sitemap)
         shown = [p for p in posts if not p.get("draft") and p.get("published") is not False]
         for name, text in (("blog/index.html", "\n" + "\n".join(row(p) for p in shown) + "\n"),
-                           ("index.html", "".join(home_card(p) for p in shown[:3]))):
+                           ("index.html", "".join(home_card(p) for p in [p for p in shown if p["category"] != PROMO][:3]))):
             writes[ROOT / name] = fill((ROOT / name).read_text(encoding="utf-8"), text, name)
         items = "".join(
             f"<item><title>{html.escape(p['title'])}</title><link>{SITE}{p['url']}</link><guid>{SITE}{p['url']}</guid>"

@@ -77,7 +77,7 @@
         .map(p=>({...p,href:resolvePath(p.url)})).filter(p=>p.href)
         .sort((a,b)=>dateOrder(b.date)-dateOrder(a.date))
         .filter(p=>!seen.has(p.href) && seen.add(p.href));
-      if(home) posts=posts.slice(0,Math.max(1,Number(grid.dataset.limit)||3));
+      if(home) posts=posts.filter(p=>p.category!=='제품 공급').slice(0,Math.max(1,Number(grid.dataset.limit)||3));
       if (!posts.length) { status('등록된 블로그 글이 없습니다.'); return; }
       grid.dataset.count=String(posts.length);
       grid.replaceChildren(...posts.map(renderCard));

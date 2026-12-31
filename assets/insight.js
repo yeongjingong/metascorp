@@ -1,7 +1,7 @@
 /* METAS 인사이트 목록 — blog/posts.json 하나만 읽어 주요 글·전체 게시글·카테고리·검색을 그립니다. */
 (() => {
   'use strict';
-  const CATEGORIES = ['공지', '수출 사례', '수입 사례', '제품 공급', '제품 정보', '무역 정보'];
+  const CATEGORIES = ['공지', '수출 사례', '수입 사례', '무역 정보', '제품 정보', '제품 공급'];
   const LEGACY = { '무역 실무': '무역 정보' };          // 이전 분류명 자동 변환
   const PAGE = 20;                                      // 한 번에 보여줄 개수
 
@@ -32,7 +32,7 @@
   /* 2. 주요 글: featured:true 글 우선, 없으면 최신순으로 최대 3개 */
   function renderFeatured() {
     const box = $('#insFeatured'); const sec = $('#insFeaturedSection');
-    const picks = [...state.posts.filter(p => p.featured), ...state.posts.filter(p => !p.featured)].slice(0, 3);
+    const picks = [...state.posts.filter(p => p.featured), ...state.posts.filter(p => !p.featured && p.category !== '제품 공급')].slice(0, 3);
     if (!picks.length) { sec.hidden = true; return; }
     sec.hidden = false;
     const [first, ...rest] = picks;
