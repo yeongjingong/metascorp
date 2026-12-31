@@ -19,10 +19,10 @@ KST = datetime.timezone(datetime.timedelta(hours=9))
 CATEGORIES = ["공지", "수출 사례", "수입 사례", "무역 정보", "제품 정보", "제품 공급"]
 # 이 블로그의 중심은 메타스코퍼레이션의 무역대행이다. "제품 공급"(관계사 홍보)은 메인 화면과 무역대행 글의 관련 글에 넣지 않는다
 PROMO = "제품 공급"
-# 제품 공급 글: 관계사 메타스인터내셔널(주)이 공급하는 제품. 머리말에 supplier: pac, coats, materials(제조사 지정 없는 산업 소재) 중 하나
+# 제품 공급 글: 관계사 메타스인터내셔널(주)이 공급하는 제품. 머리말에 supplier: pac, coats, materials(제조사 지정 없는 그 밖의 품목) 중 하나
 # metas-intl.com이 열리면 SUPPLY_SITE에 주소를 넣고 다시 실행하면 모든 제품 공급 글에 링크가 붙습니다.
 SUPPLY_NAME, SUPPLY_MAIL, SUPPLY_SITE = "메타스인터내셔널(주)", "sales@metas-intl.com", ""
-SUPPLY_INTRO = "세계 유수 제조사의 산업 소재를 한국 시장에 공급하는 글로벌 소재 전문기업, 관계사 <b>메타스인터내셔널(주)</b>의 제품과 관련 거래 사례를 소개합니다."
+SUPPLY_INTRO = "철강, 기계, 화학, 소재 등 산업 전반의 제품을 세계 유수 제조사에서 한국 시장에 공급하는 글로벌 산업재 전문기업, 관계사 <b>메타스인터내셔널(주)</b>의 제품과 관련 거래 사례를 소개합니다."
 SUPPLIERS = {
     "pac": SUPPLY_INTRO + " 메타스인터내셔널(주)은 미국 Powder Alloy Corporation(PAC)의 한국 공식 수입 및 공급사입니다.",
     "coats": SUPPLY_INTRO + " 메타스인터내셔널(주)은 영국 코츠(Coats) 재봉사의 한국 정식 수입 및 공급사입니다.",
