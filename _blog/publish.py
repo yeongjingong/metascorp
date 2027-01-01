@@ -91,7 +91,10 @@ def render(body):
                 if not (ROOT / src).is_file():
                     raise ValueError(f"사진 파일이 없습니다: {src}")
                 cap = f"<figcaption>{inline(cap)}</figcaption>" if cap else ""
-                figs.append(f'<figure><img src="{html.escape(src[5:])}" alt="{html.escape(alt)}" loading="lazy" decoding="async"/>{cap}</figure>')
+                # 크기를 미리 적어 불러오는 동안에도 자리를 비워 두고, 글의 사진은 바로 불러온다(늦게 불러오면 사진이 없는 글처럼 보임)
+                w, h = image_size(ROOT / src)
+                size = f' width="{w}" height="{h}"' if w and h else ""
+                figs.append(f'<figure><img src="{html.escape(src[5:])}" alt="{html.escape(alt)}"{size} decoding="async"/>{cap}</figure>')
             out.append(f'  <div class="photos n{min(len(figs), 3)}">' + "".join(figs) + "</div>")
         elif re.match(r"#|<|```|!\[", head):
             raise ValueError(f"지원하지 않는 서식입니다: {head}")
