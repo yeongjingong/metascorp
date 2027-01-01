@@ -122,6 +122,11 @@ def check(path, meta, body, today):
     thumb = meta.get("thumbnail", "")
     if thumb and not (ROOT / thumb).is_file():
         raise ValueError(f"썸네일 파일이 없습니다: {thumb}")
+    # 모든 글에는 대표 사진과, 본문을 설명하는 사진이나 그림이 1장 이상 있어야 한다
+    if not thumb:
+        raise ValueError("대표 사진(thumbnail)이 없습니다")
+    if not IMG.search(body):
+        raise ValueError("본문에 사진이나 그림이 없습니다. 내용을 설명하는 사진이나 그림을 1장 이상 넣으세요")
     return d
 
 
