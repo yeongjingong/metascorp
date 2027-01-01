@@ -35,6 +35,8 @@ html body .mh-band .mh-kicker,html body .ins-hero .ins-kicker{margin:0 0 14px;fo
 html body .mh-band h1,html body .ins-hero h1{margin:0;font-size:clamp(30px,3.6vw,44px);line-height:1.25;font-weight:900;letter-spacing:-.03em;color:#fff}
 html body .mh-band h1 em,html body .ins-hero h1 em{font-style:normal;color:#79dce0}
 html body .mh-band p.mh-lead{margin:18px 0 0;max-width:600px;font-size:16.5px;line-height:1.75;color:#cfe0ec}
+/* 모든 페이지의 제목 영역 높이를 같게 */
+@media(min-width:1021px){html body .mh-band .wrap,html body .ins-hero .wrap{min-height:350px}html body .mh-band .wrap{display:flex;flex-direction:column;justify-content:center}html body .ins-hero p:not(.ins-kicker),html body .mh-band p.mh-lead{max-width:640px}}
 @media(max-width:720px){
   html body .mh-band .wrap,html body .ins-hero .wrap{padding-top:42px;padding-bottom:38px}
   html body .mh-band p.mh-lead{font-size:15.5px}
@@ -77,3 +79,7 @@ html body .hp+.home-contact-panel{margin-top:18px}
   html body .hp+.home-contact-panel .home-contact-content>a.btn{grid-column:2;grid-row:1/3}
   html body .hp+.home-contact-panel .mx-contact-alt{grid-column:2;grid-row:3;margin-top:0}}
 @media(max-width:980px){html body .hp{grid-template-columns:1fr}}
+
+/* 글 목록 두 칸의 아래 선을 나란히 */
+html body .ins-row>a{height:100%;box-sizing:border-box}
+html body.ins main{min-height:62vh}
