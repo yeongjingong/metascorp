@@ -265,6 +265,38 @@ def fill(text, content, name):
     return new
 
 
+# 수입·수출 진행 절차. 첫 화면의 회사소개와 거래 문의 페이지에 같은 내용이 들어간다
+PROCESS = {
+    "import": ("IMPORT PROCESS", "수입 진행 절차", "해외 공급처 발굴부터 국내 통관·납품까지 전 과정을 관리합니다.", [
+        ("수입 상담 접수", "품목, 규격, 수량, 원산지, 희망 일정 등 기본 조건을 확인합니다."),
+        ("공급처 발굴 · 조건 검토", "해외 제조사와 공급처를 조사하고 가격, 품질, 거래 조건을 비교합니다."),
+        ("견적 · 계약 협의", "제품 가격, 국제 운송, 통관 비용과 거래 조건을 포함한 실행안을 제안합니다."),
+        ("생산 · 샘플 · 품질 검수", "생산 일정과 샘플을 확인하고 필요한 경우 출하 전 품질 검수를 진행합니다."),
+        ("국제 운송 · 수입 통관", "선적 일정, 국제 운송, 수입 신고와 국내 통관 절차를 일괄 관리합니다."),
+        ("국내 납품 · 사후관리", "지정 장소까지 납품하고 클레임, 재주문, 공급 일정 관리를 지원합니다.")]),
+    "export": ("EXPORT PROCESS", "수출 진행 절차", "바이어와 에이전트를 찾는 일부터 실사용자 영업, 수출 실행까지 지원합니다.", [
+        ("수출 상담 접수", "제품 정보, 목표 국가, 희망 거래 방식과 수출 목표를 확인합니다."),
+        ("시장 조사 · 바이어 발굴", "목표 시장을 조사하고 적합한 해외 바이어와 잠재 거래처를 찾습니다."),
+        ("에이전트 · 유통망 개발", "현지 에이전트, 수입자, 유통사를 찾아 협력 조건을 협의하고 판로를 만듭니다."),
+        ("실사용자 접촉 · 영업", "제품을 실제로 쓰는 회사의 담당자에게 메일과 전화로 직접 연락해 제품을 알리고 영업합니다."),
+        ("거래 제안 · 협상", "가격, 최소주문수량, 결제 조건, 인코텀즈와 계약 조건을 협의합니다."),
+        ("수출 실행 · 거래 확대", "통관과 선적, 현지 도착까지 관리하고 재주문과 에이전트 운영을 이어서 지원합니다.")]),
+}
+
+
+def process_home():
+    return "".join(f'<section class="pr" id="{k}Process" aria-labelledby="{k}ProcessHome"><div class="pr-head"><h3 id="{k}ProcessHome">{t}</h3><p>{d}</p></div><ol>'
+                   + "".join(f"<li><span>{i:02d}</span><strong>{a}</strong><p>{b}</p></li>" for i, (a, b) in enumerate(steps, 1))
+                   + "</ol></section>" for k, (_, t, d, steps) in PROCESS.items())
+
+
+def process_inquiry():
+    return "".join(f'<section aria-labelledby="{k}ProcessTitle" class="process-panel {k}-process"><div class="process-panel-head"><span class="process-kicker">{en}</span>'
+                   f'<h3 id="{k}ProcessTitle">{t}</h3><p>{d}</p></div><ol class="process-steps">'
+                   + "".join(f"<li><span>{i:02d}</span><div><strong>{a}</strong><p>{b}</p></div></li>" for i, (a, b) in enumerate(steps, 1))
+                   + "</ol></section>" for k, (en, t, d, steps) in PROCESS.items())
+
+
 def mark(text, key, content, name):
     new, n = re.subn(rf"<!--{key}-->.*?<!--/{key}-->", lambda m: f"<!--{key}-->{content}<!--/{key}-->", text, flags=re.S)
     if n != 1:
@@ -389,7 +421,9 @@ def main():
         for key, cats in (("INFO", ("무역정보",)), ("CASES", CASES), ("PRODUCTS", PRODUCTS)):
             picks = "".join(home_row(p) for p in [p for p in shown if p["category"] in cats and not p.get("supply")][:3])
             home = mark(home, key, picks, "index.html")
+        home = mark(home, "PROCESS", process_home(), "index.html")
         writes[ROOT / "index.html"] = mark(home, "GROUPS", groups(shown), "index.html")
+        writes[ROOT / "inquiry.html"] = mark((ROOT / "inquiry.html").read_text(encoding="utf-8"), "PROCESS", process_inquiry(), "inquiry.html")
         writes[ROOT / "business.html"] = mark(writes[ROOT / "business.html"], "GROUPS", groups(shown), "business.html")
         for name in STATIC:
             text = writes.get(ROOT / name) or (ROOT / name).read_text(encoding="utf-8")

@@ -83,3 +83,18 @@ html body .hp+.home-contact-panel{margin-top:18px}
 /* 글 목록 두 칸의 아래 선을 나란히 */
 html body .ins-row>a{height:100%;box-sizing:border-box}
 html body.ins main{min-height:62vh}
+
+/* 회사소개 안의 진행 절차 */
+html body .pr-wrap{display:grid;gap:34px;margin-top:44px!important}
+html body .pr{scroll-margin-top:92px}
+html body .pr-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:14px}
+html body .pr-head h3{margin:0;font-size:22px;font-weight:900;color:#fff}
+html body .pr-head p{margin:0;font-size:15.5px;color:#cfe0ec}
+html body .pr ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:0;padding:0;list-style:none;border:1px solid rgba(255,255,255,.2);border-top:3px solid #79dce0;background:rgba(255,255,255,.05)}
+html body .pr li{margin:0;padding:18px 16px 20px;border-left:1px solid rgba(255,255,255,.16)}
+html body .pr li:first-child{border-left:0}
+html body .pr li span{display:block;font-size:13px;font-weight:900;letter-spacing:.08em;color:#79dce0}
+html body .pr li strong{display:block;margin:6px 0 8px;font-size:16.5px;line-height:1.4;font-weight:900;color:#fff;word-break:keep-all}
+html body .pr li p{margin:0;font-size:14.5px;line-height:1.65;color:#cfe0ec;word-break:keep-all}
+@media(max-width:1100px){html body .pr ol{grid-template-columns:repeat(3,minmax(0,1fr))}html body .pr li:nth-child(3n+1){border-left:0}html body .pr li:nth-child(n+4){border-top:1px solid rgba(255,255,255,.16)}}
+@media(max-width:720px){html body .pr-wrap{gap:28px;margin-top:32px!important}html body .pr ol{grid-template-columns:1fr}html body .pr li{display:grid;grid-template-columns:34px 1fr;padding:15px 14px;border-left:0;border-top:1px solid rgba(255,255,255,.16)}html body .pr li:first-child{border-top:0}html body .pr li span{padding-top:3px}html body .pr li strong{margin:0 0 4px}html body .pr li p{grid-column:2;font-size:15px}}
