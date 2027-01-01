@@ -31,7 +31,7 @@
     grid.replaceChildren(element('p', 'post-status', message));
   }
   function thumbnail(post, container, cls) {
-    const label = ({'무역 실무':'무역 정보'})[post.category] || post.category || '무역 정보';
+    const label = ({'무역 실무':'무역정보','무역 정보':'무역정보'})[post.category] || post.category || '무역정보';
     const fallback = () => {
       container.className = cls + ' placeholder';
       container.replaceChildren();
@@ -48,7 +48,7 @@
   function renderCard(post) {
     const article = element('article', home ? 'home-insight-card' : 'blog-card');
     const link = element('a'); link.href = post.href;
-    const date = [({'무역 실무':'무역 정보'})[post.category] || post.category || '무역 정보', post.date].filter(Boolean).join(' · ');
+    const date = [({'무역 실무':'무역정보','무역 정보':'무역정보'})[post.category] || post.category || '무역정보', post.date].filter(Boolean).join(' · ');
     if (home) {
       const thumb = element('div'); thumbnail(post, thumb, 'post-thumb');
       const caption = element('div','home-insight-caption');

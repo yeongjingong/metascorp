@@ -1,8 +1,14 @@
-/* METAS 인사이트 목록 — blog/posts.json 하나만 읽어 주요 글·전체 게시글·카테고리·검색을 그립니다. */
+/* 무역정보(blog/index.html)와 수출입 사례(blog/cases.html) 목록 — blog/posts.json 하나만 읽어 그립니다. 탭 구성은 TABS에서 바꿉니다. */
 (() => {
   'use strict';
-  const CATEGORIES = ['공지', '수출 사례', '수입 사례', '무역 정보', '제품 정보', '제품 공급'];
-  const LEGACY = { '무역 실무': '무역 정보' };          // 이전 분류명 자동 변환
+  const CASES = document.body.dataset.section === 'cases';
+  // [탭 이름, 탭에 넣을 분류]. 첫 번째 탭이 처음 열립니다.
+  const INFO_TABS = [['무역정보', ['무역정보', '공지']], ['제품 정보', ['제품 정보']], ['제품 공급', ['제품 공급']]];
+  const CASE_TABS = [['전체', ['수출 사례', '수입 사례']], ['수출 사례', ['수출 사례']], ['수입 사례', ['수입 사례']]];
+  const TABS = CASES ? CASE_TABS : INFO_TABS;
+  const catsOf = (tabs) => [...new Set(tabs.flatMap(t => t[1]))];
+  const CATEGORIES = catsOf([...INFO_TABS, ...CASE_TABS]), HERE = catsOf(TABS);
+  const LEGACY = { '무역 실무': '무역정보', '무역 정보': '무역정보' };          // 이전 분류명 자동 변환
   const PAGE = 20;                                      // 한 번에 보여줄 개수
 
   const blogRoot = new URL('./', document.currentScript.src.replace(/assets\/insight\.js.*$/, 'blog/'));
@@ -10,14 +16,14 @@
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const arrowSvg = () => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'ins-arrow'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = '<path d="M7 17 17 7M8 7h9v9"/>'; return s; };
 
-  const state = { posts: [], cat: '전체', q: '', shown: PAGE };
+  const state = { posts: [], cat: TABS[0][0], q: '', shown: PAGE };
 
   function safeUrl(v) {
     const raw = String(v || '').trim(); if (!raw) return null;
     try { const u = new URL(raw.replace(/^blog\//, ''), blogRoot); return /^https?:$/.test(u.protocol) ? u.href : null; } catch { return null; }
   }
   function order(d) { const m = String(d || '').match(/^(\d{4})[.\/-](\d{1,2})[.\/-](\d{1,2})/); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : 0; }
-  function normCat(c) { c = String(c || '').trim(); c = LEGACY[c] || c; return CATEGORIES.includes(c) ? c : '무역 정보'; }
+  function normCat(c) { c = String(c || '').trim(); c = LEGACY[c] || c; return CATEGORIES.includes(c) ? c : '무역정보'; }
 
   function thumb(post) {
     const box = el('span', 'ins-thumb');
@@ -31,8 +37,9 @@
 
   /* 2. 주요 글: featured:true 글 우선, 없으면 최신순으로 최대 3개 */
   function renderFeatured() {
-    const box = $('#insFeatured'); const sec = $('#insFeaturedSection');
-    const picks = [...state.posts.filter(p => p.featured), ...state.posts.filter(p => !p.featured && p.category !== '제품 공급')].slice(0, 3);
+    const box = $('#insFeatured'); const sec = $('#insFeaturedSection'); if (!sec) return;
+    const first3 = state.posts.filter(p => TABS[0][1].includes(p.category));
+    const picks = [...first3.filter(p => p.featured), ...first3.filter(p => !p.featured)].slice(0, 3);
     if (!picks.length) { sec.hidden = true; return; }
     sec.hidden = false;
     const [first, ...rest] = picks;
@@ -54,8 +61,8 @@
   /* 3. 전체 게시글 */
   function renderTabs() {
     const tabs = $('#insTabs'); tabs.replaceChildren();
-    ['전체', ...CATEGORIES].forEach(c => {
-      const n = c === '전체' ? state.posts.length : state.posts.filter(p => p.category === c).length;
+    TABS.forEach(([c, cats]) => {
+      const n = state.posts.filter(p => cats.includes(p.category)).length;
       const li = el('li'); const b = el('button', '', c); b.type = 'button'; b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', String(state.cat === c)); b.append(el('small', '', String(n)));
       b.addEventListener('click', () => { state.cat = c; state.shown = PAGE; syncUrl(); renderTabs(); renderList(); });
@@ -64,8 +71,10 @@
   }
   function filtered() {
     const q = state.q.trim().toLowerCase();
-    return state.posts.filter(p => (state.cat === '전체' || p.category === state.cat) &&
-      (!q || [p.title, p.excerpt, p.category, ...(p.tags || [])].join(' ').toLowerCase().includes(q)));
+    // 검색할 때는 탭과 상관없이 두 페이지의 모든 글에서 찾는다
+    if (q) return state.posts.filter(p => [p.title, p.excerpt, p.category, ...(p.tags || [])].join(' ').toLowerCase().includes(q));
+    const cats = TABS.find(t => t[0] === state.cat)[1];
+    return state.posts.filter(p => cats.includes(p.category));
   }
   function renderList() {
     const list = $('#insList'); const items = filtered(); const pager = $('#insPager');
@@ -85,8 +94,14 @@
   }
   function syncUrl() {
     const u = new URL(location.href);
-    state.cat === '전체' ? u.searchParams.delete('c') : u.searchParams.set('c', state.cat);
+    state.cat === TABS[0][0] ? u.searchParams.delete('c') : u.searchParams.set('c', state.cat);
     history.replaceState(null, '', u);
+  }
+
+  // 예전 주소(index.html?c=수입 사례 등)로 들어오면 그 분류가 있는 페이지로 보낸다
+  let wanted = new URL(location.href).searchParams.get('c'); wanted = LEGACY[wanted] || wanted;
+  if (wanted && CATEGORIES.includes(wanted) && !HERE.includes(wanted)) {
+    location.replace(new URL((CASES ? 'index.html' : 'cases.html') + '?c=' + encodeURIComponent(wanted), blogRoot)); return;
   }
 
   async function load() {
@@ -103,9 +118,10 @@
       $('#insList').replaceChildren(el('li', 'ins-empty', '게시글을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.'));
       return;
     }
-    $('#insTotal').textContent = state.posts.length;
-    $('#insAllCount').textContent = state.posts.length + '개';
-    const c = new URL(location.href).searchParams.get('c'); if (CATEGORIES.includes(c)) state.cat = c;
+    const here = state.posts.filter(p => HERE.includes(p.category)).length;
+    $('#insTotal').textContent = here;
+    $('#insAllCount').textContent = here + '개';
+    if (wanted) { const t = TABS.find(x => x[0] === wanted) || TABS.find(x => x[1].includes(wanted)); if (t) state.cat = t[0]; }
     renderFeatured(); renderTabs(); renderList();
   }
 

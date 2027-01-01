@@ -4,7 +4,7 @@
   python3 _blog/publish.py          전체 원고를 검사하고 반영
   python3 _blog/publish.py --check  검사만 (파일을 바꾸지 않음)
 
-하는 일: blog/<파일이름>.html 생성, 목록(blog/posts.json, blog/index.html, index.html), sitemap.xml, rss.xml 갱신.
+하는 일: blog/<파일이름>.html 생성, 목록(blog/posts.json, blog/index.html, blog/cases.html, index.html), sitemap.xml, rss.xml 갱신.
 원고가 없는 기존 글은 건드리지 않습니다.
 """
 import datetime, html, json, re, sys
@@ -18,7 +18,9 @@ SRC = ROOT / "_blog" / "posts"
 SITE = "https://www.metas-corp.co.kr/"
 DEFAULT_IMAGE = SITE + "assets/og-metas-corporation.jpg"
 KST = datetime.timezone(datetime.timedelta(hours=9))
-CATEGORIES = ["공지", "수출 사례", "수입 사례", "무역 정보", "제품 정보", "제품 공급"]
+CATEGORIES = ["무역정보", "공지", "제품 정보", "제품 공급", "수출 사례", "수입 사례"]
+# 메뉴는 두 개: 수출·수입 사례는 blog/cases.html, 나머지는 blog/index.html
+CASES = ("수출 사례", "수입 사례")
 # 이 블로그의 중심은 메타스코퍼레이션의 무역대행이다. "제품 공급"(관계사 홍보)은 메인 화면과 무역대행 글의 관련 글에 넣지 않는다
 PROMO = "제품 공급"
 # 제품 공급 글: 관계사 메타스인터내셔널(주)이 공급하는 제품. 머리말에 supplier: pac, coats, materials(제조사 지정 없는 그 밖의 품목) 중 하나
@@ -35,6 +37,11 @@ REQUIRED = ["title", "excerpt", "date", "category"]
 IMG = re.compile(r'!\[([^\]]+)\]\((blog/images/[\w./-]+)(?: "([^"]*)")?\)')
 CTA_TITLE = "수입·수출 업무, 필요한 부분만 맡기실 수 있습니다"
 CTA_TEXT = "품목과 예상 수량, 거래 국가를 알려주시면 담당자가 검토하여 연락드리겠습니다."
+
+
+def section(category):
+    """분류가 속한 메뉴 이름과 목록 페이지"""
+    return ("수출입 사례", "cases.html") if category in CASES else ("무역정보", "index.html")
 
 
 def parse(path):
@@ -106,7 +113,7 @@ def render(body):
 
 
 def check(path, meta, body, today):
-    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", path.stem) or path.stem == "index":
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", path.stem) or path.stem in ("index", "cases"):
         raise ValueError("파일 이름은 영문 소문자·숫자·하이픈만 사용합니다")
     for k in REQUIRED:
         if not meta.get(k):
@@ -240,6 +247,8 @@ def main():
                     raise ValueError(f"연결한 글이 없습니다: {ref}")
             tags = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
             img, w, h, img_alt = og_image(body, title)
+            sec, sec_url = section(meta["category"])
+            here = ' aria-current="page"'
             org = {"@type": "Organization", "name": "METAS CORPORATION", "url": SITE,
                    "logo": {"@type": "ImageObject", "url": SITE + "assets/icon-512.png"}}
             ld = json.dumps({"@context": "https://schema.org", "@graph": [
@@ -249,7 +258,7 @@ def main():
                  "author": org, "publisher": org},
                 {"@type": "BreadcrumbList", "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "홈", "item": SITE},
-                    {"@type": "ListItem", "position": 2, "name": "인사이트", "item": SITE + "blog/"},
+                    {"@type": "ListItem", "position": 2, "name": sec, "item": SITE + "blog/" + ("" if sec_url == "index.html" else sec_url)},
                     {"@type": "ListItem", "position": 3, "name": title, "item": SITE + url}]}]},
                 ensure_ascii=False).replace("<", "\\u003c")
             kind = "image/webp" if img.endswith(".webp") else "image/jpeg"
@@ -257,7 +266,8 @@ def main():
                            [("", img), (":secure_url", img), (":type", kind), (":width", w), (":height", h), (":alt", img_alt)])
             pages[url] = {"TITLE": html.escape(title), "EXCERPT": html.escape(meta["excerpt"]), "SLUG": path.stem,
                           "DATE": meta["date"], "ISO": day.isoformat(), "ISOMOD": upd.isoformat(),
-                          "CATEGORY": meta["category"], "BODY": render(body), "OGIMAGE": og, "IMAGE": html.escape(img),
+                          "CATEGORY": meta["category"], "SECTION": sec, "SECURL": sec_url,
+                          "NAVINFO": here if sec_url == "index.html" else "", "NAVCASE": here if sec_url == "cases.html" else "", "BODY": render(body), "OGIMAGE": og, "IMAGE": html.escape(img),
                           "TAGS": '  <ul class="tags" aria-label="관련 키워드">' + "".join(f"<li>#{html.escape(t)}</li>" for t in tags) + "</ul>" if tags else "",
                           "SUPPLY": f'  <p class="supply">{SUPPLIERS[meta["supplier"]]}</p>\n' if meta.get("supplier") else "",
                           "CTA": cta(meta), "JSONLD": ld,
@@ -291,10 +301,11 @@ def main():
             v["RELATED"] = related(url, posts)
             writes[ROOT / url] = re.sub(r"\{\{(\w+)\}\}", lambda m: v[m.group(1)], template)
         newest = max(u for u, _, _ in live).isoformat()
-        for loc in ("", "blog/"):
+        for loc in ("", "blog/", "blog/cases.html"):
             sitemap = re.sub(rf"(<loc>{re.escape(SITE + loc)}</loc><lastmod>)[^<]*", rf"\g<1>{newest}", sitemap)
         shown = [p for p in posts if not p.get("draft") and p.get("published") is not False]
-        for name, text in (("blog/index.html", "\n" + "\n".join(row(p) for p in shown) + "\n"),
+        for name, text in (("blog/index.html", "\n" + "\n".join(row(p) for p in sorted((p for p in shown if p["category"] not in CASES), key=lambda p: p["category"] not in ("무역정보", "공지"))) + "\n"),
+                           ("blog/cases.html", "\n" + "\n".join(row(p) for p in shown if p["category"] in CASES) + "\n"),
                            ("index.html", "".join(home_card(p) for p in [p for p in shown if p["category"] != PROMO][:3]))):
             writes[ROOT / name] = fill((ROOT / name).read_text(encoding="utf-8"), text, name)
         items = "".join(
@@ -302,7 +313,7 @@ def main():
             f"<category>{p['category']}</category><description>{html.escape(p['excerpt'])}</description>"
             f"<pubDate>{format_datetime(datetime.datetime.strptime(p['date'], '%Y.%m.%d').replace(hour=9, tzinfo=KST))}</pubDate></item>\n"
             for p in shown[:50])
-        writes[ROOT / "rss.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>METAS 인사이트</title>'
+        writes[ROOT / "rss.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>메타스코퍼레이션 무역정보·수출입 사례</title>'
                                     f"<link>{SITE}blog/</link><description>수출입 사례, 제품 정보, 무역 실무 정보</description><language>ko</language>\n{items}</channel></rss>\n")
         en_files, en_urls = publish_en.build(sys.modules[__name__])
         for p in en_files:

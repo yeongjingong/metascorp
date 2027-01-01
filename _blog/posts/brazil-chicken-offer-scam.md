@@ -3,7 +3,7 @@ title: 브라질 닭고기 수입 사기 주의: 유명 회사 사칭 오퍼를 
 excerpt: 브라질 닭고기 대기업의 이름을 도용한 가짜 오퍼가 많습니다. 가짜 홈페이지와 메일을 구별하는 방법, 송금 전 확인 순서, 피해를 봤을 때 연락할 곳을 정리했습니다.
 date: 2023.05.13
 updated: 2026.12.31
-category: 무역 정보
+category: 무역정보
 thumbnail: blog/images/brazil-chicken-offer-scam/thumb.webp
 alt: 처음 받은 오퍼를 송금 전에 확인하는 다섯 단계
 tags: 무역사기, 브라질 닭고기, 닭고기 수입, 냉동 닭고기, 회사 사칭, 무역사기 예방, 무역대행

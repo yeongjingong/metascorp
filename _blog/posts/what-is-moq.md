@@ -3,7 +3,7 @@ title: MOQ란? 최소주문수량이 있는 이유와 소량 수입 때 협의�
 excerpt: MOQ는 최소주문수량을 뜻합니다. 공장이 MOQ를 두는 이유를 원가 구조와 계산 예시로 설명하고, 처음 수입할 때 수량을 줄여 협의하는 방법을 정리했습니다.
 date: 2022.04.20
 updated: 2026.12.31
-category: 무역 정보
+category: 무역정보
 thumbnail: blog/images/what-is-moq/thumb.webp
 alt: 주문 수량이 늘수록 1개당 단가가 내려가는 막대그래프
 tags: MOQ, MOQ 뜻, 최소주문수량, 소량 수입, 중국 수입대행, OEM 생산, 수입 원가

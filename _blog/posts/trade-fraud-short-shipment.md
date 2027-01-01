@@ -3,7 +3,7 @@ title: 무역사기 피해 사례와 대응 방법: 파이프 388본 중 160본�
 excerpt: 고객사의 중국산 파이프 수입 건에서 6m 388본 대신 4.7m 안팎 160본만 도착했습니다. 공급사의 수법과 위험 신호, 선적 전 검사와 대한상사중재원 알선 방법을 정리했습니다.
 date: 2022.08.22
 updated: 2026.12.31
-category: 무역 정보
+category: 무역정보
 thumbnail: blog/images/trade-fraud-short-shipment/thumb.webp
 alt: 6m로 주문한 파이프가 4.7m로 측정된 줄자 사진
 tags: 무역사기, 무역사기 대응, 무역 클레임, 수량 부족, 선적 전 검사, 대한상사중재원, 무역대행

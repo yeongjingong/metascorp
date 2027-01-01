@@ -82,3 +82,8 @@ ZIP 압축을 풀고 `metascorp-main/` 내부 전체 파일을 운영 사이트 
 - `inquiry.html`의 `GOOGLE_SCRIPT_URL`에 Apps Script 웹 앱 주소 입력 완료 → 문의 제출 시 business@metas-corp.com으로 메일 발송.
 - '관심 사업분야'에 '선택해 주세요' 기본값 추가(선택 안 하면 메일에 '미선택', 메일 제목에는 품명 표시).
 - 받는 메일 주소를 바꾸려면 Apps Script의 `RECEIVER_EMAIL`만 수정 후 '배포 관리 → 새 버전'으로 재배포.
+
+## 메뉴 개편 (2027-01-01)
+- "인사이트" 메뉴를 **무역정보**(`blog/index.html`)와 **수출입 사례**(`blog/cases.html`) 두 개로 나눴습니다.
+- 글의 분류(category)에 따라 자동으로 나뉩니다. 탭 구성은 `assets/insight.js`의 `INFO_TABS`, `CASE_TABS`에서 바꿉니다.
+- 예전 주소(`blog/index.html?c=수입 사례` 등)로 들어오면 새 페이지로 이동합니다. 글 주소는 바뀌지 않습니다.

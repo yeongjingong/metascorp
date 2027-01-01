@@ -2,7 +2,7 @@
 title: 무역대행이란? 맡길 수 있는 업무와 수수료, 회사 고르는 방법
 excerpt: 무역대행은 수입과 수출에 필요한 업무를 대신해 주는 서비스입니다. 맡길 수 있는 업무 범위와 수수료 기준, 진행 순서, 무역대행 회사를 고를 때 확인할 점을 정리했습니다.
 date: 2026.12.31
-category: 무역 정보
+category: 무역정보
 featured: true
 thumbnail: blog/images/what-is-trade-agency/thumb.webp
 alt: 무역대행의 뜻과 업무 범위를 소개하는 제목 그림

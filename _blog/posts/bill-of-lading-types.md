@@ -3,7 +3,7 @@ title: 선하증권(B/L) 종류 정리: 오리지널, 써렌더, 마스터, 하�
 excerpt: 선하증권(B/L)은 누가 발행하고 어떻게 구분할까요. 오리지널과 써렌더 B/L, 마스터와 하우스 B/L, 클린 B/L의 차이를 실제 서류 사진과 함께 정리했습니다.
 date: 2022.09.23
 updated: 2026.12.31
-category: 무역 정보
+category: 무역정보
 thumbnail: blog/images/bill-of-lading-types/thumb.webp
 alt: 선하증권에 찍힌 SURRENDERED 도장
 tags: 선하증권, B/L, 써렌더 비엘, 마스터 비엘, 하우스 비엘, 선적서류, 수입대행

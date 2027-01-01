@@ -3,8 +3,8 @@ title: 수입 견적보다 먼저, HS코드를 확인해야 하는 이유
 excerpt: HS코드는 관세율뿐 아니라 수입 요건까지 좌우합니다. 코드를 찾는 순서와, 판단이 어려울 때 쓰는 품목분류 사전심사를 정리했습니다.
 date: 2026.12.30
 updated: 2027.01.01
-category: 무역 정보
-thumbnail: blog/images/hs-code-before-import/thumb.webp
+category: 무역정보
+thumbnail: blog/images/hs-code-before-import/thumb-2.webp
 alt: 수입 견적보다 먼저 HS코드를 확인하자는 제목 그림
 tags: HS코드 조회, 품목분류 사전심사, 수입 관세율, 세관장확인대상, 수입 절차, 수입 통관, 수입대행
 cta_title: HS코드를 모르셔도 문의하실 수 있습니다

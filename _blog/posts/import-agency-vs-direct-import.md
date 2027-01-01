@@ -3,7 +3,7 @@ title: 수입대행과 직접 수입 비교: 어떤 경우에 맡기는 것이 �
 excerpt: 수입대행과 직접 수입을 비용, 시간, 위험, 명의 기준으로 비교했습니다. 처음 수입하는 사업자가 어떤 방식을 골라야 하는지 상황별로 정리하고 계산 예시를 담았습니다.
 date: 2026.12.31
 updated: 2027.01.01
-category: 무역 정보
+category: 무역정보
 thumbnail: blog/images/import-agency-vs-direct-import/thumb.webp
 alt: 수입대행과 직접 수입을 비교하는 제목 그림
 tags: 수입대행, 직접 수입, 수입대행 수수료, 중국 수입대행, 소량 수입, 수입 절차, 무역대행

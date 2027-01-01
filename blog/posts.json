@@ -5,7 +5,7 @@
     "url": "blog/find-overseas-buyers.html",
     "thumbnail": "blog/images/find-overseas-buyers/thumb.webp",
     "date": "2027.01.01",
-    "category": "무역 정보",
+    "category": "무역정보",
     "alt": "수입과 수출의 시작점 차이를 소개하는 제목 그림",
     "tags": [
       "해외 바이어 발굴",
@@ -23,7 +23,7 @@
     "url": "blog/export-agency-guide.html",
     "thumbnail": "blog/images/export-agency-guide/thumb.webp",
     "date": "2026.12.31",
-    "category": "무역 정보",
+    "category": "무역정보",
     "alt": "수출대행을 활용하는 방법을 소개하는 제목 그림",
     "tags": [
       "수출대행",
@@ -41,7 +41,7 @@
     "url": "blog/import-agency-vs-direct-import.html",
     "thumbnail": "blog/images/import-agency-vs-direct-import/thumb.webp",
     "date": "2026.12.31",
-    "category": "무역 정보",
+    "category": "무역정보",
     "alt": "수입대행과 직접 수입을 비교하는 제목 그림",
     "tags": [
       "수입대행",
@@ -59,7 +59,7 @@
     "url": "blog/what-is-trade-agency.html",
     "thumbnail": "blog/images/what-is-trade-agency/thumb.webp",
     "date": "2026.12.31",
-    "category": "무역 정보",
+    "category": "무역정보",
     "alt": "무역대행의 뜻과 업무 범위를 소개하는 제목 그림",
     "tags": [
       "무역대행",
@@ -112,9 +112,9 @@
     "title": "수입 견적보다 먼저, HS코드를 확인해야 하는 이유",
     "excerpt": "HS코드는 관세율뿐 아니라 수입 요건까지 좌우합니다. 코드를 찾는 순서와, 판단이 어려울 때 쓰는 품목분류 사전심사를 정리했습니다.",
     "url": "blog/hs-code-before-import.html",
-    "thumbnail": "blog/images/hs-code-before-import/thumb.webp",
+    "thumbnail": "blog/images/hs-code-before-import/thumb-2.webp",
     "date": "2026.12.30",
-    "category": "무역 정보",
+    "category": "무역정보",
     "alt": "수입 견적보다 먼저 HS코드를 확인하자는 제목 그림",
     "tags": [
       "HS코드 조회",
@@ -222,7 +222,7 @@
     "url": "blog/global-sourcing-checklist.html",
     "thumbnail": "blog/images/global-sourcing-checklist/thumb.webp",
     "date": "2026.06.11",
-    "category": "무역 정보",
+    "category": "무역정보",
     "alt": "해외 소싱 전에 확인할 다섯 가지를 소개하는 제목 그림",
     "tags": [
       "해외 소싱",
@@ -460,7 +460,7 @@
     "url": "blog/brazil-chicken-offer-scam.html",
     "thumbnail": "blog/images/brazil-chicken-offer-scam/thumb.webp",
     "date": "2023.05.13",
-    "category": "무역 정보",
+    "category": "무역정보",
     "alt": "처음 받은 오퍼를 송금 전에 확인하는 다섯 단계",
     "tags": [
       "무역사기",
@@ -550,7 +550,7 @@
     "url": "blog/bill-of-lading-types.html",
     "thumbnail": "blog/images/bill-of-lading-types/thumb.webp",
     "date": "2022.09.23",
-    "category": "무역 정보",
+    "category": "무역정보",
     "alt": "선하증권에 찍힌 SURRENDERED 도장",
     "tags": [
       "선하증권",
@@ -657,7 +657,7 @@
     "url": "blog/trade-fraud-short-shipment.html",
     "thumbnail": "blog/images/trade-fraud-short-shipment/thumb.webp",
     "date": "2022.08.22",
-    "category": "무역 정보",
+    "category": "무역정보",
     "alt": "6m로 주문한 파이프가 4.7m로 측정된 줄자 사진",
     "tags": [
       "무역사기",
@@ -728,7 +728,7 @@
     "url": "blog/what-is-moq.html",
     "thumbnail": "blog/images/what-is-moq/thumb.webp",
     "date": "2022.04.20",
-    "category": "무역 정보",
+    "category": "무역정보",
     "alt": "주문 수량이 늘수록 1개당 단가가 내려가는 막대그래프",
     "tags": [
       "MOQ",

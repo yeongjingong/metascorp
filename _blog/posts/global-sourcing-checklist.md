@@ -3,7 +3,7 @@ title: 해외 소싱, 시작 전에 꼭 확인해야 할 다섯 가지
 excerpt: 해외 소싱을 처음 시작할 때 확인할 다섯 가지입니다. 공급처 검증, 샘플과 선적 전 검수, 결제 조건, 인증과 통관 요건, 국내 도착 원가를 무역대행 실무 기준으로 정리했습니다.
 date: 2026.06.11
 updated: 2027.01.01
-category: 무역 정보
+category: 무역정보
 thumbnail: blog/images/global-sourcing-checklist/thumb.webp
 alt: 해외 소싱 전에 확인할 다섯 가지를 소개하는 제목 그림
 tags: 해외 소싱, 글로벌 소싱, 공급처 검증, 선적 전 검수, 수입 원가, 수입대행, 무역대행
