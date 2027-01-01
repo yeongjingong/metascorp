@@ -57,7 +57,7 @@ cta_text: 제품 소개서와 목표 국가, 월 생산 가능 수량을 알려�
 
 > **요약.** 수출대행을 맡기기 전에 영문 자료, FOB 가격, 공급 능력, 인증, 답변 담당자를 준비하세요. 계약할 때는 바이어 정보를 어떻게 공유할지 꼭 정해 두어야 합니다.
 
-기계를 설치까지 지원한 과정은 [말레이시아 톱밥기계 수출 사례](sawdust-machine-export-malaysia.html)에서 볼 수 있습니다. 시장 조사부터 선적까지의 과정은 [냉동 고등어 가나 수출 사례](frozen-mackerel-export-review.html)에서, 문의를 받고 견적까지 검토한 과정은 [산업기계 수출 검토 사례](briquette-machine-export-review.html)에서 볼 수 있습니다. 무역대행의 전체 업무는 [무역대행이란](what-is-trade-agency.html)에서 설명했습니다.
+기계를 설치까지 지원한 과정은 [말레이시아 톱밥기계 수출 사례](sawdust-machine-export-malaysia.html)에서 볼 수 있습니다. 수출 경험이 없던 업체의 첫 수출을 맡은 과정은 [냉동 고등어 가나 수출 사례](frozen-mackerel-export-review.html)에서, 문의를 받고 견적까지 검토한 과정은 [산업기계 수출 검토 사례](briquette-machine-export-review.html)에서 볼 수 있습니다. 무역대행의 전체 업무는 [무역대행이란](what-is-trade-agency.html)에서 설명했습니다.
 
 ## 참고 자료
 
