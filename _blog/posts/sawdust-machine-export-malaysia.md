@@ -4,14 +4,16 @@ excerpt: 국산 톱밥 생산 기계를 말레이시아 신규 공장에 수출�
 date: 2022.09.15
 updated: 2027.01.01
 category: 수출 사례
-thumbnail: blog/images/sawdust-machine-export-malaysia/thumb.webp
-alt: 컨테이너에 실어 고정한 톱밥 생산 기계
+thumbnail: blog/images/sawdust-machine-export-malaysia/thumb-photo.webp
+alt: 제작을 마친 국산 톱밥 생산 기계
 tags: 기계 수출, 톱밥기계, 말레이시아 수출, 산업기계 수출, 설비 수출, 수출대행, 컨테이너 적입
 cta_title: 기계 수출, 견적부터 설치 지원까지 함께합니다
 cta_text: 기계 사양과 목표 국가, 설치 지원 범위를 알려주시면 바이어 대응과 수출 절차를 함께 준비하겠습니다.
 ---
 
 기계 수출은 계약서에 서명한 뒤부터가 더 바쁩니다. 2020년 5월 메타스코퍼레이션이 국내 제조사의 수출 창구를 맡아 말레이시아에 톱밥 생산 기계를 보낸 사례입니다.
+
+![제작을 마친 톱밥 생산 기계와 전기 판넬, 컨베이어, 유압 장치](blog/images/sawdust-machine-export-malaysia/machine.webp "포장 전의 기계와 부속 설비")
 
 ## 유럽산과 비교하는 바이어를 설득한 이유
 
@@ -31,15 +33,21 @@ cta_text: 기계 사양과 목표 국가, 설치 지원 범위를 알려주시�
 
 **제작 과정을 보여 주었습니다.** 전체 일정표와 제작 중인 기계 사진을 함께 보내, 바이어가 공정을 직접 확인할 수 있게 했습니다.
 
+![공장에서 조립 중인 톱밥 기계의 분쇄부](blog/images/sawdust-machine-export-malaysia/making.webp "바이어에게 보낸 제작 과정 사진")
+
 **출장 대신 영문 자료를 만들었습니다.** 당시 현지 출장이 어려워 유압 호스와 전기 판넬 연결 방법을 영문 설명서와 동영상으로 만들었습니다. 바이어의 기술자가 이 자료로 설치와 시운전을 마쳤습니다.
 
 ## 컨테이너 안에서 흔들리지 않게
 
-![비닐로 싸고 나무 받침 위에 고정해 컨테이너에 실은 기계](blog/images/sawdust-machine-export-malaysia/container.webp "나무 받침에 고정해 적입한 기계")
+![비닐로 싸고 나무 받침 위에 고정해 컨테이너에 실은 기계](blog/images/sawdust-machine-export-malaysia/container-original.webp "나무 받침에 고정해 적입한 기계")
 
 무거운 기계는 바다에서 흔들리면 부딪히거나 넘어질 수 있습니다. 나무 받침(스키드) 위에 고정하고, 컨테이너에 실은 뒤 다시 묶어 움직이지 않게 했습니다.
 
+![비닐과 랩으로 감싸 나무 받침에 고정한 톱밥 기계](blog/images/sawdust-machine-export-malaysia/wrapped.webp "받침에 고정하고 감싼 기계")
+
 이후 바이어가 현지 공장에서 기계가 돌아가는 시운전 영상을 보내왔습니다.
+
+![톱밥 크기를 버니어 캘리퍼스로 재는 모습](blog/images/sawdust-machine-export-malaysia/output.webp "시운전 때 바이어가 보내온 톱밥 크기 사진")
 
 ## 기계를 수출하려는 제조사가 준비할 것
 

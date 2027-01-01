@@ -4,8 +4,8 @@ excerpt: 일반 강관으로 버티기 어려운 고압 배관용 단조 파이�
 date: 2022.04.18
 updated: 2027.01.01
 category: 수출 사례
-thumbnail: blog/images/forged-pipe-export-uae/thumb.webp
-alt: 수출 포장을 앞둔 두꺼운 단조 파이프
+thumbnail: blog/images/forged-pipe-export-uae/thumb-photo.webp
+alt: 가공을 마친 두께 80mm 단조 파이프의 단면
 tags: 단조 파이프, ASTM A694 F52, NACE MR0175, UAE 수출, 중동 수출, 구매확인서, 수출대행
 cta_title: 중동 프로젝트용 자재, 사양 검토부터 함께합니다
 cta_text: 재질과 치수, 적용 규격, 필요한 시험을 알려주시면 국내 제작처와 수출 절차를 검토하겠습니다.
@@ -26,16 +26,20 @@ cta_text: 재질과 치수, 적용 규격, 필요한 시험을 알려주시면 �
 - **ASTM A694 F52.** 고압 송유관·가스관에 쓰는 플랜지와 피팅, 부품용 단조강 규격입니다. 등급 숫자 52는 최소 항복강도 52ksi(360MPa)를 뜻합니다.
 - **NACE MR0175.** 황화수소가 있는 석유·가스 환경에서 갈라짐을 막기 위한 재료 요구사항입니다.
 
+![단조 파이프 표면에 찍은 A694 F52, 510 X 350 X 1550, NACE 표시](blog/images/forged-pipe-export-uae/marking.webp "제품에 직접 찍은 재질과 치수, NACE 표시")
+
 두 번째 조건을 빠뜨리고 견적하면 나중에 재질과 열처리, 경도 조건이 맞지 않을 수 있습니다. **적용 규격을 모두 적어 제작사에 전달하는 것**이 첫 단계입니다.
 
 ## 진행 과정
 
-![가공을 마친 단조 파이프의 단면](blog/images/forged-pipe-export-uae/pipe.webp "가공을 마친 단조 파이프")
+![가공을 마친 단조 파이프의 단면](blog/images/forged-pipe-export-uae/pipe-original.webp "가공을 마친 단조 파이프")
 
 1. 바이어의 사양을 검토하고 국내 제작사와 제작 조건을 확인했습니다.
 2. 제작을 마친 뒤 시험성적서(MTC)를 바이어에게 보냈습니다.
 3. 화학성분과 기계적 성질, 시험 결과를 확인한 바이어가 출하를 승인했습니다.
 4. 맞춤 상자로 포장해 수출했습니다.
+
+![방수포를 씌우고 모서리를 보강한 단조 파이프 수출 상자](blog/images/forged-pipe-export-uae/packing.webp "제품 길이에 맞춰 만든 수출 상자")
 
 ## 국내 제작사는 구매확인서를 챙기세요
 

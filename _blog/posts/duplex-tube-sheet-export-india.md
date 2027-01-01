@@ -4,8 +4,8 @@ excerpt: 듀플렉스 SA182 F51 단조 튜브시트를 인도 신규 바이어�
 date: 2022.06.27
 updated: 2027.01.01
 category: 수출 사례
-thumbnail: blog/images/duplex-tube-sheet-export-india/thumb.webp
-alt: 나무상자에 고정한 대형 듀플렉스 단조 원판
+thumbnail: blog/images/duplex-tube-sheet-export-india/thumb-photo.webp
+alt: 가공을 마친 대형 듀플렉스 단조 원판
 tags: 듀플렉스 수출, SA182 F51, 튜브시트, 인도 수출, ITP, PMI 검사, 수출대행
 cta_title: 까다로운 바이어의 기술 질문, 함께 답해 드립니다
 cta_text: 제품 사양과 바이어의 요구 조건을 보내주시면 협의할 항목과 제출 서류부터 정리해 드리겠습니다.
@@ -20,13 +20,13 @@ cta_text: 제품 사양과 바이어의 요구 조건을 보내주시면 협의�
 | 제품 | 튜브시트(관판)용 단조 원판 |
 | 재질 | SA182 F51 (듀플렉스 스테인리스강) |
 | 크기 | 바깥지름 1,185mm, 두께 166mm |
-| 수량 | 1개 (계산 무게 약 1.4톤) |
+| 수량 | 1개 (순중량 약 1.5톤) |
 | 비파괴검사 | 초음파(UT), 침투탐상(PT) |
 | 성적서 | EN 10204 3.1 |
 
 튜브시트는 열교환기 안에서 여러 개의 관을 붙잡아 주는 두꺼운 판입니다.
 
-![나무 받침과 각재로 고정한 대형 단조 원판](blog/images/duplex-tube-sheet-export-india/crate.webp "상자에 고정한 튜브시트 단조품")
+![방습제를 올리고 포장을 기다리는 대형 듀플렉스 단조 원판](blog/images/duplex-tube-sheet-export-india/forging.webp "포장 전의 튜브시트 단조품")
 
 ## 발주서를 받기까지가 더 길었습니다
 
@@ -53,7 +53,10 @@ ITP(Inspection & Test Plan)는 어떤 순서로 만들고 언제 무엇을 검�
 4. 비파괴검사 성적서
 5. PMI 검사 결과
 
-바이어가 서류를 모두 검토하고 승인한 뒤 출하했습니다.
+![비닐로 싸고 각재로 둘러 고정한 단조 원판](blog/images/duplex-tube-sheet-export-india/skid.webp "움직이지 않게 각재로 고정한 모습")
+![방수포를 씌운 튜브시트 수출 상자](blog/images/duplex-tube-sheet-export-india/crate-closed.webp "포장을 마친 수출 상자")
+
+바이어가 서류를 모두 검토하고 승인한 뒤 출하했습니다. 1.5톤짜리 원판이 배에서 밀리지 않도록 받침 위에 각재를 둘러 고정했습니다.
 
 > **요약.** 새 바이어와의 첫 거래는 기술 협의표와 ITP로 신뢰를 쌓습니다. 치수 기준과 검사 범위, 제출 서류를 발주 전에 확정하고, 방문이 어렵다면 영상으로 검사를 보여 주세요.
 

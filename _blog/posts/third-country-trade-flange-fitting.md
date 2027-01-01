@@ -4,7 +4,7 @@ excerpt: 중국에서 만든 플랜지와 단조 피팅을 두바이 고객사�
 date: 2022.04.18
 updated: 2027.01.01
 category: 수출 사례
-thumbnail: blog/images/third-country-trade-flange-fitting/thumb.webp
+thumbnail: blog/images/third-country-trade-flange-fitting/thumb-photo.webp
 alt: 수출 포장을 마치고 출하를 기다리는 배관자재 나무상자
 tags: 삼국간 거래, 중계무역, 스위치 비엘, Switch B/L, 플랜지 수출, 배관자재, 무역대행
 cta_title: 여러 나라가 얽힌 거래도 구조부터 정리해 드립니다
@@ -32,7 +32,8 @@ cta_text: 공급처와 구매처의 국가, 품목, 거래 조건을 알려주�
 3. **서류.** 제조사의 시험성적서(MTC)를 갖추고, 발주처가 보낸 제3자 검사기관 검사관의 검토를 받았습니다.
 4. **출하.** 수출용 나무상자로 포장해 납기 안에 내보냈습니다.
 
-![끈으로 묶어 출하를 기다리는 나무상자](blog/images/third-country-trade-flange-fitting/crates.webp "출하를 기다리는 배관자재")
+![방청 비닐을 깐 상자 안에 나란히 놓은 플랜지](blog/images/third-country-trade-flange-fitting/flanges.webp "포장 전에 확인한 플랜지")
+![끈으로 묶어 출하를 기다리는 나무상자](blog/images/third-country-trade-flange-fitting/crates-yard.webp "출하를 기다리는 배관자재")
 
 ## 스위치 B/L은 왜 쓰나
 
