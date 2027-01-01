@@ -2,11 +2,11 @@
 title: 재활용 재봉사 코츠 EcoVerde: Epic과 Gramax 차이, GRS 인증 정리
 excerpt: 코츠(Coats) EcoVerde는 100% 재활용 폴리에스터 재봉사입니다. Epic EcoVerde와 Gramax EcoVerde의 차이, GRS·OEKO-TEX 인증, 국내 공급 사례를 정리했습니다.
 date: 2025.12.31
-updated: 2026.12.30
+updated: 2027.01.01
 category: 제품 공급
 supplier: coats
-thumbnail: blog/images/coats-ecoverde-recycled-thread/thumb.webp
-alt: 베트남 코츠 공장에서 도착한 재봉사 상자
+thumbnail: blog/images/coats-ecoverde-recycled-thread/thumb-photo.webp
+alt: 비닐로 포장한 코츠 Epic EcoVerde 재봉사
 tags: 재활용 재봉사, 리사이클 재봉사, 친환경 재봉사, 코츠 EcoVerde, GRS 인증, 코츠 재봉사, 의류 부자재
 cta_title: 재활용 재봉사, 필요한 색상과 수량을 알려주세요
 cta_text: 품번이나 색상 번호, 콘 수량, 필요한 인증서를 알려주시면 납기와 공급 가능 여부를 안내해 드립니다.
@@ -14,7 +14,7 @@ cta_text: 품번이나 색상 번호, 콘 수량, 필요한 인증서를 알려�
 
 의류 브랜드가 재활용 원단을 쓰기 시작하면서 재봉사까지 재활용 소재로 맞춰 달라는 요청이 늘고 있습니다. 코츠(Coats) EcoVerde는 이런 용도로 만든 100% 재활용 폴리에스터 재봉사입니다.
 
-![베트남에서 도착한 코츠 재봉사 상자](blog/images/coats-ecoverde-recycled-thread/boxes.webp "베트남 공장에서 도착한 코츠 재봉사")
+![비닐로 포장한 검은색 코츠 Epic EcoVerde 재봉사](blog/images/coats-ecoverde-recycled-thread/epic-ecoverde-cone.webp "코츠 Epic EcoVerde AS, Tex 60, 3,000m")
 
 ## 페트병이 실이 되는 과정
 
@@ -49,6 +49,8 @@ cta_text: 품번이나 색상 번호, 콘 수량, 필요한 인증서를 알려�
 ![Epic EcoVerde 제품 라벨](blog/images/coats-ecoverde-recycled-thread/label.webp "라벨에서 품명, 규격, 색상 번호를 확인합니다")
 
 ## 국내 공급 사례
+
+![베트남에서 도착한 코츠 재봉사 상자](blog/images/coats-ecoverde-recycled-thread/boxes.webp "베트남 공장에서 도착한 코츠 재봉사")
 
 | 시기 | 내용 |
 |---|---|

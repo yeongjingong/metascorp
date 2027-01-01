@@ -2,17 +2,19 @@
 title: 코츠 재봉사 종류와 고르는 법: Astra·Epic·Gramax·Nylbond 비교
 excerpt: 코츠(Coats) 재봉사 Astra, Epic, Gramax, Nylbond의 차이를 소재와 강도, 용도별로 비교했습니다. 셔츠부터 가방까지 제품에 맞는 실을 고르는 기준을 확인하세요.
 date: 2026.02.22
-updated: 2026.12.30
+updated: 2027.01.01
 category: 제품 공급
 supplier: coats
-thumbnail: blog/images/coats-sewing-thread-types/thumb.webp
-alt: 코츠 Astra Quilt와 Epic 재봉사 제품 라벨
+thumbnail: blog/images/coats-sewing-thread-types/thumb-photo.webp
+alt: 상자에 담은 갈색 코츠 Epic 재봉사
 tags: 코츠 재봉사, 재봉사 종류, 코아사, 스판사, 퀼팅사, Coats Epic, Coats Astra, 봉제사
 cta_title: 제품에 맞는 재봉사를 찾아드립니다
 cta_text: 만드는 제품과 원단, 봉제 방식, 예상 수량을 알려주시면 맞는 재봉사와 규격을 추천해 드립니다.
 ---
 
 재봉사는 완제품에서 차지하는 비중이 작지만, 잘못 고르면 봉제선이 터지거나 생산 라인이 자주 멈춥니다. 영국 코츠(Coats)의 대표 재봉사 네 가지를 용도별로 비교했습니다.
+
+![상자에 담은 갈색 코츠 Epic 재봉사](blog/images/coats-sewing-thread-types/epic-cones.webp "코츠 Epic, 가운데 라벨에서 굵기와 색상 번호를 확인합니다")
 
 ## 한눈에 보는 비교
 
