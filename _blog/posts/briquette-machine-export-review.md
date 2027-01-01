@@ -1,8 +1,9 @@
 ---
 title: 연탄·숯 성형기 수출 검토 사례: 하루 생산량으로 기계 대수 계산하기
 excerpt: 해외에서 받은 연탄·숯 성형기 구매 문의를 국내 제조사와 함께 검토한 사례입니다. 크랭크식과 유압식의 생산량을 비교하고, 산업기계를 수출할 때 확인할 항목을 정리했습니다.
-date: 2026.12.30
-updated: 2026.12.31
+date: 2020.11.11
+published: 2026.12.30
+updated: 2027.01.01
 category: 수출 사례
 thumbnail: blog/images/briquette-machine-export-review/thumb.webp
 alt: 크랭크식과 유압식 성형기의 하루 생산량과 필요 대수 비교 그래프

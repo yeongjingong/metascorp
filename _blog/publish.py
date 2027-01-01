@@ -234,8 +234,10 @@ def main():
                 continue
             day = check(path, meta, body, today)
             upd = datetime.datetime.strptime(meta.get("updated", meta["date"]), "%Y.%m.%d").date()
-            if not day <= upd <= today:
-                raise ValueError("updated 날짜가 작성일보다 빠르거나 미래입니다")
+            # 사례 글의 date는 거래 시기다. 홈페이지에 처음 올린 날이 다르면 published에 적고, 검색엔진에는 그 날짜를 알린다
+            first = datetime.datetime.strptime(meta.get("published", meta["date"]), "%Y.%m.%d").date()
+            if not day <= first <= upd <= today:
+                raise ValueError("date, published, updated 순서가 맞지 않거나 미래 날짜입니다")
             url, title = f"blog/{path.stem}.html", meta["title"]
             if url not in by_url and (ROOT / url).exists():
                 raise ValueError(f"{url} 파일이 이미 있습니다. 다른 이름을 쓰세요")
@@ -252,7 +254,7 @@ def main():
                    "logo": {"@type": "ImageObject", "url": SITE + "assets/icon-512.png"}}
             ld = json.dumps({"@context": "https://schema.org", "@graph": [
                 {"@type": "BlogPosting", "headline": title, "description": meta["excerpt"], "image": [img],
-                 "datePublished": day.isoformat(), "dateModified": upd.isoformat(), "inLanguage": "ko",
+                 "datePublished": first.isoformat(), "dateModified": upd.isoformat(), "inLanguage": "ko",
                  "articleSection": meta["category"], "keywords": tags, "mainEntityOfPage": SITE + url,
                  "author": org, "publisher": org},
                 {"@type": "BreadcrumbList", "itemListElement": [
@@ -264,7 +266,7 @@ def main():
             og = "\n".join(f'<meta property="og:image{k}" content="{html.escape(str(v))}"/>' for k, v in
                            [("", img), (":secure_url", img), (":type", kind), (":width", w), (":height", h), (":alt", img_alt)])
             pages[url] = {"TITLE": html.escape(title), "EXCERPT": html.escape(meta["excerpt"]), "SLUG": path.stem,
-                          "DATE": meta["date"], "ISO": day.isoformat(), "ISOMOD": upd.isoformat(),
+                          "DATE": meta["date"], "ISO": first.isoformat(), "ISOMOD": upd.isoformat(),
                           "CATEGORY": meta["category"], "SECTION": sec, "SECURL": sec_url,
                           "NAVINFO": here if sec_url == "index.html" else "", "NAVCASE": here if sec_url == "cases.html" else "", "BODY": render(body), "OGIMAGE": og, "IMAGE": html.escape(img),
                           "TAGS": '  <ul class="tags" aria-label="관련 키워드">' + "".join(f"<li>#{html.escape(t)}</li>" for t in tags) + "</ul>" if tags else "",

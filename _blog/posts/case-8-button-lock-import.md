@@ -1,7 +1,8 @@
 ---
 title: 중국 자물쇠 수입대행 사례: 문구점 사장님의 첫 직접 수입 1,500개
 excerpt: 도매로만 상품을 들여오던 문구점이 중국 공장에서 직접 수입하기까지. 공장 15곳 문의부터 한-중 FTA 통관, 납품까지의 과정을 소개합니다.
-date: 2026.12.30
+date: 2017.04.24
+published: 2026.12.30
 updated: 2027.01.01
 category: 수입 사례
 thumbnail: blog/images/case-8-button-lock-import/thumb.webp
