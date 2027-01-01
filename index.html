@@ -37,13 +37,17 @@
 <link href="assets/fonts/pretendard/pretendardvariable-dynamic-subset.css" rel="stylesheet"/>
 <link href="assets/typography.css?v=20261122-v34" rel="stylesheet"/>
 <link href="assets/flat-corners.css?v=20261122-v3" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/header.css?v=20270101-v1"/>
+<script defer src="assets/header.js?v=20270101-v1"></script>
 </head>
 <body class="home-page" id="top">
 <a class="home-skip" href="#mainContent">본문 바로가기</a>
-<header class="home-header"><div class="wrap nav">
-<a aria-label="METAS CORPORATION 홈" class="brand" href="#top"><img alt="METAS CORPORATION" class="brand-logo" height="240" src="assets/metas-logo-transparent.png" width="720"/></a>
-<button aria-controls="homeNavList" aria-expanded="false" aria-label="메뉴 열기" class="menu-toggle" type="button"><span></span><span></span><span></span></button>
-<ul id="homeNavList"><li><a href="#about">회사소개</a></li><li><a href="#business">취급품목</a></li><li><a href="fee.html">수수료 안내</a></li><li><a href="blog/index.html">무역정보</a></li><li><a href="blog/cases.html">수출입 사례</a></li><li><a href="blog/notice.html">공지사항</a></li></ul><a class="top-cta" href="inquiry.html"><span class="home-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="5"></rect><path d="m2 7 10 7 10-7"></path></svg></span> 거래 문의하기</a></div></header>
+<header class="mh"><div class="mh-in">
+<a class="mh-logo" href="index.html" aria-label="METAS CORPORATION 홈"><img src="assets/metas-logo-transparent.png" alt="METAS CORPORATION" width="162" height="54"/></a>
+<button class="mh-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mhNav"><span></span><span></span><span></span></button>
+<nav class="mh-nav" id="mhNav" aria-label="주요 메뉴"><a href="index.html#about">회사소개</a><a href="business.html">취급품목</a><a href="blog/products.html">제품 정보</a><a href="fee.html">수수료 안내</a><a href="blog/index.html">무역정보</a><a href="blog/cases.html">수출입 사례</a><a href="blog/notice.html">공지사항</a></nav>
+<a class="mh-cta" href="inquiry.html">거래 문의하기</a>
+</div></header>
 <main id="mainContent">
 <section aria-labelledby="homeHeroTitle" class="home-hero">
 <div class="wrap home-hero-wrap mx-hero">
@@ -51,7 +55,7 @@
 <div class="home-kicker">GLOBAL TRADING PARTNER <span></span></div>
 <h1 id="homeHeroTitle">소재부터 완제품까지,<br/><span class="mx-nw"><em>글로벌 거래</em>를 연결합니다.</span></h1>
 <p>산업재·소비재·식품 등 다양한 품목의 글로벌 소싱과 수출입 무역을 지원합니다.</p>
-<div class="home-hero-actions"><a class="btn primary" href="#business">취급품목 살펴보기 <span class="home-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></span></a><a class="btn ghost" href="inquiry.html">거래 문의하기</a></div>
+<div class="home-hero-actions"><a class="btn primary" href="business.html">취급품목 살펴보기 <span class="home-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></span></a><a class="btn ghost" href="inquiry.html">거래 문의하기</a></div>
 </div>
 <aside class="mx-hero-side" aria-label="메타스 업무">
 <div class="mx-hero-label">WHAT WE DO</div>
@@ -81,6 +85,7 @@
 <div class="home-business-card-body"><span class="home-icon business-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5ZM3 7v10l9 5 9-5V7M12 12v10"></path></svg></span><div><h3>소비재 · 부자재</h3><p><span class="mx-seg">섬유·</span><wbr/><span class="mx-seg">가죽·</span><wbr/><span class="mx-seg">생활용품·</span><wbr/><span class="mx-seg">부자재</span></p></div></div></a><a aria-label="식품 · 기타 취급품목 자세히 보기" class="home-business-card reveal" href="business.html#food">
 <img alt="포장된 냉동육 및 냉동식품" decoding="async" height="620" loading="lazy" src="assets/home-food.webp?v=20261122-business-v2" width="620"/>
 <div class="home-business-card-body"><span class="home-icon business-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M20 4C10 3 4 8 4 15a5 5 0 0 0 5 5c7 0 12-7 11-16ZM4 20c3-5 7-8 12-11"></path></svg></span><div><h3>식품 · 기타</h3><p><span class="mx-seg">냉동식품·</span><wbr/><span class="mx-seg">기타 거래 품목</span></p></div></div></a></div>
+<div class="pg"><!--GROUPS--><b>품목별 제품 정보</b><a href="blog/products.html?c=%EB%B6%84%EB%A7%90%C2%B7%ED%8A%B9%EC%88%98%EC%86%8C%EC%9E%AC">분말·특수소재<small>9</small></a><a href="blog/products.html?c=%EC%9E%AC%EB%B4%89%EC%82%AC%C2%B7%EB%B6%80%EC%9E%90%EC%9E%AC">재봉사·부자재<small>9</small></a><a href="blog/products.html?c=%EA%B0%80%EC%A3%BD%C2%B7%EC%8B%A0%EB%B0%9C">가죽·신발<small>4</small></a><a href="blog/products.html?c=%EB%B0%B0%EA%B4%80%C2%B7%EC%84%A4%EB%B9%84">배관·설비<small>5</small></a><a href="blog/products.html?c=%EC%83%9D%ED%99%9C%C2%B7%ED%8F%AC%EC%9E%A5%EC%9E%AC">생활·포장재<small>4</small></a><a class="all" href="blog/products.html">제품 정보 전체 31편 보기 →</a><!--/GROUPS--></div>
 </div>
 </section>
 <section aria-labelledby="aboutTitle" class="mx-identity" id="about">
@@ -101,8 +106,12 @@
 </div>
 </section>
 <section aria-label="무역정보, 수출입 사례와 거래 문의 안내" class="home-section home-editorial">
-<div class="wrap home-editorial-grid"><div class="home-insights" id="blog"><div class="home-editorial-heading"><div><div class="home-kicker">TRADE GUIDE <span></span></div><h2>무역정보 · 수출입 사례</h2></div><a class="home-text-link" href="blog/index.html">전체 보기 <span class="home-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></span></a></div>
-<div aria-live="polite" class="blog-grid home-blog-grid" data-limit="3" data-post-view="home" id="latestBlogGrid"><!--POSTS--><article class="home-insight-card"><a href="blog/find-overseas-buyers.html"><div class="home-insight-caption"><span>무역정보 · 2027.01.01</span><h3>해외 바이어 발굴이 어려운 이유: 수입대행과 수출대행은 무엇이 다른가</h3><p>수출은 살 의사가 있는지 모르는 바이어를 찾아 설득하는 일부터 시작합니다. 수입과 다른 점, 바이어 발굴 순서, 첫 연락에 담을 내용, 수출대행 기간을 정하는 방법을 정리했습니다.</p></div></a></article><article class="home-insight-card"><a href="blog/what-is-trade-agency.html"><div class="home-insight-caption"><span>무역정보 · 2026.12.31</span><h3>무역대행이란? 맡길 수 있는 업무와 수수료, 회사 고르는 방법</h3><p>무역대행은 수입과 수출에 필요한 업무를 대신해 주는 서비스입니다. 맡길 수 있는 업무 범위와 수수료 기준, 진행 순서, 무역대행 회사를 고를 때 확인할 점을 정리했습니다.</p></div></a></article><article class="home-insight-card"><a href="blog/export-agency-guide.html"><div class="home-insight-caption"><span>무역정보 · 2026.12.31</span><h3>수출대행 활용법: 수출 담당자가 없는 제조사가 먼저 준비할 것</h3><p>수출 담당자가 없는 중소 제조사가 수출대행을 활용하는 방법입니다. 시작 전에 준비할 자료, 직접수출과 간접수출의 차이, 수출대행의 비용 방식과 진행 순서를 정리했습니다.</p></div></a></article><!--/POSTS--></div><noscript><a href="blog/index.html">블로그 전체 글 보기</a></noscript></div>
+<div class="wrap">
+<div class="hp" id="blog">
+<section aria-label="무역정보"><header><h2>무역정보</h2><a href="blog/index.html" aria-label="무역정보 전체 보기">전체 보기 →</a></header><!--INFO--><a class="hp-row" href="blog/find-overseas-buyers.html"><img src="blog/images/find-overseas-buyers/thumb.webp" alt="" width="72" height="72" loading="lazy"/><span><small>무역정보 · 2027.01.01</small><b>해외 바이어 발굴이 어려운 이유: 수입대행과 수출대행은 무엇이 다른가</b></span></a><a class="hp-row" href="blog/what-is-trade-agency.html"><img src="blog/images/what-is-trade-agency/thumb.webp" alt="" width="72" height="72" loading="lazy"/><span><small>무역정보 · 2026.12.31</small><b>무역대행이란? 맡길 수 있는 업무와 수수료, 회사 고르는 방법</b></span></a><a class="hp-row" href="blog/export-agency-guide.html"><img src="blog/images/export-agency-guide/thumb.webp" alt="" width="72" height="72" loading="lazy"/><span><small>무역정보 · 2026.12.31</small><b>수출대행 활용법: 수출 담당자가 없는 제조사가 먼저 준비할 것</b></span></a><!--/INFO--></section>
+<section aria-label="수출입 사례"><header><h2>수출입 사례</h2><a href="blog/cases.html" aria-label="수출입 사례 전체 보기">전체 보기 →</a></header><!--CASES--><a class="hp-row" href="blog/nitrile-glove-import-review.html"><img src="blog/images/nitrile-glove-import-review/thumb.webp" alt="" width="72" height="72" loading="lazy"/><span><small>수입 사례 · 2026.12.30</small><b>니트릴 장갑 수입 검토 사례: 식품용 신고와 표시, 무게별 견적 비교</b></span></a><a class="hp-row" href="blog/duplex-s31803-f51-round-bar.html"><img src="blog/images/duplex-s31803-f51-round-bar/thumb.webp" alt="" width="72" height="72" loading="lazy"/><span><small>수입 사례 · 2025.12.06</small><b>듀플렉스 S31803(F51) 라운드바 해외 소싱 사례: NORSOK M-630 재고 찾기</b></span></a><a class="hp-row" href="blog/coats-thread-vietnam-to-china.html"><img src="blog/images/coats-thread-vietnam-to-china/thumb-photo.webp" alt="" width="72" height="72" loading="lazy"/><span><small>수출 사례 · 2023.11.26</small><b>코츠 재봉사 삼국간 거래 사례: 베트남 공장에서 중국 봉제공장으로 바로 보내기</b></span></a><!--/CASES--></section>
+<section aria-label="제품 정보"><header><h2>제품 정보</h2><a href="blog/products.html" aria-label="제품 정보 전체 보기">전체 보기 →</a></header><!--PRODUCTS--><a class="hp-row" href="blog/steering-wheel-leather.html"><img src="blog/images/steering-wheel-leather/thumb.webp" alt="" width="72" height="72" loading="lazy"/><span><small>제품 정보 · 2025.08.31</small><b>자동차 스티어링 휠 가죽: 일반 가죽과 다른 시험 항목과 샘플 준비</b></span></a><a class="hp-row" href="blog/ppr-pipe-marine.html"><img src="blog/images/ppr-pipe-marine/thumb.webp" alt="" width="72" height="72" loading="lazy"/><span><small>제품 정보 · 2024.12.31</small><b>PP-R 배관이란: 선박 급수·냉온수 배관에 쓰는 이유와 선급 승인서 보는 법</b></span></a><a class="hp-row" href="blog/tata-shoe-oem-india.html"><img src="blog/images/tata-shoe-oem-india/thumb.webp" alt="" width="72" height="72" loading="lazy"/><span><small>제품 정보 · 2024.12.31</small><b>인도 신발 OEM·ODM 생산: TATA 공장에서 만드는 과정과 준비할 자료</b></span></a><!--/PRODUCTS--></section>
+</div>
 <aside class="home-contact-panel" id="contact"><div class="home-contact-content"><div class="home-kicker">CONTACT <span></span></div><h2>거래가 필요하신가요?</h2>
 <p>원하시는 품목과 거래 조건을 알려주시면 담당자가 검토하여 연락드리겠습니다.</p>
 <a class="btn light" href="inquiry.html"><span class="home-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="5"></rect><path d="m2 7 10 7 10-7"></path></svg></span> 거래 문의하기 <span class="home-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></span></a>
@@ -145,4 +154,4 @@
   window.addEventListener('resize',()=>{if(window.innerWidth>860)close();});
 })();
 </script>
-<script defer="" src="assets/blog-feed.js?v=20270101-v65"></script></body></html>
+</body></html>

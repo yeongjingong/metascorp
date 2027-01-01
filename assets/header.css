@@ -1,0 +1,79 @@
+/* 모든 페이지가 함께 쓰는 상단 메뉴, 제목 영역, 본문 폭. 메뉴 항목은 _blog/publish.py의 NAV에서 바꿉니다. (2027-01-01) */
+html body .mh{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border:0;border-bottom:1px solid #dde6ee;box-shadow:none;padding:0;margin:0}
+html body .mh .mh-in{display:flex;align-items:center;gap:20px;height:76px;max-width:1240px;margin:0 auto;padding:0 28px;box-sizing:border-box;min-height:0}
+html body .mh .mh-logo{flex:none;display:block;line-height:0;margin-left:-7px}
+html body .mh .mh-logo img{display:block;height:54px!important;width:162px!important;max-width:none;object-fit:contain}
+html body .mh .mh-nav{display:flex;align-items:stretch;gap:2px;height:100%;margin:0 0 0 auto;padding:0}
+html body .mh .mh-nav a{display:flex;align-items:center;padding:0 11px;font-size:15.5px;font-weight:700;line-height:1;letter-spacing:-.01em;color:#24384a;text-decoration:none;white-space:nowrap;border:0;box-shadow:none}
+html body .mh .mh-nav a:hover{color:#0a7183}
+html body .mh .mh-nav a[aria-current="page"]{color:#0a365a;font-weight:700;box-shadow:inset 0 -3px 0 #0a365a}
+html body .mh .mh-cta{flex:none;display:inline-flex;align-items:center;height:42px;padding:0 18px;margin:0;background:#0a365a;color:#fff;font-size:14.5px;font-weight:800;line-height:1;text-decoration:none;white-space:nowrap;border:0;border-radius:0;box-shadow:none}
+html body .mh .mh-cta:hover{background:#0b5fa8;color:#fff}
+html body .mh .mh-btn{display:none;flex:none;width:44px;height:44px;padding:0;border:1px solid #dde6ee;border-radius:0;background:#fff;color:#0a365a;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+html body .mh .mh-btn span{display:block;width:20px;height:2px;background:currentColor;transition:transform .2s,opacity .2s}
+html body .mh .mh-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+html body .mh .mh-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+html body .mh .mh-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:1020px){
+  html body .mh .mh-in{height:66px;gap:10px;position:relative}
+  html body .mh .mh-logo img{height:44px!important;width:132px!important}
+  html body .mh .mh-cta{margin-left:auto;order:2;height:40px;padding:0 14px;font-size:14px}
+  html body .mh .mh-btn{display:flex;order:3;width:40px;height:40px}
+  html body .mh .mh-nav{display:none;position:absolute;top:100%;left:0;right:0;height:auto;max-height:calc(100vh - 66px);overflow:auto;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid #dde6ee;box-shadow:0 16px 30px rgba(6,35,56,.14);padding:4px 28px 14px}
+  html body .mh .mh-nav.open{display:flex}
+  html body .mh .mh-nav a{padding:16px 2px;font-size:17px;border-bottom:1px solid #edf2f6}
+  html body .mh .mh-nav a:last-child{border-bottom:0}
+  html body .mh .mh-nav a[aria-current="page"]{box-shadow:none;color:#0a7183}
+}
+@media(max-width:720px){html body .mh .mh-in,html body .mh .mh-nav{padding-left:18px;padding-right:18px}}
+@media(max-width:360px){html body .mh .mh-cta{padding:0 10px;font-size:13px}}
+
+/* 제목 영역 */
+html body .mh-band,html body .ins-hero{background:linear-gradient(110deg,#071e39 0%,#0c3155 60%,#14546a 100%);color:#fff}
+html body .mh-band .wrap,html body .ins-hero .wrap{padding-top:60px;padding-bottom:58px}
+html body .mh-band .mh-kicker,html body .ins-hero .ins-kicker{margin:0 0 14px;font-size:13px;font-weight:900;letter-spacing:.16em;line-height:1.5;color:#79dce0}
+html body .mh-band h1,html body .ins-hero h1{margin:0;font-size:clamp(30px,3.6vw,44px);line-height:1.25;font-weight:900;letter-spacing:-.03em;color:#fff}
+html body .mh-band h1 em,html body .ins-hero h1 em{font-style:normal;color:#79dce0}
+html body .mh-band p.mh-lead{margin:18px 0 0;max-width:600px;font-size:16.5px;line-height:1.75;color:#cfe0ec}
+@media(max-width:720px){
+  html body .mh-band .wrap,html body .ins-hero .wrap{padding-top:42px;padding-bottom:38px}
+  html body .mh-band p.mh-lead{font-size:15.5px}
+}
+
+/* 본문 폭: 로고와 본문의 왼쪽 선을 맞춘다(글 상세의 본문 760px은 그대로) */
+html body#top .wrap,html body.ins .wrap,html body .ins-footer .wrap{max-width:1240px;padding-left:28px;padding-right:28px;box-sizing:border-box}
+@media(max-width:720px){html body#top .wrap,html body.ins .wrap,html body .ins-footer .wrap{padding-left:18px;padding-right:18px}}
+html body :where(#about,#business,#product-info,#all,#materials,#industrial,#chemical,#consumer,#food,#services-scope){scroll-margin-top:76px}
+
+/* 제품 정보 바로가기 (첫 화면, 취급품목) */
+html body .pg{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;padding:18px 20px;background:#eef5f8;border-left:4px solid #0a365a}
+html body .pg b{margin-right:8px;font-size:16.5px;font-weight:900;color:#0e2233}
+html body .pg a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;background:#fff;border:1px solid #cfdde7;color:#0a365a;font-size:15px;font-weight:700;text-decoration:none}
+html body .pg a small{margin-left:5px;font-size:13px;color:#4f6375}
+html body .pg a:hover{border-color:#0a365a}
+html body .pg a.all{margin-left:auto;background:#0a365a;border-color:#0a365a;color:#fff}
+html body .pg a.all:hover{background:#0b5fa8}
+@media(max-width:720px){html body .pg{padding:16px 14px;gap:8px}html body .pg b{width:100%;margin:0 0 2px}html body .pg a{padding:0 12px;font-size:14.5px}html body .pg a.all{margin-left:0;width:100%;justify-content:center}}
+html body .business-group-head .pg-link{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0}
+html body .pg+.business-groups{margin-top:20px}
+@media(min-width:721px){html body .business-group-head .pg-link{grid-column:2}}
+html body .business-group-head .pg-link a{font-size:15px;font-weight:800;color:#0b5fa8;text-decoration:underline;text-underline-offset:4px}
+
+/* 첫 화면 글 목록 세 칸 */
+html body .hp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+html body .hp section{display:flex;flex-direction:column;background:#fff;border:1px solid #dde6ee;border-top:3px solid #0a365a;padding:22px 20px 8px}
+html body .hp header{position:static;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:0;background:none;border:0;backdrop-filter:none}
+html body#top .hp h2{margin:0;font-size:22px;letter-spacing:-.02em;font-weight:900;color:#0e2233}
+html body .hp header a{flex:none;font-size:14.5px;font-weight:800;color:#0b5fa8;text-decoration:none}
+html body .hp header a:hover{text-decoration:underline;text-underline-offset:4px}
+html body .hp-row{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;padding:13px 0;border-top:1px solid #e6edf3;color:#0e2233;text-decoration:none}
+html body .hp-row img{display:block;width:72px;height:72px;object-fit:cover;background:#eef3f7}
+html body .hp-row small{display:block;font-size:13px;color:#4f6375}
+html body .hp-row b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:15.5px;line-height:1.5;font-weight:800;word-break:keep-all}
+html body .hp-row:hover b{text-decoration:underline;text-underline-offset:3px}
+html body .hp+.home-contact-panel{margin-top:18px}
+@media(min-width:861px){html body .hp+.home-contact-panel .home-contact-content{display:grid;grid-template-columns:1fr auto;column-gap:40px;align-items:center}
+  html body .hp+.home-contact-panel .home-contact-content>:is(.home-kicker,h2,p){grid-column:1}
+  html body .hp+.home-contact-panel .home-contact-content>a.btn{grid-column:2;grid-row:1/3}
+  html body .hp+.home-contact-panel .mx-contact-alt{grid-column:2;grid-row:3;margin-top:0}}
+@media(max-width:980px){html body .hp{grid-template-columns:1fr}}

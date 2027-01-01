@@ -7,6 +7,7 @@
 하는 일: blog/<파일이름>.html 생성, 목록(blog/posts.json, blog/index.html, blog/cases.html, blog/products.html, blog/notice.html, business.html, index.html), sitemap.xml, rss.xml 갱신.
 원고가 없는 기존 글은 건드리지 않습니다.
 """
+from urllib.parse import quote
 import datetime, html, json, re, sys
 from email.utils import format_datetime
 from pathlib import Path
@@ -43,7 +44,7 @@ CTA_TEXT = "품목과 예상 수량, 거래 국가를 알려주시면 담당자�
 def section(category):
     """분류가 속한 메뉴 이름, 메뉴 주소, 분류 목록 주소"""
     if category in PRODUCTS:
-        return "취급품목", "../business.html", "products.html"
+        return "제품 정보", "products.html", "products.html"
     if category in NOTICES:
         return "공지사항", "notice.html", "notice.html"
     name, url = ("수출입 사례", "cases.html") if category in CASES else ("무역정보", "index.html")
@@ -186,10 +187,37 @@ def row(p):
             f'<span class="ins-date">{e(shown_date(p))}</span></div><h3>{e(p["title"])}</h3><p>{e(p["excerpt"])}</p></div></a></li>')
 
 
-def home_card(p):
+# 모든 페이지의 상단 메뉴. 여기만 바꾸고 publish.py를 실행하면 전체 페이지에 반영된다
+NAV = [("회사소개", "index.html#about"), ("취급품목", "business.html"), ("제품 정보", "blog/products.html"), ("수수료 안내", "fee.html"),
+       ("무역정보", "blog/index.html"), ("수출입 사례", "blog/cases.html"), ("공지사항", "blog/notice.html")]
+STATIC = ("index.html", "business.html", "fee.html", "inquiry.html", "privacy.html",
+          "blog/index.html", "blog/cases.html", "blog/products.html", "blog/notice.html")
+
+
+def header(page, current=""):
+    """page: 페이지 주소, current: 밑줄로 표시할 메뉴 주소"""
+    def to(u):
+        return (u[5:] if u.startswith("blog/") else "../" + u) if page.startswith("blog/") else u
+    links = "".join(f'<a href="{to(u)}"{" aria-current=" + chr(34) + "page" + chr(34) if u == current else ""}>{n}</a>' for n, u in NAV)
+    return ('<header class="mh"><div class="mh-in">\n'
+            f'<a class="mh-logo" href="{to("index.html")}" aria-label="METAS CORPORATION 홈"><img src="{to("assets/metas-logo-transparent.png")}" alt="METAS CORPORATION" width="162" height="54"/></a>\n'
+            '<button class="mh-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mhNav"><span></span><span></span><span></span></button>\n'
+            f'<nav class="mh-nav" id="mhNav" aria-label="주요 메뉴">{links}</nav>\n'
+            f'<a class="mh-cta" href="{to("inquiry.html")}">거래 문의하기</a>\n</div></header>')
+
+
+def home_row(p):
     e = html.escape
-    return (f'<article class="home-insight-card"><a href="{e(p["url"])}"><div class="home-insight-caption"><span>{e(p["category"])} · {e(shown_date(p))}</span>'
-            f'<h3>{e(p["title"])}</h3><p>{e(p["excerpt"])}</p></div></a></article>')
+    return (f'<a class="hp-row" href="{e(p["url"])}"><img src="{e(p["thumbnail"])}" alt="" width="72" height="72" loading="lazy"/>'
+            f'<span><small>{e(p["category"])} · {e(shown_date(p))}</small><b>{e(p["title"])}</b></span></a>')
+
+
+def groups(shown):
+    """제품 정보 바로가기 줄 (첫 화면과 취급품목)"""
+    mine = [p for p in shown if p["category"] in PRODUCTS]
+    links = "".join(f'<a href="blog/products.html?c={quote(g)}">{g}<small>{n}</small></a>'
+                    for g in GROUPS if (n := sum(p.get("group") == g for p in mine)))
+    return f'<b>품목별 제품 정보</b>{links}<a class="all" href="blog/products.html">제품 정보 전체 {len(mine)}편 보기 →</a>'
 
 
 def product_card(p):
@@ -236,6 +264,13 @@ def fill(text, content, name):
     return new
 
 
+def mark(text, key, content, name):
+    new, n = re.subn(rf"<!--{key}-->.*?<!--/{key}-->", lambda m: f"<!--{key}-->{content}<!--/{key}-->", text, flags=re.S)
+    if n != 1:
+        raise SystemExit(f"{name}에 {key} 표시가 없습니다")
+    return new
+
+
 def main():
     dry = "--check" in sys.argv[1:]
     today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date()
@@ -275,7 +310,6 @@ def main():
             tags = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
             img, w, h, img_alt = og_image(body, title)
             sec, sec_url, cat_url = section(meta["category"])
-            here = ' aria-current="page"'
             org = {"@type": "Organization", "name": "METAS CORPORATION", "url": SITE,
                    "logo": {"@type": "ImageObject", "url": SITE + "assets/icon-512.png"}}
             ld = json.dumps({"@context": "https://schema.org", "@graph": [
@@ -285,7 +319,7 @@ def main():
                  "author": org, "publisher": org},
                 {"@type": "BreadcrumbList", "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "홈", "item": SITE},
-                    {"@type": "ListItem", "position": 2, "name": sec, "item": SITE + {"index.html": "blog/", "cases.html": "blog/cases.html", "notice.html": "blog/notice.html"}.get(sec_url, "business.html")},
+                    {"@type": "ListItem", "position": 2, "name": sec, "item": SITE + {"index.html": "blog/", "cases.html": "blog/cases.html", "notice.html": "blog/notice.html", "products.html": "blog/products.html"}[sec_url]},
                     {"@type": "ListItem", "position": 3, "name": title, "item": SITE + url}]}]},
                 ensure_ascii=False).replace("<", "\\u003c")
             kind = "image/webp" if img.endswith(".webp") else "image/jpeg"
@@ -293,8 +327,7 @@ def main():
                            [("", img), (":secure_url", img), (":type", kind), (":width", w), (":height", h), (":alt", img_alt)])
             pages[url] = {"TITLE": html.escape(title), "EXCERPT": html.escape(meta["excerpt"]), "SLUG": path.stem,
                           "DATE": meta.get("date_text", meta["date"]), "ISO": first.isoformat(), "ISOMOD": upd.isoformat(),
-                          "CATEGORY": meta["category"], "SECTION": sec, "SECURL": sec_url, "CATURL": cat_url, "NAVNOTICE": here if sec == "공지사항" else "", "NAVITEM": here if sec == "취급품목" else "",
-                          "NAVINFO": here if sec_url == "index.html" else "", "NAVCASE": here if sec_url == "cases.html" else "", "BODY": render(body), "OGIMAGE": og, "IMAGE": html.escape(img),
+                          "CATEGORY": meta["category"], "SECTION": sec, "SECURL": sec_url, "CATURL": cat_url, "HEADER": header(url, "blog/" + sec_url), "CRUMB": "" if cat_url == sec_url or meta["category"] == sec else f' › <a href="{cat_url}">{meta["category"]}</a>', "BODY": render(body), "OGIMAGE": og, "IMAGE": html.escape(img),
                           "TAGS": '  <ul class="tags" aria-label="관련 키워드">' + "".join(f"<li>#{html.escape(t)}</li>" for t in tags) + "</ul>" if tags else "",
                           "SUPPLY": f'  <p class="supply">{SUPPLIERS[meta["supplier"]]}</p>\n' if meta.get("supplier") else "",
                           "CTA": cta(meta), "JSONLD": ld,
@@ -343,16 +376,26 @@ def main():
                            ("blog/products.html", "\n" + "\n".join(row(p) for p in shown if p["category"] in PRODUCTS) + "\n"),
                            ("blog/notice.html", "\n" + "\n".join(row(p) for p in shown if p["category"] in NOTICES) + "\n"),
                            ("business.html", "".join(product_card(p) for p in [p for p in shown if p["category"] in PRODUCTS and not p.get("quiet")][:4])),
-                           ("blog/cases.html", "\n" + "\n".join(row(p) for p in shown if p["category"] in CASES) + "\n"),
-                           ("index.html", "".join(home_card(p) for p in [p for p in shown if not p.get("supply") and p["category"] not in NOTICES][:3]))):
+                           ("blog/cases.html", "\n" + "\n".join(row(p) for p in shown if p["category"] in CASES) + "\n")):
             writes[ROOT / name] = fill((ROOT / name).read_text(encoding="utf-8"), text, name)
         # 첫 화면 위쪽의 공지사항 두 줄(가장 최근 공지)
-        home = writes[ROOT / "index.html"]
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
         lines = "".join(f'<li><a href="{html.escape(p["url"])}">{html.escape(p["title"])}</a><time>{shown_date(p)}</time></li>' for p in [p for p in shown if p["category"] in NOTICES][:2])
         home, n = re.subn(r"<!--NOTICE-->.*?<!--/NOTICE-->", lambda m: f"<!--NOTICE-->{lines}<!--/NOTICE-->", home, flags=re.S)
         if n != 1:
             raise SystemExit("index.html에 NOTICE 표시가 없습니다")
-        writes[ROOT / "index.html"] = home
+        # 첫 화면 글 목록 세 칸(공급 글은 빼고 최근 3편씩)과 제품 정보 바로가기
+        for key, cats in (("INFO", ("무역정보",)), ("CASES", CASES), ("PRODUCTS", PRODUCTS)):
+            picks = "".join(home_row(p) for p in [p for p in shown if p["category"] in cats and not p.get("supply")][:3])
+            home = mark(home, key, picks, "index.html")
+        writes[ROOT / "index.html"] = mark(home, "GROUPS", groups(shown), "index.html")
+        writes[ROOT / "business.html"] = mark(writes[ROOT / "business.html"], "GROUPS", groups(shown), "business.html")
+        for name in STATIC:
+            text = writes.get(ROOT / name) or (ROOT / name).read_text(encoding="utf-8")
+            text, n = re.subn(r"<header[ >].*?</header>", lambda m: header(name, name), text, count=1, flags=re.S)
+            if n != 1:
+                raise SystemExit(f"{name}에 header가 없습니다")
+            writes[ROOT / name] = text
         items = "".join(
             f"<item><title>{html.escape(p['title'])}</title><link>{SITE}{p['url']}</link><guid>{SITE}{p['url']}</guid>"
             f"<category>{p['category']}</category><description>{html.escape(p['excerpt'])}</description>"

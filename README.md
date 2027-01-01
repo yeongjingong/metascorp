@@ -25,7 +25,7 @@ ZIP 압축을 풀고 `metascorp-main/` 내부 전체 파일을 운영 사이트 
 
 ## 메인 개선 및 블로그 연동 (2026-11-22 추가)
 - 전체 폭의 이미지 없는 네이비/청록 히어로, 중앙 정렬된 기업 메시지를 적용했습니다. 사업분야 4개 사진을 각각의 정사각형 WebP 파일로 교체했습니다.
-- `index.html`과 `blog/index.html`은 같은 `assets/blog-feed.js`를 사용해 `blog/posts.json`을 읽습니다. 메인은 최신 등록 글 최대 3개, 블로그는 전체를 최신순으로 표시합니다. 실제 등록 글 수가 1개면 1개만 표시하며 사업분야/수수료의 대체 카드는 없습니다.
+- 첫 화면의 글 목록 세 칸(무역정보, 수출입 사례, 제품 정보)과 공지, 제품 정보 바로가기는 `_blog/publish.py`가 채웁니다. `assets/blog-feed.js`는 더 쓰지 않습니다.
 - 새 글 등록: (1) `blog/` 아래 HTML과 필요 이미지 배포, (2) `blog/posts.json` 배열에 `title`, `excerpt`, `url`, `thumbnail`, `date`, `category`, `alt` 항목을 추가합니다. `url`은 `blog/글이름.html` 또는 `글이름.html`, `thumbnail`은 `blog/images/사진.webp` 또는 `images/사진.webp`로 작성합니다. 글 대표 이미지가 없으면 브랜드 텍스트가 표시됩니다. `date`는 `YYYY.MM.DD` 형식 권장. `draft: true` 또는 `published: false` 항목은 표시하지 않습니다. 메인 HTML/블로그 목록 HTML을 따로 편집할 필요는 없습니다. 정적 호스팅이므로 HTML 파일만 업로드하고 JSON에 등록하지 않으면 목록에 자동으로 등록되지는 않습니다.
 
 ## v3 개선 (2026-11-22)
@@ -88,4 +88,9 @@ ZIP 압축을 풀고 `metascorp-main/` 내부 전체 파일을 운영 사이트 
 - 글의 분류(category)에 따라 자동으로 나뉩니다. 탭 구성은 `assets/insight.js`의 `PAGES`에서 바꿉니다.
 - 예전 주소(`blog/index.html?c=수입 사례` 등)로 들어오면 새 페이지로 이동합니다. 글 주소는 바뀌지 않습니다.
 - "제품 공급"은 "제품 정보"로 합쳤습니다. 관계사 공급 글은 머리말의 `supplier`(posts.json의 `supply`)로 구분하며, 메인 화면에는 나오지 않습니다.
-- 제품 정보는 무역정보와 성격이 달라 **취급품목** 아래의 `blog/products.html`로 분리했습니다. 취급품목 페이지 하단에 최근 글 4편이 자동으로 나옵니다.
+- 제품 정보는 무역정보와 성격이 달라 `blog/products.html`로 분리했습니다. 취급품목 페이지 하단에 최근 글 4편이 자동으로 나옵니다.
+
+## 상단 메뉴 통일 (2027-01-01)
+- 모든 페이지의 상단 메뉴는 `_blog/publish.py`의 `NAV` 한 곳에서 만듭니다. 메뉴를 바꾸려면 `NAV`를 고치고 `python3 _blog/publish.py`를 실행하세요. 페이지의 `<header>`를 직접 고치면 다음 발행 때 되돌아갑니다.
+- 로고 크기, 글자 크기, 버튼, 제목 영역, 본문 폭은 `assets/header.css` 하나로 정합니다. 휴대폰 메뉴는 `assets/header.js`입니다.
+- **제품 정보**는 상단 메뉴에 따로 두었고, 첫 화면과 취급품목 페이지에 품목별 바로가기가 있습니다.
