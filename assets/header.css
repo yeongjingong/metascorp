@@ -100,3 +100,24 @@ html body .pr li p{margin:0;font-size:14.5px;line-height:1.65;color:#cfe0ec;word
 @media(max-width:720px){html body .pr-wrap{gap:28px;margin-top:32px!important}html body .pr ol{grid-template-columns:1fr}html body .pr li{display:grid;grid-template-columns:34px 1fr;padding:15px 14px;border-left:0;border-top:1px solid rgba(255,255,255,.16)}html body .pr li:first-child{border-top:0}html body .pr li span{padding-top:3px}html body .pr li strong{margin:0 0 4px}html body .pr li p{grid-column:2;font-size:15px}}
 /* 단계 제목 길이가 달라도 설명 첫 줄을 나란히 */
 @media(min-width:721px){html body .pr li{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start}}
+
+/* 회사소개: 밝은 바탕 (남색 면을 줄임) */
+html body#top .mx-identity{background:#f4f5f6;color:#1d2b36;padding:68px 0 72px}
+html body#top .mx-identity .home-kicker{color:#0a7183}
+html body#top .mx-identity .home-kicker span{background:#0a7183}
+html body#top .mx-identity h2{color:#15212b}
+html body#top .mx-identity-body p{color:#3b4a56}
+html body#top .mx-identity-body .mx-motto{color:#5b6872;border-top-color:#d5dade}
+html body#top .mx-identity-body .mx-motto b{color:#0a7183}
+html body#top .mx-identity-services,html body#top .mx-identity-services>a{border-color:#d5dade}
+html body#top .mx-identity-services>a,html body#top .mx-identity-services strong{color:#15212b}
+html body#top .mx-identity-services span{color:#0a7183}
+html body#top .mx-identity-services em{color:#55636e}
+html body#top .pr-head h3{color:#15212b}
+html body#top .pr-head p{color:#55636e}
+html body#top .pr ol{background:#fff;border-color:#dcdfe2;border-top-color:#2b3a45}
+html body#top .pr li{border-color:#e6e8ea}
+html body#top .pr li span{color:#0a7183}
+html body#top .pr li strong{color:#15212b}
+html body#top .pr li p{color:#4a5863}
+html body#top .home-editorial{background:#fff}
