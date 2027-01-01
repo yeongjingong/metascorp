@@ -11,6 +11,8 @@ import datetime, html, json, re, sys
 from email.utils import format_datetime
 from pathlib import Path
 
+import publish_en
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "_blog" / "posts"
 SITE = "https://www.metas-corp.co.kr/"
@@ -250,7 +252,9 @@ def main():
                           "CATEGORY": meta["category"], "BODY": render(body), "OGIMAGE": og, "IMAGE": html.escape(img),
                           "TAGS": '  <ul class="tags" aria-label="관련 키워드">' + "".join(f"<li>#{html.escape(t)}</li>" for t in tags) + "</ul>" if tags else "",
                           "SUPPLY": f'  <p class="supply">{SUPPLIERS[meta["supplier"]]}</p>\n' if meta.get("supplier") else "",
-                          "CTA": cta(meta), "JSONLD": ld}
+                          "CTA": cta(meta), "JSONLD": ld,
+                          "ALTLANG": "\n" + publish_en.alternates(SITE, path.stem) if publish_en.has_en(ROOT, path.stem) else "",
+                          "ENLINK": f' · <a href="en/{path.stem}.html" lang="en" hreflang="en">English</a>' if publish_en.has_en(ROOT, path.stem) else ""}
         except (ValueError, KeyError) as e:
             errors.append(f"{path.name}: {e}")
             continue
@@ -292,6 +296,13 @@ def main():
             for p in shown[:50])
         writes[ROOT / "rss.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>METAS 인사이트</title>'
                                     f"<link>{SITE}blog/</link><description>수출입 사례, 제품 정보, 무역 실무 정보</description><language>ko</language>\n{items}</channel></rss>\n")
+        en_files, en_urls = publish_en.build(sys.modules[__name__])
+        for p in en_files:
+            p.parent.mkdir(exist_ok=True)
+        writes.update(en_files)
+        for loc, mod in en_urls:
+            sitemap = re.sub(rf"  <url><loc>{re.escape(SITE + loc)}</loc>.*?</url>\n", "", sitemap)
+            sitemap = sitemap.replace("</urlset>", f"  <url><loc>{SITE}{loc}</loc><lastmod>{mod}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n</urlset>")
         writes[index_path] = json.dumps(posts, ensure_ascii=False, indent=2) + "\n"
         writes[map_path] = sitemap
     if not dry:
