@@ -179,7 +179,7 @@ def cta(meta):
     if not meta.get("supplier"):
         return (f'    <h3>{title}</h3>\n    <p>{text}</p>\n    <a href="../inquiry.html">거래 문의하기</a>\n'
                 f'    <p class="agency">메타스코퍼레이션은 공급처와 바이어 발굴부터 조건 협의, 계약, 통관, 물류까지 지원하는 <b>무역대행</b> 회사입니다. '
-                f'<a href="../business.html">취급 분야</a> · <a href="../fee.html">무역대행 수수료 안내</a></p>')
+                f'<a href="../business.html">취급품목</a> · <a href="../fee.html">무역대행 수수료 안내</a></p>')
     site = f' · <a class="plain" href="{SUPPLY_SITE}" target="_blank" rel="noopener">홈페이지</a>' if SUPPLY_SITE else ""
     return (f'    <h3>{title}</h3>\n    <p>{text}</p>\n    <p class="who">제품·견적 문의: <b>{SUPPLY_NAME}</b> {SUPPLY_MAIL}{site}</p>\n'
             f'    <a href="mailto:{SUPPLY_MAIL}">이메일로 견적 문의하기</a>\n'
