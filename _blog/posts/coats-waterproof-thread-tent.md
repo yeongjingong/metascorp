@@ -4,6 +4,7 @@ excerpt: 심실링 테이프 없이 재봉 구멍의 누수를 줄이는 방법�
 date: 2023.05.13
 updated: 2027.01.01
 category: 제품 정보
+group: 재봉사·부자재
 supplier: coats
 thumbnail: blog/images/coats-waterproof-thread-tent/thumb.webp
 alt: 녹색 코츠 Dual Duty 방수 재봉사 3콘

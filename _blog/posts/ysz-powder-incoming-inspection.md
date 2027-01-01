@@ -4,6 +4,7 @@ excerpt: 2026년 9월 미국 PAC에서 열차폐 코팅용 8% YSZ 파우더 3,94
 date: 2026.10.29
 updated: 2027.01.01
 category: 제품 정보
+group: 분말·특수소재
 supplier: pac
 thumbnail: blog/images/ysz-powder-incoming-inspection/thumb.webp
 alt: 팔레트에 쌓은 PAC2008PLN-C 8% YSZ 파우더 상자

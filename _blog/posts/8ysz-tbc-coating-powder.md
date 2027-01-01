@@ -4,6 +4,7 @@ excerpt: 가스터빈과 항공기 엔진의 열차폐 코팅(TBC)에 쓰는 8% 
 date: 2026.06.07
 updated: 2027.01.01
 category: 제품 정보
+group: 분말·특수소재
 supplier: pac
 thumbnail: blog/images/8ysz-tbc-coating-powder/thumb.webp
 alt: 창고에 입고된 PAC2008PLN-C 8% YSZ 파우더 팔레트

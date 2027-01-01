@@ -4,6 +4,7 @@ excerpt: 코츠(Coats) 재봉사 Astra, Epic, Gramax, Nylbond의 차이를 소�
 date: 2026.02.22
 updated: 2027.01.01
 category: 제품 정보
+group: 재봉사·부자재
 supplier: coats
 thumbnail: blog/images/coats-sewing-thread-types/thumb-photo.webp
 alt: 상자에 담은 갈색 코츠 Epic 재봉사

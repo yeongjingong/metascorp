@@ -4,6 +4,7 @@ excerpt: 지름 2.77mm PTFE 모노필라멘트 로드 60코일을 국내에 공�
 date: 2026.10.29
 updated: 2027.01.01
 category: 제품 정보
+group: 분말·특수소재
 supplier: materials
 thumbnail: blog/images/ptfe-monofilament-rod/thumb.webp
 alt: 스풀에 감은 흰색 PTFE 모노필라멘트 로드

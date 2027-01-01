@@ -4,7 +4,7 @@
   python3 _blog/publish.py          전체 원고를 검사하고 반영
   python3 _blog/publish.py --check  검사만 (파일을 바꾸지 않음)
 
-하는 일: blog/<파일이름>.html 생성, 목록(blog/posts.json, blog/index.html, blog/cases.html, blog/products.html, business.html, index.html), sitemap.xml, rss.xml 갱신.
+하는 일: blog/<파일이름>.html 생성, 목록(blog/posts.json, blog/index.html, blog/cases.html, blog/products.html, blog/notice.html, business.html, index.html), sitemap.xml, rss.xml 갱신.
 원고가 없는 기존 글은 건드리지 않습니다.
 """
 import datetime, html, json, re, sys
@@ -19,8 +19,8 @@ SITE = "https://www.metas-corp.co.kr/"
 DEFAULT_IMAGE = SITE + "assets/og-metas-corporation.jpg"
 KST = datetime.timezone(datetime.timedelta(hours=9))
 CATEGORIES = ["무역정보", "공지", "제품 정보", "수출 사례", "수입 사례"]
-# 목록은 세 곳: 수출입 사례(blog/cases.html), 취급품목 아래의 제품 정보(blog/products.html), 나머지는 무역정보(blog/index.html)
-CASES, PRODUCTS = ("수출 사례", "수입 사례"), ("제품 정보",)
+# 목록은 네 곳: 무역정보(blog/index.html), 수출입 사례(blog/cases.html), 취급품목 아래의 제품 정보(blog/products.html), 회사소개 아래의 공지사항(blog/notice.html)
+CASES, PRODUCTS, NOTICES = ("수출 사례", "수입 사례"), ("제품 정보",), ("공지",)
 # 이 블로그의 중심은 메타스코퍼레이션의 무역대행이다. 관계사 공급 글(머리말에 supplier가 있는 제품 정보 글)은 메인 화면과 무역대행 글의 관련 글에 넣지 않는다
 # 공급 글: 관계사 메타스인터내셔널(주)이 공급하는 제품. 머리말에 supplier: pac, coats, materials(제조사 지정 없는 그 밖의 품목) 중 하나
 # metas-intl.com이 열리면 SUPPLY_SITE에 주소를 넣고 다시 실행하면 모든 공급 글에 링크가 붙습니다.
@@ -31,6 +31,8 @@ SUPPLIERS = {
     "coats": SUPPLY_INTRO + " 메타스인터내셔널(주)은 영국 코츠(Coats) 재봉사의 한국 정식 수입 및 공급사입니다.",
     "materials": SUPPLY_INTRO,
 }
+# 제품 정보 글의 품목 묶음(목록 화면의 탭). 바꾸면 assets/insight.js의 GROUPS도 같이 바꾼다
+GROUPS = ["분말·특수소재", "재봉사·부자재", "가죽·신발", "배관·설비", "생활·포장재"]
 REQUIRED = ["title", "excerpt", "date", "category"]
 # 사진: ![설명](blog/images/폴더/파일.webp "사진 아래 글") — 연속된 줄은 나란히 배치
 IMG = re.compile(r'!\[([^\]]+)\]\((blog/images/[\w./-]+)(?: "([^"]*)")?\)')
@@ -42,6 +44,8 @@ def section(category):
     """분류가 속한 메뉴 이름, 메뉴 주소, 분류 목록 주소"""
     if category in PRODUCTS:
         return "취급품목", "../business.html", "products.html"
+    if category in NOTICES:
+        return "회사소개", "../index.html#about", "notice.html"
     name, url = ("수출입 사례", "cases.html") if category in CASES else ("무역정보", "index.html")
     return name, url, f"{url}?c={category}"
 
@@ -115,7 +119,7 @@ def render(body):
 
 
 def check(path, meta, body, today):
-    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", path.stem) or path.stem in ("index", "cases", "products"):
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", path.stem) or path.stem in ("index", "cases", "products", "notice"):
         raise ValueError("파일 이름은 영문 소문자·숫자·하이픈만 사용합니다")
     for k in REQUIRED:
         if not meta.get(k):
@@ -124,6 +128,10 @@ def check(path, meta, body, today):
         raise ValueError(f"category는 {' / '.join(CATEGORIES)} 중 하나여야 합니다")
     if "supplier" in meta and (meta["supplier"] not in SUPPLIERS or meta["category"] != "제품 정보"):
         raise ValueError(f"supplier는 제품 정보 글에만 쓰고, {' / '.join(SUPPLIERS)} 중 하나여야 합니다")
+    if (meta["category"] in PRODUCTS) != (meta.get("group") in GROUPS):
+        raise ValueError(f"제품 정보 글에는 group이 있어야 합니다: {' / '.join(GROUPS)}")
+    if meta.get("date_text") and not meta["date"].startswith(meta["date_text"]):
+        raise ValueError("date_text는 date의 앞부분(예: 2018.04)이어야 합니다")
     d = datetime.datetime.strptime(meta["date"], "%Y.%m.%d").date()
     if d.strftime("%Y.%m.%d") != meta["date"]:
         raise ValueError("날짜는 2026.01.05 형식이어야 합니다")
@@ -164,6 +172,10 @@ def og_image(body, title):
     return DEFAULT_IMAGE, 1200, 630, "METAS CORPORATION - 글로벌 소싱과 수출입 무역대행"
 
 
+def shown_date(p):
+    return p.get("dateText", p["date"])
+
+
 def row(p):
     """목록 한 줄 (검색엔진이 읽는 정적 HTML, 화면에서는 insight.js가 같은 모양으로 다시 그림)"""
     e = html.escape
@@ -171,12 +183,12 @@ def row(p):
     pic = (f'<span class="ins-thumb"><img src="{e(src[5:])}" alt="{e(p.get("alt", ""))}" loading="lazy"/></span>' if src else
            f'<span class="ins-thumb placeholder"><span><b>METAS</b>{e(p["category"])}</span></span>')
     return (f'<li class="ins-row"><a href="{e(p["url"][5:])}">{pic}<div><div><span class="ins-cat">{e(p["category"])}</span>'
-            f'<span class="ins-date">{e(p["date"])}</span></div><h3>{e(p["title"])}</h3><p>{e(p["excerpt"])}</p></div></a></li>')
+            f'<span class="ins-date">{e(shown_date(p))}</span></div><h3>{e(p["title"])}</h3><p>{e(p["excerpt"])}</p></div></a></li>')
 
 
 def home_card(p):
     e = html.escape
-    return (f'<article class="home-insight-card"><a href="{e(p["url"])}"><div class="home-insight-caption"><span>{e(p["category"])} · {e(p["date"])}</span>'
+    return (f'<article class="home-insight-card"><a href="{e(p["url"])}"><div class="home-insight-caption"><span>{e(p["category"])} · {e(shown_date(p))}</span>'
             f'<h3>{e(p["title"])}</h3><p>{e(p["excerpt"])}</p></div></a></article>')
 
 
@@ -193,7 +205,7 @@ def related(url, posts):
     others.sort(key=lambda p: (len(mine & set(p.get("tags", []))) * 2 + (p["category"] == me["category"]), p["date"]), reverse=True)
     trade = [p for p in others if not p.get("supply")]
     others = [p for p in others if p.get("supply")][:1] + trade[:2] if me.get("supply") else trade
-    items = "".join(f'<li><a href="{html.escape(p["url"][5:])}">{html.escape(p["title"])}</a><small>{p["category"]} · {p["date"]}</small></li>'
+    items = "".join(f'<li><a href="{html.escape(p["url"][5:])}">{html.escape(p["title"])}</a><small>{p["category"]} · {shown_date(p)}</small></li>'
                     for p in others[:3])
     return f'  <section class="related"><h2>함께 읽으면 좋은 글</h2><ul>{items}</ul></section>'
 
@@ -268,15 +280,15 @@ def main():
                  "author": org, "publisher": org},
                 {"@type": "BreadcrumbList", "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "홈", "item": SITE},
-                    {"@type": "ListItem", "position": 2, "name": sec, "item": SITE + {"index.html": "blog/", "cases.html": "blog/cases.html"}.get(sec_url, "business.html")},
+                    {"@type": "ListItem", "position": 2, "name": sec, "item": SITE + {"index.html": "blog/", "cases.html": "blog/cases.html", "../index.html#about": "blog/notice.html"}.get(sec_url, "business.html")},
                     {"@type": "ListItem", "position": 3, "name": title, "item": SITE + url}]}]},
                 ensure_ascii=False).replace("<", "\\u003c")
             kind = "image/webp" if img.endswith(".webp") else "image/jpeg"
             og = "\n".join(f'<meta property="og:image{k}" content="{html.escape(str(v))}"/>' for k, v in
                            [("", img), (":secure_url", img), (":type", kind), (":width", w), (":height", h), (":alt", img_alt)])
             pages[url] = {"TITLE": html.escape(title), "EXCERPT": html.escape(meta["excerpt"]), "SLUG": path.stem,
-                          "DATE": meta["date"], "ISO": first.isoformat(), "ISOMOD": upd.isoformat(),
-                          "CATEGORY": meta["category"], "SECTION": sec, "SECURL": sec_url, "CATURL": cat_url, "NAVITEM": here if sec == "취급품목" else "",
+                          "DATE": meta.get("date_text", meta["date"]), "ISO": first.isoformat(), "ISOMOD": upd.isoformat(),
+                          "CATEGORY": meta["category"], "SECTION": sec, "SECURL": sec_url, "CATURL": cat_url, "NAVABOUT": here if sec == "회사소개" else "", "NAVITEM": here if sec == "취급품목" else "",
                           "NAVINFO": here if sec_url == "index.html" else "", "NAVCASE": here if sec_url == "cases.html" else "", "BODY": render(body), "OGIMAGE": og, "IMAGE": html.escape(img),
                           "TAGS": '  <ul class="tags" aria-label="관련 키워드">' + "".join(f"<li>#{html.escape(t)}</li>" for t in tags) + "</ul>" if tags else "",
                           "SUPPLY": f'  <p class="supply">{SUPPLIERS[meta["supplier"]]}</p>\n' if meta.get("supplier") else "",
@@ -290,6 +302,10 @@ def main():
                  "date": meta["date"], "category": meta["category"], "alt": meta.get("alt", title), "tags": tags}
         if meta.get("supplier"):
             entry["supply"] = True
+        if meta.get("group"):
+            entry["group"] = meta["group"]
+        if meta.get("date_text"):  # 날짜를 월까지만 아는 글: 화면에는 이 글자를 보여 준다
+            entry["dateText"] = meta["date_text"]
         if meta.get("quiet") == "true":  # 시장 노출을 줄여야 하는 글: 취급품목 페이지의 카드에 넣지 않는다
             entry["quiet"] = True
         if meta.get("featured") == "true":
@@ -315,15 +331,23 @@ def main():
             v["RELATED"] = related(url, posts)
             writes[ROOT / url] = re.sub(r"\{\{(\w+)\}\}", lambda m: v[m.group(1)], template)
         newest = max(u for u, _, _ in live).isoformat()
-        for loc in ("", "blog/", "blog/cases.html", "blog/products.html"):
+        for loc in ("", "blog/", "blog/cases.html", "blog/products.html", "blog/notice.html"):
             sitemap = re.sub(rf"(<loc>{re.escape(SITE + loc)}</loc><lastmod>)[^<]*", rf"\g<1>{newest}", sitemap)
         shown = [p for p in posts if not p.get("draft") and p.get("published") is not False]
-        for name, text in (("blog/index.html", "\n" + "\n".join(row(p) for p in shown if p["category"] not in CASES + PRODUCTS) + "\n"),
+        for name, text in (("blog/index.html", "\n" + "\n".join(row(p) for p in shown if p["category"] not in CASES + PRODUCTS + NOTICES) + "\n"),
                            ("blog/products.html", "\n" + "\n".join(row(p) for p in shown if p["category"] in PRODUCTS) + "\n"),
+                           ("blog/notice.html", "\n" + "\n".join(row(p) for p in shown if p["category"] in NOTICES) + "\n"),
                            ("business.html", "".join(product_card(p) for p in [p for p in shown if p["category"] in PRODUCTS and not p.get("quiet")][:4])),
                            ("blog/cases.html", "\n" + "\n".join(row(p) for p in shown if p["category"] in CASES) + "\n"),
-                           ("index.html", "".join(home_card(p) for p in [p for p in shown if not p.get("supply")][:3]))):
+                           ("index.html", "".join(home_card(p) for p in [p for p in shown if not p.get("supply") and p["category"] not in NOTICES][:3]))):
             writes[ROOT / name] = fill((ROOT / name).read_text(encoding="utf-8"), text, name)
+        # 첫 화면 회사소개 아래의 공지사항 두 줄
+        home = writes[ROOT / "index.html"]
+        lines = "".join(f'<li><a href="{html.escape(p["url"])}">{html.escape(p["title"])}</a><time>{shown_date(p)}</time></li>' for p in [p for p in shown if p["category"] in NOTICES][:2])
+        home, n = re.subn(r"<!--NOTICE-->.*?<!--/NOTICE-->", lambda m: f"<!--NOTICE-->{lines}<!--/NOTICE-->", home, flags=re.S)
+        if n != 1:
+            raise SystemExit("index.html에 NOTICE 표시가 없습니다")
+        writes[ROOT / "index.html"] = home
         items = "".join(
             f"<item><title>{html.escape(p['title'])}</title><link>{SITE}{p['url']}</link><guid>{SITE}{p['url']}</guid>"
             f"<category>{p['category']}</category><description>{html.escape(p['excerpt'])}</description>"

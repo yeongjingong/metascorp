@@ -4,6 +4,7 @@ excerpt: 메타스인터내셔널(주)의 전문 취급 품목인 니켈계 초�
 date: 2026.12.30
 updated: 2027.01.01
 category: 제품 정보
+group: 분말·특수소재
 quiet: true
 supplier: materials
 thumbnail: blog/images/nickel-superalloy-precision-parts/process-thumb.webp

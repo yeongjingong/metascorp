@@ -4,6 +4,7 @@ excerpt: 가방, 신발, 가죽 제품에 쓰는 코츠(Coats) Nylbond 본딩 �
 date: 2026.02.15
 updated: 2027.01.01
 category: 제품 정보
+group: 재봉사·부자재
 supplier: coats
 thumbnail: blog/images/coats-nylbond-bonded-nylon-thread/thumb.webp
 alt: 코츠 Nylbond 060T45 2250M 제품 라벨

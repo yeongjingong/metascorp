@@ -101,3 +101,14 @@
 .home-page .post-thumb.placeholder{background:linear-gradient(135deg,#0a365a,#14546a)!important;color:#fff!important;display:grid;place-items:center;text-align:center}
 .home-page .post-thumb.placeholder span{font-size:14px;font-weight:900;letter-spacing:.06em;line-height:1.4}
 .home-page .post-thumb.placeholder span b{display:block;font-size:12px;letter-spacing:.18em;color:#79dce0;margin-bottom:4px}
+/* 공지사항: 회사소개 아래 두 줄 */
+.home-page .mx-notice{display:flex;align-items:flex-start;gap:28px;margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.2)}
+.home-page .mx-notice>b{flex:none;font-size:16px;font-weight:800;color:#79dce0;line-height:1.7}
+.home-page .mx-notice ul{flex:1;min-width:0;margin:0;padding:0;list-style:none}
+.home-page .mx-notice li{display:flex;gap:18px;justify-content:space-between;font-size:16px;line-height:1.7}
+.home-page .mx-notice li+li{margin-top:4px}
+.home-page .mx-notice li a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;text-decoration:none}
+.home-page .mx-notice a:hover{text-decoration:underline}
+.home-page .mx-notice time{flex:none;color:#9fbcd0;font-size:14.5px}
+.home-page .mx-notice-all{flex:none;color:#fff;font-size:14.5px;font-weight:800;line-height:1.9;text-decoration:none}
+@media(max-width:720px){.home-page .mx-notice{flex-wrap:wrap;gap:8px 16px;margin-top:32px}.home-page .mx-notice>b{flex:1}.home-page .mx-notice ul{order:3;flex:0 0 100%}.home-page .mx-notice li{display:block;padding:6px 0}.home-page .mx-notice li a{display:block;white-space:normal}.home-page .mx-notice time{font-size:13.5px}}

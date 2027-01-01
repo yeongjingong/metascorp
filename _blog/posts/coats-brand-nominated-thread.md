@@ -4,6 +4,7 @@ excerpt: 의류 브랜드가 코츠(Coats) 재봉사를 지정했을 때 무엇�
 date: 2025.01.16
 updated: 2027.01.01
 category: 제품 정보
+group: 재봉사·부자재
 supplier: coats
 thumbnail: blog/images/coats-brand-nominated-thread/thumb.webp
 alt: 품번과 색상 번호가 적힌 코츠 재봉사 라벨

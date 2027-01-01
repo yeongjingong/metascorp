@@ -4,6 +4,7 @@ excerpt: 알루미늄 60%, 크롬 40% Al-Cr 합금 파우더를 2025년 50kg, 20
 date: 2025.12.06
 updated: 2027.01.01
 category: 제품 정보
+group: 분말·특수소재
 supplier: materials
 thumbnail: blog/images/al-cr-alloy-powder-air-import/thumb.webp
 alt: 위험물 표지를 붙인 Al-Cr 합금 파우더 항공 포장 상자

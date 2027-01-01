@@ -5,7 +5,7 @@ date: 2027.01.01
 updated: 2027.01.01
 category: 공지
 featured: true
-thumbnail: blog/images/new-year-2027/thumb.webp
+thumbnail: blog/images/new-year-2027/thumb-square.webp
 alt: 광안대교 야경 앞에 금속과 연마재, 분말 질감으로 만든 2027 숫자
 tags: 2027 신년사, 새해 인사, 메타스코퍼레이션, 메타스인터내셔널, 무역대행, 종합상사, 글로벌 소싱
 cta_title: 2027년에도 해외 거래의 든든한 동반자가 되겠습니다

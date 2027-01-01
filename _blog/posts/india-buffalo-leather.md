@@ -4,6 +4,7 @@ excerpt: 신발·안전화용 가죽의 원가를 낮추려는 업체를 위해 
 date: 2023.02.07
 updated: 2027.01.01
 category: 제품 정보
+group: 가죽·신발
 thumbnail: blog/images/india-buffalo-leather/thumb.webp
 alt: 인도산 소가죽과 버팔로 누벅 가죽 샘플
 tags: 버팔로 가죽, 소가죽 차이, 누벅 가죽, 안전화 가죽, 신발 가죽 수입, 가죽 수입대행, 가죽 샘플

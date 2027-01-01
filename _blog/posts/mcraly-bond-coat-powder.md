@@ -4,6 +4,7 @@ excerpt: MCrAlY 파우더는 가스터빈 열차폐 코팅에서 금속 모재�
 date: 2025.12.20
 updated: 2027.01.01
 category: 제품 정보
+group: 분말·특수소재
 supplier: pac
 thumbnail: blog/images/mcraly-bond-coat-powder/thumb.webp
 alt: 미국에서 수입한 PAC 용사 분말 팔레트

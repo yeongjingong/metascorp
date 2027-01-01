@@ -1,13 +1,15 @@
-/* 무역정보(blog/index.html), 수출입 사례(blog/cases.html), 제품 정보(blog/products.html) 목록 — blog/posts.json 하나만 읽어 그립니다. */
+/* 무역정보(blog/index.html), 공지사항(blog/notice.html), 수출입 사례(blog/cases.html), 제품 정보(blog/products.html) 목록 — blog/posts.json 하나만 읽어 그립니다. */
 (() => {
   'use strict';
   // 페이지별 [탭 이름, 탭에 넣을 분류]. 첫 번째 탭이 처음 열리고, 탭이 하나면 탭 줄을 숨깁니다.
   const PAGES = {
-    info: { file: 'index.html', tabs: [['무역정보', ['무역정보', '공지']]] },
+    info: { file: 'index.html', tabs: [['무역정보', ['무역정보']]] },
+    notice: { file: 'notice.html', tabs: [['공지사항', ['공지']]] },
     cases: { file: 'cases.html', tabs: [['전체', ['수출 사례', '수입 사례']], ['수출 사례', ['수출 사례']], ['수입 사례', ['수입 사례']]] },
-    products: { file: 'products.html', tabs: [['제품 정보', ['제품 정보']]] }
+    products: { file: 'products.html', tabs: [['전체', ['제품 정보']], ...['분말·특수소재', '재봉사·부자재', '가죽·신발', '배관·설비', '생활·포장재'].map(g => [g, ['제품 정보'], g])] }   // 세 번째 값은 품목 묶음(원고 머리말의 group)
   };
   const TABS = PAGES[document.body.dataset.section].tabs;
+  const inTab = (p, t) => t[1].includes(p.category) && (!t[2] || p.group === t[2]);
   const catsOf = (tabs) => [...new Set(tabs.flatMap(t => t[1]))];
   const CATEGORIES = catsOf(Object.values(PAGES).flatMap(p => p.tabs)), HERE = catsOf(TABS);
   const LEGACY = { '무역 실무': '무역정보', '무역 정보': '무역정보', '제품 공급': '제품 정보' };          // 이전 분류명 자동 변환
@@ -35,7 +37,7 @@
     const img = el('img'); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
     img.addEventListener('error', fallback, { once: true }); img.src = src; box.append(img); return box;
   }
-  function meta(post) { const m = el('div'); m.append(el('span', 'ins-cat', post.category)); if (post.date) m.append(el('span', 'ins-date', post.date)); return m; }
+  function meta(post) { const m = el('div'); m.append(el('span', 'ins-cat', post.category)); if (post.date) m.append(el('span', 'ins-date', post.dateText || post.date)); return m; }
 
   /* 2. 주요 글: featured:true 글 우선, 없으면 최신순으로 최대 3개 */
   function renderFeatured() {
@@ -63,8 +65,9 @@
   /* 3. 전체 게시글 */
   function renderTabs() {
     const tabs = $('#insTabs'); tabs.replaceChildren(); tabs.hidden = TABS.length < 2; if (tabs.hidden) return;
-    TABS.forEach(([c, cats]) => {
-      const n = state.posts.filter(p => cats.includes(p.category)).length;
+    TABS.forEach((t) => {
+      const c = t[0], n = state.posts.filter(p => inTab(p, t)).length;
+      if (!n) return;                                   // 글이 없는 탭은 숨긴다
       const li = el('li'); const b = el('button', '', c); b.type = 'button'; b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', String(state.cat === c)); b.append(el('small', '', String(n)));
       b.addEventListener('click', () => { state.cat = c; state.shown = PAGE; syncUrl(); renderTabs(); renderList(); });
@@ -75,8 +78,8 @@
     const q = state.q.trim().toLowerCase();
     // 검색할 때는 탭과 상관없이 두 페이지의 모든 글에서 찾는다
     if (q) return state.posts.filter(p => [p.title, p.excerpt, p.category, ...(p.tags || [])].join(' ').toLowerCase().includes(q));
-    const cats = TABS.find(t => t[0] === state.cat)[1];
-    return state.posts.filter(p => cats.includes(p.category));
+    const tab = TABS.find(t => t[0] === state.cat);
+    return state.posts.filter(p => inTab(p, tab));
   }
   function renderList() {
     const list = $('#insList'); const items = filtered(); const pager = $('#insPager');

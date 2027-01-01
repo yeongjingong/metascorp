@@ -4,6 +4,7 @@ excerpt: 코츠(Coats) EcoVerde는 100% 재활용 폴리에스터 재봉사입�
 date: 2025.12.31
 updated: 2027.01.01
 category: 제품 정보
+group: 재봉사·부자재
 supplier: coats
 thumbnail: blog/images/coats-ecoverde-recycled-thread/thumb-photo.webp
 alt: 비닐로 포장한 코츠 Epic EcoVerde 재봉사
