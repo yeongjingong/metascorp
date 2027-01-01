@@ -202,7 +202,12 @@ def related(url, posts):
     me = next(p for p in posts if p["url"] == url)
     mine = set(me.get("tags", []))
     others = [p for p in posts if p["url"] != url and not p.get("draft") and p.get("published") is not False]
-    others.sort(key=lambda p: (len(mine & set(p.get("tags", []))) * 2 + (p["category"] == me["category"]), p["date"]), reverse=True)
+    def near(p):  # 같은 품목 묶음, 겹치는 태그, 같은 분류 순. 공급 글에서 무역대행 글을 고를 때는 분류 대신 무역정보를 우선
+        same = p["category"] == ("무역정보" if me.get("supply") and not p.get("supply") else me["category"])
+        group = bool(me.get("group")) and p.get("group") == me["group"]
+        return len(mine & set(p.get("tags", []))) * 2 + group * 4 + same
+    others = [p for p in others if p["category"] not in NOTICES or me["category"] in NOTICES]
+    others.sort(key=lambda p: (near(p), p["date"]), reverse=True)
     trade = [p for p in others if not p.get("supply")]
     others = [p for p in others if p.get("supply")][:1] + trade[:2] if me.get("supply") else trade
     items = "".join(f'<li><a href="{html.escape(p["url"][5:])}">{html.escape(p["title"])}</a><small>{p["category"]} · {shown_date(p)}</small></li>'
