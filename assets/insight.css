@@ -162,7 +162,7 @@ html body article.wrap{padding-top:56px;padding-bottom:90px}
   .ins-header nav{order:3;flex:0 0 calc(100% + 48px);margin:0 -24px;border-top:1px solid var(--line)}
   .ins-nav{display:flex;gap:0}
   .ins-nav li{display:none}
-  .ins-nav li:nth-last-child(-n+2){display:block;flex:1}
+  .ins-nav li:nth-last-child(-n+3){display:block;flex:1}
   .ins-nav a{text-align:center;padding:10px 8px;font-size:15px}
 }
 @media(max-width:720px){.ins-header nav{flex-basis:calc(100% + 36px);margin:0 -18px}}
