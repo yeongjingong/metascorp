@@ -310,7 +310,7 @@ def main():
         print("발행 중단 — 아래 문제를 고친 뒤 다시 실행하세요.\n" + "\n".join("  " + e for e in errors))
         return 1
     if live:
-        posts.sort(key=lambda p: p["date"], reverse=True)
+        posts.sort(key=lambda p: (p["date"], p["category"] == "공지"), reverse=True)  # 같은 날이면 공지를 먼저
         for url, v in pages.items():
             v["RELATED"] = related(url, posts)
             writes[ROOT / url] = re.sub(r"\{\{(\w+)\}\}", lambda m: v[m.group(1)], template)
