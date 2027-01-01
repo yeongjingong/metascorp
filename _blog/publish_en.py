@@ -30,7 +30,7 @@ def shell(base, head, body):
 {fix(icons)}
 <meta name="theme-color" content="#062338"/>
 {fix(styles)}
-<script defer src="../../assets/header.js?v=20270101-v1"></script>
+<script defer src="../../assets/header.js?v=20270101-v2"></script>
 <style>html body :where(h1,h2,h3,p,li,td,th){{word-break:normal;overflow-wrap:break-word}}
 .en-list{{list-style:none;margin:28px 0 0!important;padding:0}}.en-list li{{margin:0;padding:24px 0;border-top:1px solid var(--line)}}
 .en-list a{{color:var(--ink);text-decoration:none;font-weight:800;font-size:20px}}.en-list a:hover{{text-decoration:underline}}

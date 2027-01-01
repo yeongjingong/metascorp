@@ -8,6 +8,7 @@
 원고가 없는 기존 글은 건드리지 않습니다.
 """
 from urllib.parse import quote
+import hashlib
 import datetime, html, json, re, sys
 from email.utils import format_datetime
 from pathlib import Path
@@ -414,6 +415,9 @@ def main():
         writes[map_path] = sitemap
     if not dry:
         for p, text in writes.items():
+            if p.suffix == ".html":
+                # 내용이 바뀌면 값도 바뀐다. header.js가 비교해 브라우저에 저장된 예전 화면을 새로 불러온다
+                text = text.replace('<header class="mh">', f'<header class="mh" data-build="{hashlib.sha1(text.encode()).hexdigest()[:10]}">', 1)
             p.write_text(text, encoding="utf-8")
     print(("검사 통과" if dry else "반영 완료") + f" — {len(live)}편")
     print("\n".join("  " + x for _, _, x in live))
