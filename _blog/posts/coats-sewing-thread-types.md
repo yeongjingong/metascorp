@@ -3,7 +3,7 @@ title: 코츠 재봉사 종류와 고르는 법: Astra·Epic·Gramax·Nylbond �
 excerpt: 코츠(Coats) 재봉사 Astra, Epic, Gramax, Nylbond의 차이를 소재와 강도, 용도별로 비교했습니다. 셔츠부터 가방까지 제품에 맞는 실을 고르는 기준을 확인하세요.
 date: 2026.02.22
 updated: 2027.01.01
-category: 제품 공급
+category: 제품 정보
 supplier: coats
 thumbnail: blog/images/coats-sewing-thread-types/thumb-photo.webp
 alt: 상자에 담은 갈색 코츠 Epic 재봉사

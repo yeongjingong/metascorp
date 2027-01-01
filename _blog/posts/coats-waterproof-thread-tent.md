@@ -3,7 +3,7 @@ title: 텐트용 방수 재봉사 고르기: 코츠 Dual Duty와 Drybond AWF 비
 excerpt: 심실링 테이프 없이 재봉 구멍의 누수를 줄이는 방법을 찾는 텐트·아웃도어 업체를 위해 코츠(Coats) 발수 재봉사 Dual Duty와 Drybond AWF의 구조와 용도를 비교했습니다.
 date: 2023.05.13
 updated: 2026.12.30
-category: 제품 공급
+category: 제품 정보
 supplier: coats
 thumbnail: blog/images/coats-waterproof-thread-tent/thumb.webp
 alt: 녹색 코츠 Dual Duty 방수 재봉사 3콘

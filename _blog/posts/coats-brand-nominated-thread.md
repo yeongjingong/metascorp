@@ -3,7 +3,7 @@ title: 브랜드 지정 재봉사 발주 방법: 코츠 Astra 자수용 샘플 �
 excerpt: 의류 브랜드가 코츠(Coats) 재봉사를 지정했을 때 무엇을 확인해야 할까요? 글로벌 브랜드 로고 자수용 Astra 샘플 공급 사례와 품번, 색상 번호, 가공 표시 확인법을 정리했습니다.
 date: 2025.01.16
 updated: 2026.12.30
-category: 제품 공급
+category: 제품 정보
 supplier: coats
 thumbnail: blog/images/coats-brand-nominated-thread/thumb.webp
 alt: 품번과 색상 번호가 적힌 코츠 재봉사 라벨

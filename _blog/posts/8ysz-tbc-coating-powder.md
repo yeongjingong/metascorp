@@ -3,7 +3,7 @@ title: 8% YSZ 파우더 공급: 가스터빈 열차폐 코팅(TBC)용 PAC2008PLN
 excerpt: 가스터빈과 항공기 엔진의 열차폐 코팅(TBC)에 쓰는 8% YSZ 세라믹 파우더입니다. 성분과 제조 방식, 포장 단위, 이트리아 수급 문제와 2026년 국내 공급 실적을 정리했습니다.
 date: 2026.06.07
 updated: 2026.12.30
-category: 제품 공급
+category: 제품 정보
 supplier: pac
 thumbnail: blog/images/8ysz-tbc-coating-powder/thumb.webp
 alt: 창고에 입고된 PAC2008PLN-C 8% YSZ 파우더 팔레트

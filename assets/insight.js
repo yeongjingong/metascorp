@@ -3,12 +3,12 @@
   'use strict';
   const CASES = document.body.dataset.section === 'cases';
   // [탭 이름, 탭에 넣을 분류]. 첫 번째 탭이 처음 열립니다.
-  const INFO_TABS = [['무역정보', ['무역정보', '공지']], ['제품 정보', ['제품 정보']], ['제품 공급', ['제품 공급']]];
+  const INFO_TABS = [['무역정보', ['무역정보', '공지']], ['제품 정보', ['제품 정보']]];
   const CASE_TABS = [['전체', ['수출 사례', '수입 사례']], ['수출 사례', ['수출 사례']], ['수입 사례', ['수입 사례']]];
   const TABS = CASES ? CASE_TABS : INFO_TABS;
   const catsOf = (tabs) => [...new Set(tabs.flatMap(t => t[1]))];
   const CATEGORIES = catsOf([...INFO_TABS, ...CASE_TABS]), HERE = catsOf(TABS);
-  const LEGACY = { '무역 실무': '무역정보', '무역 정보': '무역정보' };          // 이전 분류명 자동 변환
+  const LEGACY = { '무역 실무': '무역정보', '무역 정보': '무역정보', '제품 공급': '제품 정보' };          // 이전 분류명 자동 변환
   const PAGE = 20;                                      // 한 번에 보여줄 개수
 
   const blogRoot = new URL('./', document.currentScript.src.replace(/assets\/insight\.js.*$/, 'blog/'));

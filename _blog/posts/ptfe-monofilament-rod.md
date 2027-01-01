@@ -3,7 +3,7 @@ title: PTFE 모노필라멘트 로드 공급 사례: 2.77mm 테프론 씰링 소
 excerpt: 지름 2.77mm PTFE 모노필라멘트 로드 60코일을 국내에 공급한 사례입니다. PTFE의 특성과 사용 온도, 공차와 연속 길이 등 발주할 때 정해야 할 항목을 정리했습니다.
 date: 2026.10.29
 updated: 2027.01.01
-category: 제품 공급
+category: 제품 정보
 supplier: materials
 thumbnail: blog/images/ptfe-monofilament-rod/thumb.webp
 alt: 스풀에 감은 흰색 PTFE 모노필라멘트 로드

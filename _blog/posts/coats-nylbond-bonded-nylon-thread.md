@@ -3,7 +3,7 @@ title: 코츠 Nylbond 본딩사 규격표와 긴급 공급 사례: 가방·신�
 excerpt: 가방, 신발, 가죽 제품에 쓰는 코츠(Coats) Nylbond 본딩 나일론 재봉사입니다. 호수별 굵기와 강도, 바늘 크기를 표로 정리하고 명절 전 834콘 긴급 공급 사례를 소개합니다.
 date: 2026.02.15
 updated: 2026.12.30
-category: 제품 공급
+category: 제품 정보
 supplier: coats
 thumbnail: blog/images/coats-nylbond-bonded-nylon-thread/thumb.webp
 alt: 코츠 Nylbond 060T45 2250M 제품 라벨

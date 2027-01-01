@@ -3,7 +3,7 @@ title: 니켈계 초내열합금 소형 정밀 부품 주문 제작 사례: 원�
 excerpt: 메타스인터내셔널(주)의 전문 취급 품목인 니켈계 초내열합금 소형 정밀 부품의 주문 제작 사례입니다. 원소재 용해와 수급, 가공 조건, 엄격한 사양과 검사 결과를 정리했습니다.
 date: 2026.12.30
 updated: 2026.12.30
-category: 제품 공급
+category: 제품 정보
 supplier: materials
 thumbnail: blog/images/nickel-superalloy-precision-parts/process-thumb.webp
 alt: 니켈계 초내열합금 소형 정밀 부품의 용해부터 검사까지 제조 과정 그림

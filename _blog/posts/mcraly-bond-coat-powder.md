@@ -3,7 +3,7 @@ title: MCrAlY 파우더란? 열차폐 코팅(TBC)의 본드코트 소재 설명
 excerpt: MCrAlY 파우더는 가스터빈 열차폐 코팅에서 금속 모재와 세라믹층을 이어주는 본드코트 소재입니다. 성분별 역할과 8% YSZ와 함께 쓰는 이유, 발주 전 확인 사항을 정리했습니다.
 date: 2025.12.20
 updated: 2026.12.30
-category: 제품 공급
+category: 제품 정보
 supplier: pac
 thumbnail: blog/images/mcraly-bond-coat-powder/thumb.webp
 alt: 미국에서 수입한 PAC 용사 분말 팔레트

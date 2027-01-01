@@ -3,7 +3,7 @@ title: 재활용 재봉사 코츠 EcoVerde: Epic과 Gramax 차이, GRS 인증 �
 excerpt: 코츠(Coats) EcoVerde는 100% 재활용 폴리에스터 재봉사입니다. Epic EcoVerde와 Gramax EcoVerde의 차이, GRS·OEKO-TEX 인증, 국내 공급 사례를 정리했습니다.
 date: 2025.12.31
 updated: 2027.01.01
-category: 제품 공급
+category: 제품 정보
 supplier: coats
 thumbnail: blog/images/coats-ecoverde-recycled-thread/thumb-photo.webp
 alt: 비닐로 포장한 코츠 Epic EcoVerde 재봉사

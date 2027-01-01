@@ -3,7 +3,7 @@ title: Al-Cr 합금 파우더 수입 사례: 위험물(UN 3208) 항공 운송 �
 excerpt: 알루미늄 60%, 크롬 40% Al-Cr 합금 파우더를 2025년 50kg, 2026년 250kg 항공으로 수입한 사례입니다. 위험물 분류와 포장, 필요한 서류, 통관까지 걸린 기간을 정리했습니다.
 date: 2025.12.06
 updated: 2026.12.30
-category: 제품 공급
+category: 제품 정보
 supplier: materials
 thumbnail: blog/images/al-cr-alloy-powder-air-import/thumb.webp
 alt: 위험물 표지를 붙인 Al-Cr 합금 파우더 항공 포장 상자

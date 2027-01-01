@@ -168,7 +168,7 @@
     "url": "blog/nickel-superalloy-precision-parts.html",
     "thumbnail": "blog/images/nickel-superalloy-precision-parts/process-thumb.webp",
     "date": "2026.12.30",
-    "category": "제품 공급",
+    "category": "제품 정보",
     "alt": "니켈계 초내열합금 소형 정밀 부품의 용해부터 검사까지 제조 과정 그림",
     "tags": [
       "니켈계 초내열합금",
@@ -178,7 +178,8 @@
       "소형 정밀 부품",
       "고온 소재",
       "특수금속 공급"
-    ]
+    ],
+    "supply": true
   },
   {
     "title": "PTFE 모노필라멘트 로드 공급 사례: 2.77mm 테프론 씰링 소재의 사양과 특성",
@@ -186,7 +187,7 @@
     "url": "blog/ptfe-monofilament-rod.html",
     "thumbnail": "blog/images/ptfe-monofilament-rod/thumb.webp",
     "date": "2026.10.29",
-    "category": "제품 공급",
+    "category": "제품 정보",
     "alt": "스풀에 감은 흰색 PTFE 모노필라멘트 로드",
     "tags": [
       "PTFE 로드",
@@ -196,7 +197,8 @@
       "불소수지",
       "테프론 코일",
       "PTFE 특성"
-    ]
+    ],
+    "supply": true
   },
   {
     "title": "8% YSZ 파우더 약 1.8톤 수입: 입고할 때 라벨과 LOT, 성적서 확인하는 방법",
@@ -204,7 +206,7 @@
     "url": "blog/ysz-powder-incoming-inspection.html",
     "thumbnail": "blog/images/ysz-powder-incoming-inspection/thumb.webp",
     "date": "2026.10.29",
-    "category": "제품 공급",
+    "category": "제품 정보",
     "alt": "팔레트에 쌓은 PAC2008PLN-C 8% YSZ 파우더 상자",
     "tags": [
       "8% YSZ 파우더",
@@ -214,7 +216,8 @@
       "입고 검사",
       "PAC2008PLN-C",
       "재료 성적서"
-    ]
+    ],
+    "supply": true
   },
   {
     "title": "해외 소싱, 시작 전에 꼭 확인해야 할 다섯 가지",
@@ -240,7 +243,7 @@
     "url": "blog/8ysz-tbc-coating-powder.html",
     "thumbnail": "blog/images/8ysz-tbc-coating-powder/thumb.webp",
     "date": "2026.06.07",
-    "category": "제품 공급",
+    "category": "제품 정보",
     "alt": "창고에 입고된 PAC2008PLN-C 8% YSZ 파우더 팔레트",
     "tags": [
       "8% YSZ 파우더",
@@ -251,7 +254,8 @@
       "용사 분말",
       "가스터빈 코팅",
       "PAC2008PLN-C"
-    ]
+    ],
+    "supply": true
   },
   {
     "title": "코츠 재봉사 종류와 고르는 법: Astra·Epic·Gramax·Nylbond 비교",
@@ -259,7 +263,7 @@
     "url": "blog/coats-sewing-thread-types.html",
     "thumbnail": "blog/images/coats-sewing-thread-types/thumb-photo.webp",
     "date": "2026.02.22",
-    "category": "제품 공급",
+    "category": "제품 정보",
     "alt": "상자에 담은 갈색 코츠 Epic 재봉사",
     "tags": [
       "코츠 재봉사",
@@ -270,7 +274,8 @@
       "Coats Epic",
       "Coats Astra",
       "봉제사"
-    ]
+    ],
+    "supply": true
   },
   {
     "title": "코츠 Nylbond 본딩사 규격표와 긴급 공급 사례: 가방·신발용 나일론 재봉사",
@@ -278,7 +283,7 @@
     "url": "blog/coats-nylbond-bonded-nylon-thread.html",
     "thumbnail": "blog/images/coats-nylbond-bonded-nylon-thread/thumb.webp",
     "date": "2026.02.15",
-    "category": "제품 공급",
+    "category": "제품 정보",
     "alt": "코츠 Nylbond 060T45 2250M 제품 라벨",
     "tags": [
       "코츠 Nylbond",
@@ -288,7 +293,8 @@
       "가방 재봉사",
       "신발 재봉사",
       "코츠 재봉사"
-    ]
+    ],
+    "supply": true
   },
   {
     "title": "재활용 재봉사 코츠 EcoVerde: Epic과 Gramax 차이, GRS 인증 정리",
@@ -296,7 +302,7 @@
     "url": "blog/coats-ecoverde-recycled-thread.html",
     "thumbnail": "blog/images/coats-ecoverde-recycled-thread/thumb-photo.webp",
     "date": "2025.12.31",
-    "category": "제품 공급",
+    "category": "제품 정보",
     "alt": "비닐로 포장한 코츠 Epic EcoVerde 재봉사",
     "tags": [
       "재활용 재봉사",
@@ -306,7 +312,8 @@
       "GRS 인증",
       "코츠 재봉사",
       "의류 부자재"
-    ]
+    ],
+    "supply": true
   },
   {
     "title": "MCrAlY 파우더란? 열차폐 코팅(TBC)의 본드코트 소재 설명",
@@ -314,7 +321,7 @@
     "url": "blog/mcraly-bond-coat-powder.html",
     "thumbnail": "blog/images/mcraly-bond-coat-powder/thumb.webp",
     "date": "2025.12.20",
-    "category": "제품 공급",
+    "category": "제품 정보",
     "alt": "미국에서 수입한 PAC 용사 분말 팔레트",
     "tags": [
       "MCrAlY",
@@ -324,7 +331,8 @@
       "열차폐 코팅",
       "가스터빈 코팅",
       "금속 분말"
-    ]
+    ],
+    "supply": true
   },
   {
     "title": "듀플렉스 S31803(F51) 라운드바 해외 소싱 사례: NORSOK M-630 재고 찾기",
@@ -350,7 +358,7 @@
     "url": "blog/al-cr-alloy-powder-air-import.html",
     "thumbnail": "blog/images/al-cr-alloy-powder-air-import/thumb.webp",
     "date": "2025.12.06",
-    "category": "제품 공급",
+    "category": "제품 정보",
     "alt": "위험물 표지를 붙인 Al-Cr 합금 파우더 항공 포장 상자",
     "tags": [
       "Al-Cr 파우더",
@@ -360,7 +368,8 @@
       "UN 3208",
       "합금 분말",
       "메탈 파우더"
-    ]
+    ],
+    "supply": true
   },
   {
     "title": "브랜드 지정 재봉사 발주 방법: 코츠 Astra 자수용 샘플 공급 사례",
@@ -368,7 +377,7 @@
     "url": "blog/coats-brand-nominated-thread.html",
     "thumbnail": "blog/images/coats-brand-nominated-thread/thumb.webp",
     "date": "2025.01.16",
-    "category": "제품 공급",
+    "category": "제품 정보",
     "alt": "품번과 색상 번호가 적힌 코츠 재봉사 라벨",
     "tags": [
       "브랜드 지정 재봉사",
@@ -378,7 +387,8 @@
       "의류 OEM 부자재",
       "재봉사 샘플",
       "의류 벤더"
-    ]
+    ],
+    "supply": true
   },
   {
     "title": "코츠 재봉사 삼국간 거래 사례: 베트남 공장에서 중국 봉제공장으로 바로 보내기",
@@ -441,7 +451,7 @@
     "url": "blog/coats-waterproof-thread-tent.html",
     "thumbnail": "blog/images/coats-waterproof-thread-tent/thumb.webp",
     "date": "2023.05.13",
-    "category": "제품 공급",
+    "category": "제품 정보",
     "alt": "녹색 코츠 Dual Duty 방수 재봉사 3콘",
     "tags": [
       "방수 재봉사",
@@ -452,7 +462,8 @@
       "Drybond AWF",
       "PCC 재봉사",
       "심실링"
-    ]
+    ],
+    "supply": true
   },
   {
     "title": "브라질 닭고기 수입 사기 주의: 유명 회사 사칭 오퍼를 확인하는 방법",

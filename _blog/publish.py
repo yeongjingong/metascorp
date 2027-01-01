@@ -18,13 +18,12 @@ SRC = ROOT / "_blog" / "posts"
 SITE = "https://www.metas-corp.co.kr/"
 DEFAULT_IMAGE = SITE + "assets/og-metas-corporation.jpg"
 KST = datetime.timezone(datetime.timedelta(hours=9))
-CATEGORIES = ["무역정보", "공지", "제품 정보", "제품 공급", "수출 사례", "수입 사례"]
+CATEGORIES = ["무역정보", "공지", "제품 정보", "수출 사례", "수입 사례"]
 # 메뉴는 두 개: 수출·수입 사례는 blog/cases.html, 나머지는 blog/index.html
 CASES = ("수출 사례", "수입 사례")
-# 이 블로그의 중심은 메타스코퍼레이션의 무역대행이다. "제품 공급"(관계사 홍보)은 메인 화면과 무역대행 글의 관련 글에 넣지 않는다
-PROMO = "제품 공급"
-# 제품 공급 글: 관계사 메타스인터내셔널(주)이 공급하는 제품. 머리말에 supplier: pac, coats, materials(제조사 지정 없는 그 밖의 품목) 중 하나
-# metas-intl.com이 열리면 SUPPLY_SITE에 주소를 넣고 다시 실행하면 모든 제품 공급 글에 링크가 붙습니다.
+# 이 블로그의 중심은 메타스코퍼레이션의 무역대행이다. 관계사 공급 글(머리말에 supplier가 있는 제품 정보 글)은 메인 화면과 무역대행 글의 관련 글에 넣지 않는다
+# 공급 글: 관계사 메타스인터내셔널(주)이 공급하는 제품. 머리말에 supplier: pac, coats, materials(제조사 지정 없는 그 밖의 품목) 중 하나
+# metas-intl.com이 열리면 SUPPLY_SITE에 주소를 넣고 다시 실행하면 모든 공급 글에 링크가 붙습니다.
 SUPPLY_NAME, SUPPLY_MAIL, SUPPLY_SITE = "메타스인터내셔널(주)", "sales@metas-intl.com", ""
 SUPPLY_INTRO = "철강, 기계, 화학, 소재 등 산업 전반의 제품을 세계 유수 제조사에서 한국 시장에 공급하는 글로벌 산업재 전문기업, 관계사 <b>메타스인터내셔널(주)</b>의 제품과 관련 거래 사례를 소개합니다."
 SUPPLIERS = {
@@ -120,8 +119,8 @@ def check(path, meta, body, today):
             raise ValueError(f"머리말에 {k} 항목이 없습니다")
     if meta["category"] not in CATEGORIES:
         raise ValueError(f"category는 {' / '.join(CATEGORIES)} 중 하나여야 합니다")
-    if (meta["category"] == "제품 공급") != (meta.get("supplier") in SUPPLIERS):
-        raise ValueError(f"제품 공급 글에는 supplier({' / '.join(SUPPLIERS)})가 필요하고, 다른 분류에는 쓰지 않습니다")
+    if "supplier" in meta and (meta["supplier"] not in SUPPLIERS or meta["category"] != "제품 정보"):
+        raise ValueError(f"supplier는 제품 정보 글에만 쓰고, {' / '.join(SUPPLIERS)} 중 하나여야 합니다")
     d = datetime.datetime.strptime(meta["date"], "%Y.%m.%d").date()
     if d.strftime("%Y.%m.%d") != meta["date"]:
         raise ValueError("날짜는 2026.01.05 형식이어야 합니다")
@@ -183,8 +182,8 @@ def related(url, posts):
     mine = set(me.get("tags", []))
     others = [p for p in posts if p["url"] != url and not p.get("draft") and p.get("published") is not False]
     others.sort(key=lambda p: (len(mine & set(p.get("tags", []))) * 2 + (p["category"] == me["category"]), p["date"]), reverse=True)
-    trade = [p for p in others if p["category"] != PROMO]
-    others = [p for p in others if p["category"] == PROMO][:1] + trade[:2] if me["category"] == PROMO else trade
+    trade = [p for p in others if not p.get("supply")]
+    others = [p for p in others if p.get("supply")][:1] + trade[:2] if me.get("supply") else trade
     items = "".join(f'<li><a href="{html.escape(p["url"][5:])}">{html.escape(p["title"])}</a><small>{p["category"]} · {p["date"]}</small></li>'
                     for p in others[:3])
     return f'  <section class="related"><h2>함께 읽으면 좋은 글</h2><ul>{items}</ul></section>'
@@ -278,6 +277,8 @@ def main():
             continue
         entry = {"title": title, "excerpt": meta["excerpt"], "url": url, "thumbnail": meta.get("thumbnail", ""),
                  "date": meta["date"], "category": meta["category"], "alt": meta.get("alt", title), "tags": tags}
+        if meta.get("supplier"):
+            entry["supply"] = True
         if meta.get("featured") == "true":
             entry["featured"] = True
         if url in by_url:
@@ -306,7 +307,7 @@ def main():
         shown = [p for p in posts if not p.get("draft") and p.get("published") is not False]
         for name, text in (("blog/index.html", "\n" + "\n".join(row(p) for p in sorted((p for p in shown if p["category"] not in CASES), key=lambda p: p["category"] not in ("무역정보", "공지"))) + "\n"),
                            ("blog/cases.html", "\n" + "\n".join(row(p) for p in shown if p["category"] in CASES) + "\n"),
-                           ("index.html", "".join(home_card(p) for p in [p for p in shown if p["category"] != PROMO][:3]))):
+                           ("index.html", "".join(home_card(p) for p in [p for p in shown if not p.get("supply")][:3]))):
             writes[ROOT / name] = fill((ROOT / name).read_text(encoding="utf-8"), text, name)
         items = "".join(
             f"<item><title>{html.escape(p['title'])}</title><link>{SITE}{p['url']}</link><guid>{SITE}{p['url']}</guid>"
