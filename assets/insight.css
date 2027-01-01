@@ -153,6 +153,8 @@ html body article.wrap{padding-top:56px;padding-bottom:90px}
 
 /* ---------- 무역정보 / 수출입 사례 (2027-01-01) ---------- */
 .ins-all.ins-first{margin-top:0;border-top:0}
+.ins-tabs[hidden]{display:none}
+.ins-tabs[hidden]~.ins-list{border-top:2px solid var(--navy)}
 @media(max-width:1020px){
   html body .ins-header .wrap{flex-wrap:wrap;height:auto;gap:0}
   .ins-header .brand{padding:11px 0}

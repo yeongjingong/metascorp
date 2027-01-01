@@ -144,7 +144,8 @@
       "고온 소재",
       "특수금속 공급"
     ],
-    "supply": true
+    "supply": true,
+    "quiet": true
   },
   {
     "title": "PTFE 모노필라멘트 로드 공급 사례: 2.77mm 테프론 씰링 소재의 사양과 특성",

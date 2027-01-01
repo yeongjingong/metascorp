@@ -21,7 +21,7 @@ jobs:
           import json, os
           posts = json.load(open('blog/posts.json', encoding='utf-8'))
           base = f"https://{os.environ['HOST']}/"
-          urls = [base, base + 'blog/', base + 'blog/cases.html'] + [base + p['url'] for p in posts if not p.get('draft') and p.get('published') is not False]
+          urls = [base, base + 'blog/', base + 'blog/cases.html', base + 'blog/products.html'] + [base + p['url'] for p in posts if not p.get('draft') and p.get('published') is not False]
           print(json.dumps({'host': os.environ['HOST'], 'key': os.environ['KEY'], 'keyLocation': base + os.environ['KEY'] + '.txt', 'urlList': urls}))
           PY
           for u in https://searchadvisor.naver.com/indexnow https://www.bing.com/indexnow; do

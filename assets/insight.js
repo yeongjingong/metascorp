@@ -1,13 +1,15 @@
-/* 무역정보(blog/index.html)와 수출입 사례(blog/cases.html) 목록 — blog/posts.json 하나만 읽어 그립니다. 탭 구성은 TABS에서 바꿉니다. */
+/* 무역정보(blog/index.html), 수출입 사례(blog/cases.html), 제품 정보(blog/products.html) 목록 — blog/posts.json 하나만 읽어 그립니다. */
 (() => {
   'use strict';
-  const CASES = document.body.dataset.section === 'cases';
-  // [탭 이름, 탭에 넣을 분류]. 첫 번째 탭이 처음 열립니다.
-  const INFO_TABS = [['무역정보', ['무역정보', '공지']], ['제품 정보', ['제품 정보']]];
-  const CASE_TABS = [['전체', ['수출 사례', '수입 사례']], ['수출 사례', ['수출 사례']], ['수입 사례', ['수입 사례']]];
-  const TABS = CASES ? CASE_TABS : INFO_TABS;
+  // 페이지별 [탭 이름, 탭에 넣을 분류]. 첫 번째 탭이 처음 열리고, 탭이 하나면 탭 줄을 숨깁니다.
+  const PAGES = {
+    info: { file: 'index.html', tabs: [['무역정보', ['무역정보', '공지']]] },
+    cases: { file: 'cases.html', tabs: [['전체', ['수출 사례', '수입 사례']], ['수출 사례', ['수출 사례']], ['수입 사례', ['수입 사례']]] },
+    products: { file: 'products.html', tabs: [['제품 정보', ['제품 정보']]] }
+  };
+  const TABS = PAGES[document.body.dataset.section].tabs;
   const catsOf = (tabs) => [...new Set(tabs.flatMap(t => t[1]))];
-  const CATEGORIES = catsOf([...INFO_TABS, ...CASE_TABS]), HERE = catsOf(TABS);
+  const CATEGORIES = catsOf(Object.values(PAGES).flatMap(p => p.tabs)), HERE = catsOf(TABS);
   const LEGACY = { '무역 실무': '무역정보', '무역 정보': '무역정보', '제품 공급': '제품 정보' };          // 이전 분류명 자동 변환
   const PAGE = 20;                                      // 한 번에 보여줄 개수
 
@@ -60,7 +62,7 @@
 
   /* 3. 전체 게시글 */
   function renderTabs() {
-    const tabs = $('#insTabs'); tabs.replaceChildren();
+    const tabs = $('#insTabs'); tabs.replaceChildren(); tabs.hidden = TABS.length < 2; if (tabs.hidden) return;
     TABS.forEach(([c, cats]) => {
       const n = state.posts.filter(p => cats.includes(p.category)).length;
       const li = el('li'); const b = el('button', '', c); b.type = 'button'; b.setAttribute('role', 'tab');
@@ -101,7 +103,8 @@
   // 예전 주소(index.html?c=수입 사례 등)로 들어오면 그 분류가 있는 페이지로 보낸다
   let wanted = new URL(location.href).searchParams.get('c'); wanted = LEGACY[wanted] || wanted;
   if (wanted && CATEGORIES.includes(wanted) && !HERE.includes(wanted)) {
-    location.replace(new URL((CASES ? 'index.html' : 'cases.html') + '?c=' + encodeURIComponent(wanted), blogRoot)); return;
+    const page = Object.values(PAGES).find(p => catsOf(p.tabs).includes(wanted));
+    location.replace(new URL(page.file + '?c=' + encodeURIComponent(wanted), blogRoot)); return;
   }
 
   async function load() {

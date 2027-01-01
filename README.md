@@ -85,6 +85,7 @@ ZIP 압축을 풀고 `metascorp-main/` 내부 전체 파일을 운영 사이트 
 
 ## 메뉴 개편 (2027-01-01)
 - "인사이트" 메뉴를 **무역정보**(`blog/index.html`)와 **수출입 사례**(`blog/cases.html`) 두 개로 나눴습니다.
-- 글의 분류(category)에 따라 자동으로 나뉩니다. 탭 구성은 `assets/insight.js`의 `INFO_TABS`, `CASE_TABS`에서 바꿉니다.
+- 글의 분류(category)에 따라 자동으로 나뉩니다. 탭 구성은 `assets/insight.js`의 `PAGES`에서 바꿉니다.
 - 예전 주소(`blog/index.html?c=수입 사례` 등)로 들어오면 새 페이지로 이동합니다. 글 주소는 바뀌지 않습니다.
 - "제품 공급"은 "제품 정보"로 합쳤습니다. 관계사 공급 글은 머리말의 `supplier`(posts.json의 `supply`)로 구분하며, 메인 화면에는 나오지 않습니다.
+- 제품 정보는 무역정보와 성격이 달라 **취급품목** 아래의 `blog/products.html`로 분리했습니다. 취급품목 페이지 하단에 최근 글 4편이 자동으로 나옵니다.

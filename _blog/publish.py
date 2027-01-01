@@ -4,7 +4,7 @@
   python3 _blog/publish.py          전체 원고를 검사하고 반영
   python3 _blog/publish.py --check  검사만 (파일을 바꾸지 않음)
 
-하는 일: blog/<파일이름>.html 생성, 목록(blog/posts.json, blog/index.html, blog/cases.html, index.html), sitemap.xml, rss.xml 갱신.
+하는 일: blog/<파일이름>.html 생성, 목록(blog/posts.json, blog/index.html, blog/cases.html, blog/products.html, business.html, index.html), sitemap.xml, rss.xml 갱신.
 원고가 없는 기존 글은 건드리지 않습니다.
 """
 import datetime, html, json, re, sys
@@ -19,8 +19,8 @@ SITE = "https://www.metas-corp.co.kr/"
 DEFAULT_IMAGE = SITE + "assets/og-metas-corporation.jpg"
 KST = datetime.timezone(datetime.timedelta(hours=9))
 CATEGORIES = ["무역정보", "공지", "제품 정보", "수출 사례", "수입 사례"]
-# 메뉴는 두 개: 수출·수입 사례는 blog/cases.html, 나머지는 blog/index.html
-CASES = ("수출 사례", "수입 사례")
+# 목록은 세 곳: 수출입 사례(blog/cases.html), 취급품목 아래의 제품 정보(blog/products.html), 나머지는 무역정보(blog/index.html)
+CASES, PRODUCTS = ("수출 사례", "수입 사례"), ("제품 정보",)
 # 이 블로그의 중심은 메타스코퍼레이션의 무역대행이다. 관계사 공급 글(머리말에 supplier가 있는 제품 정보 글)은 메인 화면과 무역대행 글의 관련 글에 넣지 않는다
 # 공급 글: 관계사 메타스인터내셔널(주)이 공급하는 제품. 머리말에 supplier: pac, coats, materials(제조사 지정 없는 그 밖의 품목) 중 하나
 # metas-intl.com이 열리면 SUPPLY_SITE에 주소를 넣고 다시 실행하면 모든 공급 글에 링크가 붙습니다.
@@ -39,8 +39,11 @@ CTA_TEXT = "품목과 예상 수량, 거래 국가를 알려주시면 담당자�
 
 
 def section(category):
-    """분류가 속한 메뉴 이름과 목록 페이지"""
-    return ("수출입 사례", "cases.html") if category in CASES else ("무역정보", "index.html")
+    """분류가 속한 메뉴 이름, 메뉴 주소, 분류 목록 주소"""
+    if category in PRODUCTS:
+        return "취급품목", "../business.html", "products.html"
+    name, url = ("수출입 사례", "cases.html") if category in CASES else ("무역정보", "index.html")
+    return name, url, f"{url}?c={category}"
 
 
 def parse(path):
@@ -112,7 +115,7 @@ def render(body):
 
 
 def check(path, meta, body, today):
-    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", path.stem) or path.stem in ("index", "cases"):
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", path.stem) or path.stem in ("index", "cases", "products"):
         raise ValueError("파일 이름은 영문 소문자·숫자·하이픈만 사용합니다")
     for k in REQUIRED:
         if not meta.get(k):
@@ -175,6 +178,12 @@ def home_card(p):
     e = html.escape
     return (f'<article class="home-insight-card"><a href="{e(p["url"])}"><div class="home-insight-caption"><span>{e(p["category"])} · {e(p["date"])}</span>'
             f'<h3>{e(p["title"])}</h3><p>{e(p["excerpt"])}</p></div></a></article>')
+
+
+def product_card(p):
+    e = html.escape
+    return (f'<a class="pi-card" href="{e(p["url"])}"><img src="{e(p["thumbnail"])}" alt="{e(p["alt"])}" loading="lazy"/>'
+            f'<b>{e(p["title"])}</b></a>')
 
 
 def related(url, posts):
@@ -248,7 +257,7 @@ def main():
                     raise ValueError(f"연결한 글이 없습니다: {ref}")
             tags = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
             img, w, h, img_alt = og_image(body, title)
-            sec, sec_url = section(meta["category"])
+            sec, sec_url, cat_url = section(meta["category"])
             here = ' aria-current="page"'
             org = {"@type": "Organization", "name": "METAS CORPORATION", "url": SITE,
                    "logo": {"@type": "ImageObject", "url": SITE + "assets/icon-512.png"}}
@@ -259,7 +268,7 @@ def main():
                  "author": org, "publisher": org},
                 {"@type": "BreadcrumbList", "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "홈", "item": SITE},
-                    {"@type": "ListItem", "position": 2, "name": sec, "item": SITE + "blog/" + ("" if sec_url == "index.html" else sec_url)},
+                    {"@type": "ListItem", "position": 2, "name": sec, "item": SITE + {"index.html": "blog/", "cases.html": "blog/cases.html"}.get(sec_url, "business.html")},
                     {"@type": "ListItem", "position": 3, "name": title, "item": SITE + url}]}]},
                 ensure_ascii=False).replace("<", "\\u003c")
             kind = "image/webp" if img.endswith(".webp") else "image/jpeg"
@@ -267,7 +276,7 @@ def main():
                            [("", img), (":secure_url", img), (":type", kind), (":width", w), (":height", h), (":alt", img_alt)])
             pages[url] = {"TITLE": html.escape(title), "EXCERPT": html.escape(meta["excerpt"]), "SLUG": path.stem,
                           "DATE": meta["date"], "ISO": first.isoformat(), "ISOMOD": upd.isoformat(),
-                          "CATEGORY": meta["category"], "SECTION": sec, "SECURL": sec_url,
+                          "CATEGORY": meta["category"], "SECTION": sec, "SECURL": sec_url, "CATURL": cat_url, "NAVITEM": here if sec == "취급품목" else "",
                           "NAVINFO": here if sec_url == "index.html" else "", "NAVCASE": here if sec_url == "cases.html" else "", "BODY": render(body), "OGIMAGE": og, "IMAGE": html.escape(img),
                           "TAGS": '  <ul class="tags" aria-label="관련 키워드">' + "".join(f"<li>#{html.escape(t)}</li>" for t in tags) + "</ul>" if tags else "",
                           "SUPPLY": f'  <p class="supply">{SUPPLIERS[meta["supplier"]]}</p>\n' if meta.get("supplier") else "",
@@ -281,6 +290,8 @@ def main():
                  "date": meta["date"], "category": meta["category"], "alt": meta.get("alt", title), "tags": tags}
         if meta.get("supplier"):
             entry["supply"] = True
+        if meta.get("quiet") == "true":  # 시장 노출을 줄여야 하는 글: 취급품목 페이지의 카드에 넣지 않는다
+            entry["quiet"] = True
         if meta.get("featured") == "true":
             entry["featured"] = True
         if url in by_url:
@@ -304,10 +315,12 @@ def main():
             v["RELATED"] = related(url, posts)
             writes[ROOT / url] = re.sub(r"\{\{(\w+)\}\}", lambda m: v[m.group(1)], template)
         newest = max(u for u, _, _ in live).isoformat()
-        for loc in ("", "blog/", "blog/cases.html"):
+        for loc in ("", "blog/", "blog/cases.html", "blog/products.html"):
             sitemap = re.sub(rf"(<loc>{re.escape(SITE + loc)}</loc><lastmod>)[^<]*", rf"\g<1>{newest}", sitemap)
         shown = [p for p in posts if not p.get("draft") and p.get("published") is not False]
-        for name, text in (("blog/index.html", "\n" + "\n".join(row(p) for p in sorted((p for p in shown if p["category"] not in CASES), key=lambda p: p["category"] not in ("무역정보", "공지"))) + "\n"),
+        for name, text in (("blog/index.html", "\n" + "\n".join(row(p) for p in shown if p["category"] not in CASES + PRODUCTS) + "\n"),
+                           ("blog/products.html", "\n" + "\n".join(row(p) for p in shown if p["category"] in PRODUCTS) + "\n"),
+                           ("business.html", "".join(product_card(p) for p in [p for p in shown if p["category"] in PRODUCTS and not p.get("quiet")][:4])),
                            ("blog/cases.html", "\n" + "\n".join(row(p) for p in shown if p["category"] in CASES) + "\n"),
                            ("index.html", "".join(home_card(p) for p in [p for p in shown if not p.get("supply")][:3]))):
             writes[ROOT / name] = fill((ROOT / name).read_text(encoding="utf-8"), text, name)
