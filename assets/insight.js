@@ -119,7 +119,7 @@
         .filter(p => p && typeof p.title === 'string' && p.title.trim() && p.published !== false && !p.draft)
         .map(p => ({ ...p, category: normCat(p.category), href: safeUrl(p.url) }))
         .filter(p => p.href && !seen.has(p.href) && seen.add(p.href))
-        .sort((a, b) => order(b.date) - order(a.date) || (b.category === '공지') - (a.category === '공지'));
+        .sort((a, b) => order(b.date) - order(a.date) || (b.category === '공지') - (a.category === '공지') || !!b.featured - !!a.featured);
     } catch (e) {
       $('#insList').replaceChildren(el('li', 'ins-empty', '게시글을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.'));
       return;

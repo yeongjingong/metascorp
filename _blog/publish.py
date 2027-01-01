@@ -326,7 +326,7 @@ def main():
         print("발행 중단 — 아래 문제를 고친 뒤 다시 실행하세요.\n" + "\n".join("  " + e for e in errors))
         return 1
     if live:
-        posts.sort(key=lambda p: (p["date"], p["category"] == "공지"), reverse=True)  # 같은 날이면 공지를 먼저
+        posts.sort(key=lambda p: (p["date"], p["category"] == "공지", bool(p.get("featured"))), reverse=True)  # 같은 날이면 공지를, 공지 중에서는 featured를 먼저
         for url, v in pages.items():
             v["RELATED"] = related(url, posts)
             writes[ROOT / url] = re.sub(r"\{\{(\w+)\}\}", lambda m: v[m.group(1)], template)
@@ -341,9 +341,9 @@ def main():
                            ("blog/cases.html", "\n" + "\n".join(row(p) for p in shown if p["category"] in CASES) + "\n"),
                            ("index.html", "".join(home_card(p) for p in [p for p in shown if not p.get("supply") and p["category"] not in NOTICES][:3]))):
             writes[ROOT / name] = fill((ROOT / name).read_text(encoding="utf-8"), text, name)
-        # 첫 화면 위쪽의 공지사항 한 줄(가장 최근 공지)
+        # 첫 화면 위쪽의 공지사항 두 줄(가장 최근 공지)
         home = writes[ROOT / "index.html"]
-        lines = "".join(f'<li><a href="{html.escape(p["url"])}">{html.escape(p["title"])}</a><time>{shown_date(p)}</time></li>' for p in [p for p in shown if p["category"] in NOTICES][:1])
+        lines = "".join(f'<li><a href="{html.escape(p["url"])}">{html.escape(p["title"])}</a><time>{shown_date(p)}</time></li>' for p in [p for p in shown if p["category"] in NOTICES][:2])
         home, n = re.subn(r"<!--NOTICE-->.*?<!--/NOTICE-->", lambda m: f"<!--NOTICE-->{lines}<!--/NOTICE-->", home, flags=re.S)
         if n != 1:
             raise SystemExit("index.html에 NOTICE 표시가 없습니다")
